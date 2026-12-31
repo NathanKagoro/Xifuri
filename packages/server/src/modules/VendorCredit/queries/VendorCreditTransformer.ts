@@ -10,6 +10,7 @@ export class VendorCreditTransformer extends Transformer {
    */
   public includeAttributes = (): string[] => {
     return [
+      'taxAmountWithheldFormatted',
       'formattedAmount',
       'formattedSubtotal',
       'formattedVendorCreditDate',
@@ -57,7 +58,7 @@ export class VendorCreditTransformer extends Transformer {
    * @returns {string}
    */
   protected formattedAmount = (vendorCredit: VendorCredit): string => {
-    return this.formatMoney(vendorCredit.amount, {
+    return this.formatMoney(vendorCredit.total, {
       currencyCode: vendorCredit.currencyCode,
     });
   };
@@ -192,5 +193,17 @@ export class VendorCreditTransformer extends Transformer {
    */
   protected attachments = (vendorCredit: VendorCredit) => {
     return this.item(vendorCredit.attachments, new AttachmentTransformer());
+  };
+
+  /**
+   * Retrieves the formatted tax amount, empty when there is no tax.
+   * @returns {string}
+   */
+  protected taxAmountWithheldFormatted = (vendorCredit): string => {
+    return vendorCredit.taxAmountWithheld
+      ? this.formatNumber(vendorCredit.taxAmountWithheld, {
+          currencyCode: vendorCredit.currencyCode,
+        })
+      : '';
   };
 }

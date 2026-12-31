@@ -11,6 +11,13 @@ import { DocumentBatchDto } from '@/modules/TransactionItemEntry/dto/DocumentBat
 
 export class SaleInvoiceResponseDto {
   @ApiProperty({
+    description: 'The TRA receipt number issued by the EFD or VFD',
+    required: false,
+    nullable: true,
+  })
+  fiscalReceiptNo?: string | null;
+
+  @ApiProperty({
     description: 'The unique identifier of the sale invoice',
     example: 1,
   })

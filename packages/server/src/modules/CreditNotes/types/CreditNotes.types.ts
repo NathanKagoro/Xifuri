@@ -123,6 +123,7 @@ export interface CreditNotePdfTemplateAttributes {
   // # Customer Address
   showCustomerAddress: boolean;
   customerAddress: string;
+  tax: string;
 
   // # Company address
   showCompanyAddress: boolean;

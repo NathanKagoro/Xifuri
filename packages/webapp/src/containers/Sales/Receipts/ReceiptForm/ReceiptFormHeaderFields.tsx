@@ -114,6 +114,15 @@ export function ReceiptFormHeader() {
       >
         <FInputGroup name={'referenceNo'} />
       </FFormGroup>
+
+      {/* ----------- TRA receipt number ----------- */}
+      <FFormGroup
+        name={'fiscalReceiptNo'}
+        label={intl.get('fiscal_receipt_no')}
+        inline
+      >
+        <FInputGroup name={'fiscalReceiptNo'} />
+      </FFormGroup>
     </Stack>
   );
 }

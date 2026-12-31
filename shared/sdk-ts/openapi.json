@@ -35626,6 +35626,14 @@
           "closingBalance": {
             "type": "number",
             "example": 1500
+          },
+          "taxNumber": {
+            "type": "string",
+            "description": "Tax identification number (TIN)"
+          },
+          "vatNumber": {
+            "type": "string",
+            "description": "VAT registration number (VRN)"
           }
         },
         "required": [
@@ -35647,6 +35655,11 @@
       "SaleInvoiceResponseDto": {
         "type": "object",
         "properties": {
+          "fiscalReceiptNo": {
+            "type": "string",
+            "description": "The TRA receipt number issued by the EFD or VFD",
+            "nullable": true
+          },
           "id": {
             "type": "number",
             "description": "The unique identifier of the sale invoice",
@@ -36015,6 +36028,11 @@
       "CreateSaleInvoiceDto": {
         "type": "object",
         "properties": {
+          "fiscalReceiptNo": {
+            "type": "string",
+            "description": "The TRA receipt number issued by the EFD or VFD",
+            "example": "03TZ123456789"
+          },
           "customerId": {
             "type": "number",
             "description": "Customer ID",
@@ -36151,6 +36169,11 @@
       "EditSaleInvoiceDto": {
         "type": "object",
         "properties": {
+          "fiscalReceiptNo": {
+            "type": "string",
+            "description": "The TRA receipt number issued by the EFD or VFD",
+            "example": "03TZ123456789"
+          },
           "customerId": {
             "type": "number",
             "description": "Customer ID",
@@ -39815,6 +39838,14 @@
       "CreateCustomerDto": {
         "type": "object",
         "properties": {
+          "taxNumber": {
+            "type": "string",
+            "description": "Tax identification number (TIN)"
+          },
+          "vatNumber": {
+            "type": "string",
+            "description": "VAT registration number (VRN)"
+          },
           "billingAddress1": {
             "type": "string",
             "description": "Billing address line 1"
@@ -39977,6 +40008,14 @@
       "EditCustomerDto": {
         "type": "object",
         "properties": {
+          "taxNumber": {
+            "type": "string",
+            "description": "Tax identification number (TIN)"
+          },
+          "vatNumber": {
+            "type": "string",
+            "description": "VAT registration number (VRN)"
+          },
           "billingAddress1": {
             "type": "string",
             "description": "Billing address line 1"
@@ -40310,6 +40349,14 @@
           "closingBalance": {
             "type": "number",
             "example": 1500
+          },
+          "taxNumber": {
+            "type": "string",
+            "description": "Tax identification number (TIN)"
+          },
+          "vatNumber": {
+            "type": "string",
+            "description": "VAT registration number (VRN)"
           }
         },
         "required": [
@@ -40413,6 +40460,14 @@
       "CreateVendorDto": {
         "type": "object",
         "properties": {
+          "taxNumber": {
+            "type": "string",
+            "description": "Tax identification number (TIN)"
+          },
+          "vatNumber": {
+            "type": "string",
+            "description": "VAT registration number (VRN)"
+          },
           "billingAddress1": {
             "type": "string",
             "description": "Billing address line 1"
@@ -40557,6 +40612,14 @@
       "EditVendorDto": {
         "type": "object",
         "properties": {
+          "taxNumber": {
+            "type": "string",
+            "description": "Tax identification number (TIN)"
+          },
+          "vatNumber": {
+            "type": "string",
+            "description": "VAT registration number (VRN)"
+          },
           "billingAddress1": {
             "type": "string",
             "description": "Billing address line 1"
@@ -42089,6 +42152,23 @@
       "SaleReceiptResponseDto": {
         "type": "object",
         "properties": {
+          "isInclusiveTax": {
+            "type": "boolean",
+            "description": "Whether the line prices include the tax"
+          },
+          "taxAmountWithheld": {
+            "type": "number",
+            "description": "Tax amount"
+          },
+          "taxAmountWithheldFormatted": {
+            "type": "string",
+            "description": "Formatted tax amount"
+          },
+          "fiscalReceiptNo": {
+            "type": "string",
+            "description": "The TRA receipt number issued by the EFD or VFD",
+            "nullable": true
+          },
           "id": {
             "type": "number",
             "description": "The unique identifier of the sale receipt",
@@ -42329,6 +42409,9 @@
           }
         },
         "required": [
+          "isInclusiveTax",
+          "taxAmountWithheld",
+          "taxAmountWithheldFormatted",
           "id",
           "receiptDate",
           "receiptNumber",
@@ -42359,6 +42442,16 @@
       "CreateSaleReceiptDto": {
         "type": "object",
         "properties": {
+          "fiscalReceiptNo": {
+            "type": "string",
+            "description": "The TRA receipt number issued by the EFD or VFD",
+            "example": "03TZ123456789"
+          },
+          "isInclusiveTax": {
+            "type": "boolean",
+            "description": "Whether the line prices include the tax",
+            "example": false
+          },
           "customerId": {
             "type": "number",
             "description": "The id of the customer",
@@ -42487,6 +42580,16 @@
       "EditSaleReceiptDto": {
         "type": "object",
         "properties": {
+          "fiscalReceiptNo": {
+            "type": "string",
+            "description": "The TRA receipt number issued by the EFD or VFD",
+            "example": "03TZ123456789"
+          },
+          "isInclusiveTax": {
+            "type": "boolean",
+            "description": "Whether the line prices include the tax",
+            "example": false
+          },
           "customerId": {
             "type": "number",
             "description": "The id of the customer",
@@ -44506,6 +44609,18 @@
       "CreditNoteResponseDto": {
         "type": "object",
         "properties": {
+          "isInclusiveTax": {
+            "type": "boolean",
+            "description": "Whether the line prices include the tax"
+          },
+          "taxAmountWithheld": {
+            "type": "number",
+            "description": "Tax amount"
+          },
+          "taxAmountWithheldFormatted": {
+            "type": "string",
+            "description": "Formatted tax amount"
+          },
           "id": {
             "type": "number",
             "description": "The unique identifier of the credit note",
@@ -44770,6 +44885,9 @@
           }
         },
         "required": [
+          "isInclusiveTax",
+          "taxAmountWithheld",
+          "taxAmountWithheldFormatted",
           "id",
           "creditNoteDate",
           "creditNoteNumber",
@@ -44800,6 +44918,11 @@
       "CreateCreditNoteDto": {
         "type": "object",
         "properties": {
+          "isInclusiveTax": {
+            "type": "boolean",
+            "description": "Whether the line prices include the tax",
+            "example": false
+          },
           "customerId": {
             "type": "number",
             "example": 1,
@@ -44919,6 +45042,11 @@
       "EditCreditNoteDto": {
         "type": "object",
         "properties": {
+          "isInclusiveTax": {
+            "type": "boolean",
+            "description": "Whether the line prices include the tax",
+            "example": false
+          },
           "customerId": {
             "type": "number",
             "example": 1,
@@ -45327,6 +45455,18 @@
       "VendorCreditResponseDto": {
         "type": "object",
         "properties": {
+          "isInclusiveTax": {
+            "type": "boolean",
+            "description": "Whether the line prices include the tax"
+          },
+          "taxAmountWithheld": {
+            "type": "number",
+            "description": "Tax amount"
+          },
+          "taxAmountWithheldFormatted": {
+            "type": "string",
+            "description": "Formatted tax amount"
+          },
           "id": {
             "type": "number",
             "description": "The unique identifier of the vendor credit",
@@ -45605,6 +45745,9 @@
           }
         },
         "required": [
+          "isInclusiveTax",
+          "taxAmountWithheld",
+          "taxAmountWithheldFormatted",
           "id",
           "vendorCreditNumber",
           "vendorCreditDate",
@@ -45627,6 +45770,11 @@
       "CreateVendorCreditDto": {
         "type": "object",
         "properties": {
+          "isInclusiveTax": {
+            "type": "boolean",
+            "description": "Whether the line prices include the tax",
+            "example": false
+          },
           "vendorId": {
             "type": "number",
             "description": "The id of the vendor",
@@ -45738,6 +45886,11 @@
       "EditVendorCreditDto": {
         "type": "object",
         "properties": {
+          "isInclusiveTax": {
+            "type": "boolean",
+            "description": "Whether the line prices include the tax",
+            "example": false
+          },
           "vendorId": {
             "type": "number",
             "description": "The id of the vendor",
@@ -56600,6 +56753,10 @@
             "example": "12-3456789",
             "nullable": true
           },
+          "vatNumber": {
+            "type": "string",
+            "description": "VAT registration number (VRN)"
+          },
           "primaryColor": {
             "type": "string",
             "description": "Primary brand color in hex format",
@@ -56857,6 +57014,11 @@
             "type": "string",
             "description": "Organization tax identification number",
             "example": "12-3456789"
+          },
+          "vatNumber": {
+            "type": "string",
+            "description": "Organization VAT registration number (VRN)",
+            "example": "40-012345-A"
           }
         }
       },
@@ -57969,6 +58131,14 @@
             "format": "date-time",
             "type": "string",
             "example": "2024-01-15T00:00:00Z"
+          },
+          "taxNumber": {
+            "type": "string",
+            "description": "Tax identification number (TIN)"
+          },
+          "vatNumber": {
+            "type": "string",
+            "description": "VAT registration number (VRN)"
           }
         },
         "required": [

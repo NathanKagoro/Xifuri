@@ -8,6 +8,8 @@ export const transformReceiptToBrandingTemplateAttributes = (
   return {
     total: saleReceipt.totalFormatted,
     subtotal: saleReceipt.subtotalFormatted,
+    tax: saleReceipt.taxAmountWithheldFormatted,
+    fiscalReceiptNo: saleReceipt.fiscalReceiptNo ?? '',
     lines: saleReceipt.entries?.map((entry) => ({
       item: entry.item?.name ?? '',
       description: entry.description,

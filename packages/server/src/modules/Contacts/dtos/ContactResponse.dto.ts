@@ -1,3 +1,4 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { ApiProperty } from '@nestjs/swagger';
 
 export class ContactResponseDto {
@@ -126,4 +127,10 @@ export class ContactResponseDto {
 
   @ApiProperty({ example: '2024-01-15T00:00:00Z', required: false })
   updatedAt?: Date;
+
+  @ApiPropertyOptional({ description: 'Tax identification number (TIN)' })
+  taxNumber?: string;
+
+  @ApiPropertyOptional({ description: 'VAT registration number (VRN)' })
+  vatNumber?: string;
 }

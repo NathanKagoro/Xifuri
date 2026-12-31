@@ -78,6 +78,16 @@ export function PreferencesGeneralForm({
         <FInputGroup name={'taxNumber'} fastField={true} />
       </FFormGroup>
 
+      {/* ---------- Organization VAT Number ----------  */}
+      <FFormGroup
+        name={'vatNumber'}
+        label={intl.get('vat_number')}
+        inline={true}
+        fastField={true}
+      >
+        <FInputGroup name={'vatNumber'} fastField={true} />
+      </FFormGroup>
+
       {/* ---------- Industry ----------  */}
       <FFormGroup
         name={'industry'}

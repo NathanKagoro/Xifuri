@@ -24,6 +24,7 @@ export const transformInvoiceToPdfTemplate = (
     dueDate: invoice.dueDateFormatted,
     dateIssue: invoice.invoiceDateFormatted,
     invoiceNumber: invoice.invoiceNo,
+    fiscalReceiptNo: invoice.fiscalReceiptNo ?? '',
 
     total: invoice.totalFormatted,
     subtotal: invoice.subtotalFormatted,

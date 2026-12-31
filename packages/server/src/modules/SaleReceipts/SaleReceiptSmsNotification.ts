@@ -122,7 +122,7 @@ export class SaleReceiptSmsNotification {
       'sale-receipt-details',
     );
 
-    const amount = formatNumber(saleReceipt.amount, {
+    const amount = formatNumber(saleReceipt.total, {
       currencyCode: saleReceipt.currencyCode,
     });
 

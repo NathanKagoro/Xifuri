@@ -9,6 +9,22 @@ import { BranchResponseDto } from '@/modules/Branches/dtos/BranchResponse.dto';
 import { WarehouseResponseDto } from '@/modules/Warehouses/dtos/WarehouseResponse.dto';
 
 export class SaleReceiptResponseDto {
+  @ApiProperty({ description: 'Whether the line prices include the tax' })
+  isInclusiveTax: boolean;
+
+  @ApiProperty({ description: 'Tax amount' })
+  taxAmountWithheld: number;
+
+  @ApiProperty({ description: 'Formatted tax amount' })
+  taxAmountWithheldFormatted: string;
+
+  @ApiProperty({
+    description: 'The TRA receipt number issued by the EFD or VFD',
+    required: false,
+    nullable: true,
+  })
+  fiscalReceiptNo?: string | null;
+
   @ApiProperty({
     description: 'The unique identifier of the sale receipt',
     example: 1,

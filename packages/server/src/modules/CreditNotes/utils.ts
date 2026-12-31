@@ -9,8 +9,9 @@ export const transformCreditNoteToPdfTemplate = (
     creditNoteDate: creditNote.formattedCreditNoteDate,
     creditNoteNumebr: creditNote.creditNoteNumber,
 
-    total: creditNote.formattedAmount,
+    total: creditNote.totalFormatted,
     subtotal: creditNote.formattedSubtotal,
+    tax: creditNote.taxAmountWithheldFormatted,
 
     lines: creditNote.entries?.map((entry) => ({
       item: entry.item?.name ?? '',

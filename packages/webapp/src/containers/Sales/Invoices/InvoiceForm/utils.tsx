@@ -60,6 +60,7 @@ export type InvoiceEntry = {
 export type PaymentMethodFormValue = { enable: boolean };
 
 export type InvoiceFormValues = {
+  fiscalReceiptNo: string;
   customerId: string | number;
   invoiceDate: string;
   dueDate: string;
@@ -112,6 +113,7 @@ export const defaultInvoiceEntry: InvoiceEntry = {
 
 // Default invoice object.
 export const defaultInvoice: InvoiceFormValues = {
+  fiscalReceiptNo: '',
   customerId: '',
   invoiceDate: moment(new Date()).format('YYYY-MM-DD'),
   dueDate: moment().format('YYYY-MM-DD'),

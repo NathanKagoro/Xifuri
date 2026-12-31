@@ -290,6 +290,26 @@ describe('Tanzania VAT (e2e)', () => {
     });
   });
 
+  describe('Printed documents', () => {
+    it.each([
+      ['/sale-receipts', receiptBody],
+      ['/credit-notes', creditNoteBody],
+    ])('shows the VAT and the full total on %s', async (path, body) => {
+      const { id } = await send('post', path as string, (body as any)());
+      const document = await send('get', `${path}/${id}`);
+      expect(document.formatted_amount).toContain('118,000');
+
+      const res = await request(app.getHttpServer())
+        .get(`${path}/${id}`)
+        .set({ ...authHeaders(), Accept: 'application/json+html' })
+        .expect(200);
+      const content = JSON.stringify(res.body);
+
+      expect(content).toContain('18,000');
+      expect(content).toContain('118,000');
+    });
+  });
+
   describe('VAT report', () => {
     it('nets sales, credit notes and purchases for the month', async () => {
       const rate = await createTaxRate(18);

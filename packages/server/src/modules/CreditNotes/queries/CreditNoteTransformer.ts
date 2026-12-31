@@ -9,6 +9,7 @@ export class CreditNoteTransformer extends Transformer {
    */
   public includeAttributes = (): string[] => {
     return [
+      'taxAmountWithheldFormatted',
       'formattedCreditsRemaining',
       'formattedCreditsRemainingAmount',
       'formattedCreditNoteDate',
@@ -58,7 +59,7 @@ export class CreditNoteTransformer extends Transformer {
    * @returns {string}
    */
   protected formattedAmount = (credit): string => {
-    return this.formatMoney(credit.amount, {
+    return this.formatMoney(credit.total, {
       currencyCode: credit.currencyCode,
     });
   };
@@ -202,5 +203,17 @@ export class CreditNoteTransformer extends Transformer {
    */
   protected attachments = (creditNote) => {
     return this.item(creditNote.attachments, new AttachmentTransformer());
+  };
+
+  /**
+   * Retrieves the formatted tax amount, empty when there is no tax.
+   * @returns {string}
+   */
+  protected taxAmountWithheldFormatted = (credit): string => {
+    return credit.taxAmountWithheld
+      ? this.formatNumber(credit.taxAmountWithheld, {
+          currencyCode: credit.currencyCode,
+        })
+      : '';
   };
 }

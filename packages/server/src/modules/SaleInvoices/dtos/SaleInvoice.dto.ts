@@ -12,6 +12,7 @@ import {
   IsNotEmpty,
   IsNumber,
   IsString,
+  MaxLength,
   Min,
   ValidateNested,
 } from 'class-validator';
@@ -43,6 +44,16 @@ class AttachmentDto {
 }
 
 class CommandSaleInvoiceDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(60)
+  @ApiProperty({
+    description: 'The TRA receipt number issued by the EFD or VFD',
+    example: '03TZ123456789',
+    required: false,
+  })
+  fiscalReceiptNo?: string;
+
   @ToNumber()
   @IsInt()
   @IsNotEmpty()

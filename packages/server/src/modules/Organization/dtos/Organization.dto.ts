@@ -1,3 +1,5 @@
+import { Transform } from 'class-transformer';
+import { formatTaxNumber, formatVatNumber } from '@/utils/tax-identity';
 import * as momentTz from 'moment-timezone';
 import {
   IsHexColor,
@@ -201,5 +203,15 @@ export class UpdateOrganizationDto {
     description: 'Organization tax identification number',
     example: '12-3456789',
   })
+  @Transform(({ value }) => formatTaxNumber(value))
   taxNumber?: string;
+
+  @IsOptional()
+  @IsString()
+  @Transform(({ value }) => formatVatNumber(value))
+  @ApiPropertyOptional({
+    description: 'Organization VAT registration number (VRN)',
+    example: '40-012345-A',
+  })
+  vatNumber?: string;
 }

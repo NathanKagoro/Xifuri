@@ -23,5 +23,6 @@ export interface GeneralFormValues {
   dateFormat: string;
   timezone: string;
   taxNumber?: string;
+  vatNumber?: string;
   address: GeneralFormAddress;
 }

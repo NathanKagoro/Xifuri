@@ -7,6 +7,15 @@ import { CustomerResponseDto } from '@/modules/Customers/dtos/CustomerResponse.d
 import { DiscountType } from '@/common/types/Discount';
 
 export class CreditNoteResponseDto {
+  @ApiProperty({ description: 'Whether the line prices include the tax' })
+  isInclusiveTax: boolean;
+
+  @ApiProperty({ description: 'Tax amount' })
+  taxAmountWithheld: number;
+
+  @ApiProperty({ description: 'Formatted tax amount' })
+  taxAmountWithheldFormatted: string;
+
   @ApiProperty({
     description: 'The unique identifier of the credit note',
     example: 1,

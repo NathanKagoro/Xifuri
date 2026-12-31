@@ -161,6 +161,14 @@ export function VendorFormBasicSection() {
           fastField
         />
       </FFormGroup>
+
+      {/*------------ Tax identity -----------*/}
+      <FFormGroup name={'taxNumber'} label={intl.get('tax_number')} inline>
+        <FInputGroup name={'taxNumber'} placeholder={'123-456-789'} />
+      </FFormGroup>
+      <FFormGroup name={'vatNumber'} label={intl.get('vat_number')} inline>
+        <FInputGroup name={'vatNumber'} placeholder={'40-012345-A'} />
+      </FFormGroup>
     </Box>
   );
 }

@@ -38,6 +38,7 @@ export interface IOrganizationUpdateDTO {
   fiscalYear?: string;
   industry?: string;
   taxNumber?: string;
+  vatNumber?: string;
   primaryColor?: string;
   logoKey?: string;
   address?: OrganizationAddressDTO;

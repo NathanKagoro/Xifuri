@@ -72,6 +72,8 @@ export class Vendor extends TenantBaseModel {
   active: boolean;
 
   code?: string;
+  taxNumber?: string;
+  vatNumber?: string;
 
   /**
    * Query builder.

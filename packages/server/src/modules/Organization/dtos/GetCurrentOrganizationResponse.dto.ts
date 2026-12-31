@@ -65,6 +65,9 @@ export class OrganizationMetadataResponseDto {
   })
   taxNumber: string;
 
+  @ApiPropertyOptional({ description: 'VAT registration number (VRN)' })
+  vatNumber?: string;
+
   @ApiPropertyOptional({
     description: 'Primary brand color in hex format',
     example: '#4285F4',

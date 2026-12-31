@@ -260,6 +260,7 @@ export interface InvoicePdfTemplateAttributes {
   // Customer Address
   showCustomerAddress: boolean;
   customerAddress: string;
+  fiscalReceiptNo: string;
 
   // Company address
   showCompanyAddress: boolean;

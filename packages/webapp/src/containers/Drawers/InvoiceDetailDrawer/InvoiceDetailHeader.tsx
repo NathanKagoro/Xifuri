@@ -82,6 +82,10 @@ export function InvoiceDetailHeader() {
               children={defaultTo(invoice.referenceNo, '--')}
             />
             <DetailItem
+              label={intl.get('fiscal_receipt_no')}
+              children={defaultTo(invoice.fiscalReceiptNo, '--')}
+            />
+            <DetailItem
               label={intl.get('invoice.details.created_at')}
               children={invoice.createdAtFormatted}
             />

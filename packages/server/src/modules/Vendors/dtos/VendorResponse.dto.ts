@@ -1,3 +1,4 @@
+import { ApiPropertyOptional } from '@nestjs/swagger';
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 
@@ -118,4 +119,10 @@ export class VendorResponseDto {
 
   @ApiProperty({ example: 1500.0 })
   closingBalance: number;
+
+  @ApiPropertyOptional({ description: 'Tax identification number (TIN)' })
+  taxNumber?: string;
+
+  @ApiPropertyOptional({ description: 'VAT registration number (VRN)' })
+  vatNumber?: string;
 }

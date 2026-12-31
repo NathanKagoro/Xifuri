@@ -52,6 +52,7 @@ export class SaleReceipt extends ExtendedModel {
   public adjustment!: number;
   public isInclusiveTax!: boolean;
   public taxAmountWithheld!: number;
+  public fiscalReceiptNo?: string | null;
 
   public branchId!: number;
   public warehouseId!: number;

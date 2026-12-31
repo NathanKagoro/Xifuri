@@ -98,6 +98,7 @@ export const defaultCreditNoteBrandingAttributes = {
   // # Customer address
   showCustomerAddress: true,
   customerAddress: '',
+  tax: '',
 
   // # Company address
   showCompanyAddress: true,

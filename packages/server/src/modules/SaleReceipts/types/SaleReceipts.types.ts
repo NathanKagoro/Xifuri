@@ -98,6 +98,8 @@ export interface ISaleReceiptBrandingTemplateAttributes {
   // Customer Address
   showCustomerAddress: boolean;
   customerAddress: string;
+  tax: string;
+  fiscalReceiptNo: string;
 
   // Company address
   showCompanyAddress: boolean;

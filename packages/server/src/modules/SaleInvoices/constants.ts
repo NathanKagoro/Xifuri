@@ -186,6 +186,7 @@ export const defaultInvoicePdfTemplateAttributes = {
   // # Customer address
   showCustomerAddress: true,
   customerAddress: '',
+  fiscalReceiptNo: '',
 
   // # Company address
   showCompanyAddress: true,

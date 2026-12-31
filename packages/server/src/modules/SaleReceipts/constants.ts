@@ -82,6 +82,8 @@ export const defaultSaleReceiptBrandingAttributes = {
   // # Customer address
   showCustomerAddress: true,
   customerAddress: '',
+  tax: '',
+  fiscalReceiptNo: '',
 
   // # Company address
   showCompanyAddress: true,

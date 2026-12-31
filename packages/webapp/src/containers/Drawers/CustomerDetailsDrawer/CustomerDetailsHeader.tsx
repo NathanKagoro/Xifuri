@@ -60,6 +60,14 @@ export function CustomerDetailsHeader() {
           children={defaultTo(customer?.website, '--')}
         />
         <DetailItem
+          label={intl.get('tax_number')}
+          children={defaultTo(customer?.taxNumber, '--')}
+        />
+        <DetailItem
+          label={intl.get('vat_number')}
+          children={defaultTo(customer?.vatNumber, '--')}
+        />
+        <DetailItem
           label={intl.get('customer.drawer.label.opening_balance')}
           children={customer?.formattedOpeningBalance}
         />

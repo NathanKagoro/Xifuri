@@ -7,6 +7,15 @@ import { VendorResponseDto } from '@/modules/Vendors/dtos/VendorResponse.dto';
 import { DiscountType } from '@/common/types/Discount';
 
 export class VendorCreditResponseDto {
+  @ApiProperty({ description: 'Whether the line prices include the tax' })
+  isInclusiveTax: boolean;
+
+  @ApiProperty({ description: 'Tax amount' })
+  taxAmountWithheld: number;
+
+  @ApiProperty({ description: 'Formatted tax amount' })
+  taxAmountWithheldFormatted: string;
+
   @ApiProperty({
     description: 'The unique identifier of the vendor credit',
     example: 1,

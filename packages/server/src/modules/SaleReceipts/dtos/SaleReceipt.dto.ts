@@ -13,6 +13,7 @@ import {
   IsOptional,
   IsPositive,
   IsString,
+  MaxLength,
   ValidateNested,
 } from 'class-validator';
 
@@ -29,6 +30,16 @@ class AttachmentDto {
 }
 
 export class CommandSaleReceiptDto {
+  @IsOptional()
+  @IsString()
+  @MaxLength(60)
+  @ApiProperty({
+    description: 'The TRA receipt number issued by the EFD or VFD',
+    example: '03TZ123456789',
+    required: false,
+  })
+  fiscalReceiptNo?: string;
+
   @IsOptional()
   @IsBoolean()
   @ApiProperty({

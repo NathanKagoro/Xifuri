@@ -24,6 +24,7 @@ const defaultValues: GeneralFormValues = {
   dateFormat: '',
   timezone: '',
   taxNumber: '',
+  vatNumber: '',
   address: {},
 };
 

@@ -6,6 +6,7 @@ const Schema = Yup.object().shape({
   taxNumber: Yup.string()
     .nullable()
     .label(intl.get('organization_tax_number_')),
+  vatNumber: Yup.string().max(30).nullable().label(intl.get('vat_number')),
   industry: Yup.string().nullable().label(intl.get('organization_industry_')),
   location: Yup.string().nullable().label(intl.get('location')),
   baseCurrency: Yup.string().required().label(intl.get('base_currency_')),

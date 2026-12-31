@@ -5,7 +5,7 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 | Stage | Status |
 | --- | --- |
 | 1. VAT | Done and tested |
-| 2. Tax identity | Not started |
+| 2. Tax identity | Done and tested |
 | 3. Online payments | Not started |
 | 4. Withholding tax | Not started |
 | 5. Swahili | Not started |
@@ -15,7 +15,7 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 
 ## Next step
 
-Start stage 2: TIN, VRN and TRA receipt number fields.
+Start stage 3: payment gateways, in `packages/server/src/modules/TanzaniaPayments`.
 
 ## Bugs found in the original code and fixed
 

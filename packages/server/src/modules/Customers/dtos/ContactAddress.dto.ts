@@ -1,8 +1,30 @@
-import { IsEmail, IsString } from 'class-validator';
+import { IsEmail, IsString, MaxLength } from 'class-validator';
+import { Transform } from 'class-transformer';
+import { formatTaxNumber, formatVatNumber } from '@/utils/tax-identity';
 import { ApiProperty } from '@nestjs/swagger';
 import { IsOptional } from '@/common/decorators/Validators';
 
 export class ContactAddressDto {
+  @ApiProperty({
+    required: false,
+    description: 'Tax identification number (TIN)',
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(30)
+  @Transform(({ value }) => formatTaxNumber(value))
+  taxNumber?: string;
+
+  @ApiProperty({
+    required: false,
+    description: 'VAT registration number (VRN)',
+  })
+  @IsOptional()
+  @IsString()
+  @MaxLength(30)
+  @Transform(({ value }) => formatVatNumber(value))
+  vatNumber?: string;
+
   @ApiProperty({ required: false, description: 'Billing address line 1' })
   @IsOptional()
   @IsString()

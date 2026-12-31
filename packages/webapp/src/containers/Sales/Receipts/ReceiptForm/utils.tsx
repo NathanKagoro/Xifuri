@@ -48,6 +48,7 @@ export type ReceiptEntry = {
 };
 
 export type ReceiptFormValues = {
+  fiscalReceiptNo: string;
   inclusiveExclusiveTax: TaxType;
   customerId: string | number;
   depositAccountId: string | number;
@@ -99,6 +100,7 @@ const defaultReceiptEntryReq = {
 };
 
 export const defaultReceipt: ReceiptFormValues = {
+  fiscalReceiptNo: '',
   inclusiveExclusiveTax: TaxType.Inclusive,
   customerId: '',
   depositAccountId: '',

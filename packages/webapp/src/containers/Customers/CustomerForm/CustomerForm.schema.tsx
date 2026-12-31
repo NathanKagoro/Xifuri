@@ -17,6 +17,8 @@ const Schema = Yup.object().shape({
   workPhone: Yup.string().nullable(),
   personalPhone: Yup.string().nullable(),
   website: Yup.string().url().nullable(),
+  taxNumber: Yup.string().max(30).nullable(),
+  vatNumber: Yup.string().max(30).nullable(),
 
   active: Yup.boolean(),
   note: Yup.string().trim(),

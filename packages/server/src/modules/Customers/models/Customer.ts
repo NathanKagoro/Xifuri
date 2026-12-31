@@ -70,6 +70,8 @@ export class Customer extends TenantBaseModel {
   active: boolean;
 
   code?: string;
+  taxNumber?: string;
+  vatNumber?: string;
 
   /**
    * Query builder.

@@ -11,6 +11,8 @@ export class TenantMetadata extends BaseModel {
   public tenantId!: number;
   public industry!: string;
   public location!: string;
+  public taxNumber?: string;
+  public vatNumber?: string;
   public language!: string;
   public timezone!: string;
   public dateFormat!: string;
@@ -80,6 +82,8 @@ export class TenantMetadata extends BaseModel {
       postalCode: this.address?.postalCode,
       phone: this.address?.phone,
       country: addressCountry?.name ?? '',
+      taxNumber: this.taxNumber,
+      vatNumber: this.vatNumber,
     });
   }
 }

@@ -1,4 +1,7 @@
 {
+  "tax_number": "TIN",
+  "vat_number": "VRN",
+  "fiscal_receipt_no": "TRA receipt no.",
   "expense.tax_included": "Tax included",
   "email_or_phone_number": "Email or phone number",
   "password": "Password",

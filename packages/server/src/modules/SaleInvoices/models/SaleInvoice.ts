@@ -51,6 +51,7 @@ const SALE_INVOICE_DUE_AMOUNT_SQL = `GREATEST(
 @InjectModelDefaultViews(SaleInvoiceDefaultViews)
 export class SaleInvoice extends TenantBaseModel {
   public taxAmountWithheld: number;
+  public fiscalReceiptNo?: string | null;
   public balance: number;
   public paymentAmount: number;
   public exchangeRate: number;

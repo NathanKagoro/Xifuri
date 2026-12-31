@@ -9281,8 +9281,14 @@ export interface components {
             localOpeningBalance: number;
             /** @example 1500 */
             closingBalance: number;
+            /** @description Tax identification number (TIN) */
+            taxNumber?: string;
+            /** @description VAT registration number (VRN) */
+            vatNumber?: string;
         };
         SaleInvoiceResponseDto: {
+            /** @description The TRA receipt number issued by the EFD or VFD */
+            fiscalReceiptNo?: string | null;
             /**
              * @description The unique identifier of the sale invoice
              * @example 1
@@ -9571,6 +9577,11 @@ export interface components {
         };
         CreateSaleInvoiceDto: {
             /**
+             * @description The TRA receipt number issued by the EFD or VFD
+             * @example 03TZ123456789
+             */
+            fiscalReceiptNo?: string;
+            /**
              * @description Customer ID
              * @example 1
              */
@@ -9678,6 +9689,11 @@ export interface components {
             attachments: string[];
         };
         EditSaleInvoiceDto: {
+            /**
+             * @description The TRA receipt number issued by the EFD or VFD
+             * @example 03TZ123456789
+             */
+            fiscalReceiptNo?: string;
             /**
              * @description Customer ID
              * @example 1
@@ -11934,6 +11950,10 @@ export interface components {
             pagination: components["schemas"]["CustomersPaginationDto"];
         };
         CreateCustomerDto: {
+            /** @description Tax identification number (TIN) */
+            taxNumber?: string;
+            /** @description VAT registration number (VRN) */
+            vatNumber?: string;
             /** @description Billing address line 1 */
             billingAddress1?: string;
             /** @description Billing address line 2 */
@@ -12052,6 +12072,10 @@ export interface components {
             code?: string;
         };
         EditCustomerDto: {
+            /** @description Tax identification number (TIN) */
+            taxNumber?: string;
+            /** @description VAT registration number (VRN) */
+            vatNumber?: string;
             /** @description Billing address line 1 */
             billingAddress1?: string;
             /** @description Billing address line 2 */
@@ -12238,6 +12262,10 @@ export interface components {
             localOpeningBalance: number;
             /** @example 1500 */
             closingBalance: number;
+            /** @description Tax identification number (TIN) */
+            taxNumber?: string;
+            /** @description VAT registration number (VRN) */
+            vatNumber?: string;
         };
         VendorsPaginationDto: {
             /** @example 1 */
@@ -12279,6 +12307,10 @@ export interface components {
             nonDeletableIds: number[];
         };
         CreateVendorDto: {
+            /** @description Tax identification number (TIN) */
+            taxNumber?: string;
+            /** @description VAT registration number (VRN) */
+            vatNumber?: string;
             /** @description Billing address line 1 */
             billingAddress1?: string;
             /** @description Billing address line 2 */
@@ -12359,6 +12391,10 @@ export interface components {
             code?: string;
         };
         EditVendorDto: {
+            /** @description Tax identification number (TIN) */
+            taxNumber?: string;
+            /** @description VAT registration number (VRN) */
+            vatNumber?: string;
             /** @description Billing address line 1 */
             billingAddress1?: string;
             /** @description Billing address line 2 */
@@ -13291,6 +13327,14 @@ export interface components {
             defaultTemplateId: number | null;
         };
         SaleReceiptResponseDto: {
+            /** @description Whether the line prices include the tax */
+            isInclusiveTax: boolean;
+            /** @description Tax amount */
+            taxAmountWithheld: number;
+            /** @description Formatted tax amount */
+            taxAmountWithheldFormatted: string;
+            /** @description The TRA receipt number issued by the EFD or VFD */
+            fiscalReceiptNo?: string | null;
             /**
              * @description The unique identifier of the sale receipt
              * @example 1
@@ -13495,6 +13539,16 @@ export interface components {
         };
         CreateSaleReceiptDto: {
             /**
+             * @description The TRA receipt number issued by the EFD or VFD
+             * @example 03TZ123456789
+             */
+            fiscalReceiptNo?: string;
+            /**
+             * @description Whether the line prices include the tax
+             * @example false
+             */
+            isInclusiveTax?: boolean;
+            /**
              * @description The id of the customer
              * @example 1
              */
@@ -13594,6 +13648,16 @@ export interface components {
             adjustment: number;
         };
         EditSaleReceiptDto: {
+            /**
+             * @description The TRA receipt number issued by the EFD or VFD
+             * @example 03TZ123456789
+             */
+            fiscalReceiptNo?: string;
+            /**
+             * @description Whether the line prices include the tax
+             * @example false
+             */
+            isInclusiveTax?: boolean;
             /**
              * @description The id of the customer
              * @example 1
@@ -14895,6 +14959,12 @@ export interface components {
             customerName: string;
         };
         CreditNoteResponseDto: {
+            /** @description Whether the line prices include the tax */
+            isInclusiveTax: boolean;
+            /** @description Tax amount */
+            taxAmountWithheld: number;
+            /** @description Formatted tax amount */
+            taxAmountWithheldFormatted: string;
             /**
              * @description The unique identifier of the credit note
              * @example 1
@@ -15135,6 +15205,11 @@ export interface components {
         };
         CreateCreditNoteDto: {
             /**
+             * @description Whether the line prices include the tax
+             * @example false
+             */
+            isInclusiveTax?: boolean;
+            /**
              * @description The customer ID
              * @example 1
              */
@@ -15222,6 +15297,11 @@ export interface components {
             defaultTemplateId: number;
         };
         EditCreditNoteDto: {
+            /**
+             * @description Whether the line prices include the tax
+             * @example false
+             */
+            isInclusiveTax?: boolean;
             /**
              * @description The customer ID
              * @example 1
@@ -15447,6 +15527,12 @@ export interface components {
             entries: components["schemas"]["ApplyCreditNoteInvoiceEntryDto"][];
         };
         VendorCreditResponseDto: {
+            /** @description Whether the line prices include the tax */
+            isInclusiveTax: boolean;
+            /** @description Tax amount */
+            taxAmountWithheld: number;
+            /** @description Formatted tax amount */
+            taxAmountWithheldFormatted: string;
             /**
              * @description The unique identifier of the vendor credit
              * @example 1
@@ -15698,6 +15784,11 @@ export interface components {
         };
         CreateVendorCreditDto: {
             /**
+             * @description Whether the line prices include the tax
+             * @example false
+             */
+            isInclusiveTax?: boolean;
+            /**
              * @description The id of the vendor
              * @example 1
              */
@@ -15783,6 +15874,11 @@ export interface components {
             adjustment: number;
         };
         EditVendorCreditDto: {
+            /**
+             * @description Whether the line prices include the tax
+             * @example false
+             */
+            isInclusiveTax?: boolean;
             /**
              * @description The id of the vendor
              * @example 1
@@ -20570,6 +20666,8 @@ export interface components {
              * @example 12-3456789
              */
             taxNumber?: string | null;
+            /** @description VAT registration number (VRN) */
+            vatNumber?: string;
             /**
              * @description Primary brand color in hex format
              * @example #4285F4
@@ -20757,6 +20855,11 @@ export interface components {
              * @example 12-3456789
              */
             taxNumber?: string;
+            /**
+             * @description Organization VAT registration number (VRN)
+             * @example 40-012345-A
+             */
+            vatNumber?: string;
         };
         WorkspaceMetadataDto: {
             name: string;
@@ -21377,6 +21480,10 @@ export interface components {
              * @example 2024-01-15T00:00:00Z
              */
             updatedAt?: string;
+            /** @description Tax identification number (TIN) */
+            taxNumber?: string;
+            /** @description VAT registration number (VRN) */
+            vatNumber?: string;
         };
         NotificationResponseDto: {
             /** @example 1 */

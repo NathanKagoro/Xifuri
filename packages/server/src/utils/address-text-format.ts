@@ -9,6 +9,8 @@ interface OrganizationAddressFormatArgs {
   country?: string;
   postalCode?: string;
   phone?: string;
+  taxNumber?: string;
+  vatNumber?: string;
 }
 
 const SANITIZE_OPTIONS: sanitizeHtml.IOptions = {
@@ -22,6 +24,8 @@ export const defaultOrganizationAddressFormat = `
 {CITY} {STATE} {POSTAL_CODE}
 {COUNTRY}
 {PHONE}
+{TAX_NUMBER}
+{VAT_NUMBER}
 `;
 /**
  * Formats the address text based on the provided message and arguments.
@@ -64,6 +68,8 @@ export const organizationAddressTextFormat = (
     POSTAL_CODE: args.postalCode || '',
     COUNTRY: args.country || '',
     PHONE: args.phone || '',
+    TAX_NUMBER: args.taxNumber ? `TIN: ${args.taxNumber}` : '',
+    VAT_NUMBER: args.vatNumber ? `VRN: ${args.vatNumber}` : '',
   };
   return formatText(message, replacements);
 };
@@ -78,6 +84,8 @@ interface ContactBillingAddressArgs {
   billingAddressPostcode?: string;
   billingAddressPhone?: string;
   email?: string;
+  taxNumber?: string;
+  vatNumber?: string;
 }
 
 interface ContactAddressTextFormatArgs {
@@ -98,6 +106,8 @@ export const defaultContactAddressFormat = `{CONTACT_NAME}
 {CITY} {STATE} {POSTAL_CODE}
 {COUNTRY}
 {PHONE}
+{TAX_NUMBER}
+{VAT_NUMBER}
 `;
 
 export const contactAddressTextFormat = (
@@ -126,6 +136,8 @@ export const contactAddressTextFormat = (
     COUNTRY: args.country || '',
     EMAIL: args?.email || '',
     PHONE: args?.phone || '',
+    TAX_NUMBER: contact.taxNumber ? `TIN: ${contact.taxNumber}` : '',
+    VAT_NUMBER: contact.vatNumber ? `VRN: ${contact.vatNumber}` : '',
   };
   return formatText(message, replacements);
 };

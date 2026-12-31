@@ -10,6 +10,7 @@ export class SaleReceiptTransformer extends Transformer {
    */
   public includeAttributes = (): string[] => {
     return [
+      'taxAmountWithheldFormatted',
       'formattedSubtotal',
       'formattedAmount',
       'formattedReceiptDate',
@@ -106,7 +107,7 @@ export class SaleReceiptTransformer extends Transformer {
    * @returns {string}
    */
   protected formattedAmount = (receipt: SaleReceipt): string => {
-    return this.formatMoney(receipt.amount, {
+    return this.formatMoney(receipt.total, {
       currencyCode: receipt.currencyCode,
     });
   };
@@ -168,5 +169,17 @@ export class SaleReceiptTransformer extends Transformer {
    */
   protected attachments = (receipt: SaleReceipt) => {
     return this.item(receipt.attachments, new AttachmentTransformer());
+  };
+
+  /**
+   * Retrieves the formatted tax amount, empty when there is no tax.
+   * @returns {string}
+   */
+  protected taxAmountWithheldFormatted = (receipt: SaleReceipt): string => {
+    return receipt.taxAmountWithheld
+      ? this.formatNumber(receipt.taxAmountWithheld, {
+          currencyCode: receipt.currencyCode,
+        })
+      : '';
   };
 }
