@@ -1,6 +1,6 @@
 import { useFormikContext } from 'formik';
 import * as FF from 'fp-ts/function';
-import { first } from 'lodash';
+import { first, omit } from 'lodash';
 import moment from 'moment';
 import React from 'react';
 import { useVendorCreditNoteFormContext } from './VendorCreditNoteFormProvider';
@@ -18,6 +18,8 @@ import {
 } from '@/containers/Entries/utils';
 import { getEntryBatchRequest } from '@/ee/batches/components/utils';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
+import { useEntriesExclusiveTaxAmount } from '@/containers/Entries/EntriesTax';
+import { TaxType } from '@/interfaces/TaxRates';
 import {
   defaultFastFieldShouldUpdate,
   transformToForm,
@@ -31,6 +33,9 @@ import {
 export const MIN_LINES_NUMBER = 1;
 
 export type VendorCreditEntry = {
+  taxRateId: string | number;
+  taxRate: string | number;
+  taxAmount: string | number;
   batchId?: number | null;
   batches?: ItemEntryBatchAllocation[];
   index: number;
@@ -44,6 +49,7 @@ export type VendorCreditEntry = {
 };
 
 export type VendorCreditFormValues = {
+  inclusiveExclusiveTax: TaxType;
   vendorId: string | number;
   vendorCreditNumber: string;
   vendorCreditNumberManually: string | boolean;
@@ -64,6 +70,9 @@ export type VendorCreditFormValues = {
 
 // Default vendor credit entry.
 export const defaultVendorCreditEntry: VendorCreditEntry = {
+  taxRateId: '',
+  taxRate: '',
+  taxAmount: '',
   batchId: null,
   batches: [],
   index: 0,
@@ -78,6 +87,7 @@ export const defaultVendorCreditEntry: VendorCreditEntry = {
 
 // Default vendor credit note.
 export const defaultVendorCredit: VendorCreditFormValues = {
+  inclusiveExclusiveTax: TaxType.Inclusive,
   vendorId: '',
   vendorCreditNumber: '',
   vendorCreditNumberManually: false,
@@ -127,6 +137,10 @@ export function transformToEditForm(
       vendorCredit,
       defaultVendorCredit,
     ) as Partial<VendorCreditFormValues>),
+    inclusiveExclusiveTax: (vendorCredit as { isInclusiveTax?: boolean })
+      .isInclusiveTax
+      ? TaxType.Inclusive
+      : TaxType.Exclusive,
     entries,
     attachments: transformAttachmentsToForm(vendorCredit),
   };
@@ -134,6 +148,7 @@ export function transformToEditForm(
 
 // Vendor credit entry request schema (without computed `amount`).
 const defaultReqVendorCreditEntry = {
+  taxRateId: '',
   index: 0,
   itemId: '',
   rate: '',
@@ -178,7 +193,8 @@ export function transformFormValuesToRequest(
   values: VendorCreditFormValues,
 ): CreateVendorCreditBody {
   return {
-    ...values,
+    ...omit(values, ['inclusiveExclusiveTax']),
+    isInclusiveTax: values.inclusiveExclusiveTax === TaxType.Inclusive,
     entries: transformEntriesToSubmit(filterNonZeroEntries(values.entries)),
     open: false,
     attachments: transformAttachmentsToRequest(values),
@@ -212,6 +228,7 @@ export const entriesFieldShouldUpdate = (
   oldProps: FastFieldShouldUpdateProps,
 ): boolean => {
   return (
+    newProps.taxRates !== oldProps.taxRates ||
     newProps.items !== oldProps.items ||
     defaultFastFieldShouldUpdate(newProps, oldProps)
   );
@@ -341,8 +358,9 @@ export const useVendorCreditTotal = () => {
   const subtotal = useVendorCreditSubtotal();
   const discountAmount = useVendorCreditDiscountAmount();
   const adjustmentAmount = useVendorCreditAdjustmentAmount();
+  const taxAmount = useEntriesExclusiveTaxAmount();
 
-  return subtotal + adjustmentAmount - discountAmount;
+  return subtotal + adjustmentAmount - discountAmount + taxAmount;
 };
 
 /**

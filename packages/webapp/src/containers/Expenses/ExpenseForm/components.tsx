@@ -16,6 +16,7 @@ import {
   AccountsListFieldCell,
   CheckBoxFieldCell,
 } from '@/components/DataTableCells';
+import { TaxRatesSuggestInputCell } from '@/components/TaxRates/TaxRatesSuggestInputCell';
 import { CellType, Align } from '@/constants';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 
@@ -99,8 +100,10 @@ export function ExpenseAmountHeaderCell({
  */
 export function useExpenseFormTableColumns({
   landedCost,
+  enableTaxRates,
 }: {
   landedCost: boolean;
+  enableTaxRates: boolean;
 }) {
   return React.useMemo(
     () => [
@@ -131,6 +134,17 @@ export function useExpenseFormTableColumns({
         disableSortBy: true,
         width: 100,
       },
+      ...(enableTaxRates
+        ? [
+            {
+              Header: intl.get('expense.tax_included'),
+              accessor: 'taxRateId',
+              Cell: TaxRatesSuggestInputCell,
+              disableSortBy: true,
+              width: 40,
+            },
+          ]
+        : []),
       ...(landedCost
         ? [
             {
@@ -154,7 +168,7 @@ export function useExpenseFormTableColumns({
         align: Align.Center,
       },
     ],
-    [],
+    [enableTaxRates, landedCost],
   );
 }
 /**

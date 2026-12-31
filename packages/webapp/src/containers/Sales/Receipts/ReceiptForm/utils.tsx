@@ -19,6 +19,8 @@ import {
 } from '@/containers/Entries/utils';
 import { getEntryBatchRequest } from '@/ee/batches/components/utils';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
+import { useEntriesExclusiveTaxAmount } from '@/containers/Entries/EntriesTax';
+import { TaxType } from '@/interfaces/TaxRates';
 import {
   defaultFastFieldShouldUpdate,
   repeatValue,
@@ -30,6 +32,9 @@ import {
 export const MIN_LINES_NUMBER = 1;
 
 export type ReceiptEntry = {
+  taxRateId: string | number;
+  taxRate: string | number;
+  taxAmount: string | number;
   batchId?: number | null;
   batches?: ItemEntryBatchAllocation[];
   index: number;
@@ -43,6 +48,7 @@ export type ReceiptEntry = {
 };
 
 export type ReceiptFormValues = {
+  inclusiveExclusiveTax: TaxType;
   customerId: string | number;
   depositAccountId: string | number;
   receiptNumber: string;
@@ -66,6 +72,9 @@ export type ReceiptFormValues = {
 };
 
 export const defaultReceiptEntry: ReceiptEntry = {
+  taxRateId: '',
+  taxRate: '',
+  taxAmount: '',
   batchId: null,
   batches: [],
   index: 0,
@@ -79,6 +88,7 @@ export const defaultReceiptEntry: ReceiptEntry = {
 };
 
 const defaultReceiptEntryReq = {
+  taxRateId: '',
   index: 0,
   itemId: '',
   rate: '',
@@ -89,6 +99,7 @@ const defaultReceiptEntryReq = {
 };
 
 export const defaultReceipt: ReceiptFormValues = {
+  inclusiveExclusiveTax: TaxType.Inclusive,
   customerId: '',
   depositAccountId: '',
   receiptNumber: '',
@@ -151,6 +162,10 @@ export function transformToEditForm(
   return {
     ...defaultReceipt,
     ...(transformToForm(receipt, defaultReceipt) as Partial<ReceiptFormValues>),
+    inclusiveExclusiveTax: (receipt as { isInclusiveTax?: boolean })
+      .isInclusiveTax
+      ? TaxType.Inclusive
+      : TaxType.Exclusive,
     entries,
     attachments,
   };
@@ -164,6 +179,7 @@ export const entriesFieldShouldUpdate = (
   oldProps: FastFieldShouldUpdateProps,
 ): boolean => {
   return (
+    newProps.taxRates !== oldProps.taxRates ||
     newProps.items !== oldProps.items ||
     defaultFastFieldShouldUpdate(newProps, oldProps)
   );
@@ -232,7 +248,12 @@ export const transformFormValuesToRequest = (
   const attachments = transformAttachmentsToRequest(values);
 
   return {
-    ...omit(values, ['receiptNumberManually', 'receiptNumber']),
+    ...omit(values, [
+      'receiptNumberManually',
+      'receiptNumber',
+      'inclusiveExclusiveTax',
+    ]),
+    isInclusiveTax: values.inclusiveExclusiveTax === TaxType.Inclusive,
     ...(values.receiptNumberManually && {
       receiptNumber: values.receiptNumber,
     }),
@@ -358,8 +379,9 @@ export const useReceiptTotal = () => {
   const subtotal = useReceiptSubtotal();
   const adjustmentAmount = useReceiptAdjustmentAmount();
   const discountAmount = useReceiptDiscountAmount();
+  const taxAmount = useEntriesExclusiveTaxAmount();
 
-  return subtotal - discountAmount + adjustmentAmount;
+  return subtotal - discountAmount + adjustmentAmount + taxAmount;
 };
 
 /**

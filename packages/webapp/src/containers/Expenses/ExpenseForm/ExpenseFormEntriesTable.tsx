@@ -4,6 +4,7 @@ import { useExpenseFormTableColumns } from './components';
 import { useExpenseFormContext } from './ExpenseFormPageProvider';
 import type { ExpenseEntry } from './types';
 import { DataTableEditable } from '@/components';
+import { useEntriesTaxRates } from '@/containers/Entries/EntriesTax';
 import {
   saveInvoke,
   updateTableCell,
@@ -35,8 +36,12 @@ export function ExpenseFormEntriesTable({
   minLines = 1,
 }: ExpenseFormEntriesTableProps) {
   const { accounts } = useExpenseFormContext();
+  const taxRates = useEntriesTaxRates();
 
-  const columns = useExpenseFormTableColumns({ landedCost });
+  const columns = useExpenseFormTableColumns({
+    landedCost,
+    enableTaxRates: !!taxRates?.length,
+  });
 
   const handleUpdateData = useCallback(
     (rowIndex: number, columnId: string, value: unknown) => {
@@ -72,6 +77,7 @@ export function ExpenseFormEntriesTable({
       sticky={true}
       payload={{
         accounts: accounts,
+        taxRates: taxRates ?? [],
         errors: error,
         updateData: handleUpdateData,
         removeRow: handleRemoveRow,

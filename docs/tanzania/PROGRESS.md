@@ -4,7 +4,7 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 
 | Stage | Status |
 | --- | --- |
-| 1. VAT | Server done and tested. Screens next |
+| 1. VAT | Done and tested |
 | 2. Tax identity | Not started |
 | 3. Online payments | Not started |
 | 4. Withholding tax | Not started |
@@ -15,7 +15,7 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 
 ## Next step
 
-Add the VAT column to the receipt, credit note, supplier credit and expense forms in `packages/webapp`.
+Start stage 2: TIN, VRN and TRA receipt number fields.
 
 ## Bugs found in the original code and fixed
 

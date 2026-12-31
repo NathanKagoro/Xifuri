@@ -10,6 +10,7 @@ import {
 } from './utils';
 import { T, TotalLines, TotalLine, TotalLineTextStyle } from '@/components';
 import { NS } from '@/constants/classes';
+import { EntriesTaxTotalLines } from '@/containers/Entries/EntriesTax';
 import { AdjustmentTotalLine } from '@/containers/Sales/Invoices/InvoiceForm/AdjustmentTotalLine';
 import { DiscountTotalLine } from '@/containers/Sales/Invoices/InvoiceForm/DiscountTotalLine';
 
@@ -36,6 +37,7 @@ export function VendorCreditNoteFormFooterRight() {
         currencyCode={currencyCode}
         discountAmount={discountAmountFormatted}
       />
+      <EntriesTaxTotalLines />
       <AdjustmentTotalLine adjustmentAmount={adjustmentAmountFormatted} />
       <TotalLine
         title={<T id={'vendor_credit_form.label.total'} />}

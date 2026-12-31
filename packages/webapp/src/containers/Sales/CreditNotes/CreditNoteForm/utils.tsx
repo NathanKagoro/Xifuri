@@ -1,6 +1,6 @@
 import { useFormikContext } from 'formik';
 import * as FF from 'fp-ts/function';
-import { first } from 'lodash';
+import { first, omit } from 'lodash';
 import moment from 'moment';
 import React from 'react';
 import { useCreditNoteFormContext } from './CreditNoteFormProvider';
@@ -19,6 +19,8 @@ import {
 } from '@/containers/Entries/utils';
 import { getEntryBatchRequest } from '@/ee/batches/components/utils';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
+import { useEntriesExclusiveTaxAmount } from '@/containers/Entries/EntriesTax';
+import { TaxType } from '@/interfaces/TaxRates';
 import {
   defaultFastFieldShouldUpdate,
   transformToForm,
@@ -31,6 +33,9 @@ import {
 export const MIN_LINES_NUMBER = 1;
 
 export type CreditNoteEntry = {
+  taxRateId: string | number;
+  taxRate: string | number;
+  taxAmount: string | number;
   batchId?: number | null;
   batches?: ItemEntryBatchAllocation[];
   index: number;
@@ -44,6 +49,7 @@ export type CreditNoteEntry = {
 };
 
 export type CreditNoteFormValues = {
+  inclusiveExclusiveTax: TaxType;
   customerId: string | number;
   creditNoteDate: string;
   creditNoteNumber: string;
@@ -66,6 +72,9 @@ export type CreditNoteFormValues = {
 
 // Default entry object.
 export const defaultCreditNoteEntry: CreditNoteEntry = {
+  taxRateId: '',
+  taxRate: '',
+  taxAmount: '',
   batchId: null,
   batches: [],
   index: 0,
@@ -80,6 +89,7 @@ export const defaultCreditNoteEntry: CreditNoteEntry = {
 
 // Default credit note object.
 export const defaultCreditNote: CreditNoteFormValues = {
+  inclusiveExclusiveTax: TaxType.Inclusive,
   customerId: '',
   creditNoteDate: moment(new Date()).format('YYYY-MM-DD'),
   creditNoteNumber: '',
@@ -131,6 +141,10 @@ export function transformToEditForm(
       creditNote,
       defaultCreditNote,
     ) as Partial<CreditNoteFormValues>),
+    inclusiveExclusiveTax: (creditNote as { isInclusiveTax?: boolean })
+      .isInclusiveTax
+      ? TaxType.Inclusive
+      : TaxType.Exclusive,
     entries,
     attachments: transformAttachmentsToForm(creditNote),
   };
@@ -138,6 +152,7 @@ export function transformToEditForm(
 
 // Credit note entry request schema (without computed `amount`).
 const defaultReqCreditNoteEntry = {
+  taxRateId: '',
   index: 0,
   itemId: '',
   rate: '',
@@ -182,7 +197,8 @@ export function transformFormValuesToRequest(
   values: CreditNoteFormValues,
 ): CreateCreditNoteBody {
   return {
-    ...values,
+    ...omit(values, ['inclusiveExclusiveTax']),
+    isInclusiveTax: values.inclusiveExclusiveTax === TaxType.Inclusive,
     entries: transformEntriesToSubmit(filterNonZeroEntries(values.entries)),
     open: false,
     attachments: transformAttachmentsToRequest(values),
@@ -216,6 +232,7 @@ export const entriesFieldShouldUpdate = (
   oldProps: FastFieldShouldUpdateProps,
 ): boolean => {
   return (
+    newProps.taxRates !== oldProps.taxRates ||
     newProps.items !== oldProps.items ||
     defaultFastFieldShouldUpdate(newProps, oldProps)
   );
@@ -329,8 +346,9 @@ export const useCreditNoteTotal = () => {
   const subtotal = useCreditNoteSubtotal();
   const discountAmount = useCreditNoteDiscountAmount();
   const adjustmentAmount = useCreditNoteAdjustmentAmount();
+  const taxAmount = useEntriesExclusiveTaxAmount();
 
-  return subtotal + adjustmentAmount - discountAmount;
+  return subtotal + adjustmentAmount - discountAmount + taxAmount;
 };
 
 /**

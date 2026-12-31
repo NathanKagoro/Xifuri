@@ -12,6 +12,7 @@ export type ExpenseEntry = {
   expenseAccountId: string | number;
   description: string;
   landedCost: boolean | number;
+  taxRateId: string | number;
 };
 
 export type ExpenseFormValues = {

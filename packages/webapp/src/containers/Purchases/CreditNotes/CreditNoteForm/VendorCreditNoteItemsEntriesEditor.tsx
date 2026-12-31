@@ -5,15 +5,23 @@ import { entriesFieldShouldUpdate, type VendorCreditFormValues } from './utils';
 import { useVendorCreditNoteFormContext } from './VendorCreditNoteFormProvider';
 import type { FieldProps } from 'formik';
 import { CLASSES } from '@/constants/classes';
+import {
+  EntriesTaxActions,
+  useEntriesTaxRates,
+} from '@/containers/Entries/EntriesTax';
 import { ItemsEntriesTable } from '@/containers/Entries/ItemsEntriesTable';
+import { TaxType } from '@/interfaces/TaxRates';
 
 export function VendorCreditNoteItemsEntriesEditor() {
   const { items } = useVendorCreditNoteFormContext();
+  const taxRates = useEntriesTaxRates();
   return (
     <div className={classNames(CLASSES.PAGE_FORM_BODY)}>
+      <EntriesTaxActions />
       <FastField
         name={'entries'}
         items={items}
+        taxRates={taxRates}
         shouldUpdate={entriesFieldShouldUpdate}
       >
         {({
@@ -31,7 +39,8 @@ export function VendorCreditNoteItemsEntriesEditor() {
             linesNumber={4}
             currencyCode={values.currencyCode}
             batchMode="sale"
-            enableTaxRates={false}
+            taxRates={taxRates}
+            isInclusiveTax={values.inclusiveExclusiveTax === TaxType.Inclusive}
             accountField={'costAccountId'}
           />
         )}

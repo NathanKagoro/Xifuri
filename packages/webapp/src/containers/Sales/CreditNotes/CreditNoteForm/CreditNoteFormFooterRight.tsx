@@ -18,6 +18,7 @@ import {
   TotalLineTextStyle,
 } from '@/components';
 import { NS } from '@/constants/classes';
+import { EntriesTaxTotalLines } from '@/containers/Entries/EntriesTax';
 
 export function CreditNoteFormFooterRight() {
   const {
@@ -40,6 +41,7 @@ export function CreditNoteFormFooterRight() {
         currencyCode={currencyCode}
         discountAmount={discountAmount}
       />
+      <EntriesTaxTotalLines />
       <AdjustmentTotalLine adjustmentAmount={adjustmentAmount} />
       <TotalLine
         title={<T id={'credit_note.label_total'} />}
