@@ -29,6 +29,15 @@ class AttachmentDto {
 }
 
 export class CommandSaleReceiptDto {
+  @IsOptional()
+  @IsBoolean()
+  @ApiProperty({
+    description: 'Whether the line prices include the tax',
+    example: false,
+    required: false,
+  })
+  isInclusiveTax?: boolean;
+
   @IsNotEmpty()
   @ToNumber()
   @IsNumber()

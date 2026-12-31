@@ -137,7 +137,10 @@ export class EditCreditNoteService {
     // and applied-to-invoices amounts against the locked row.
     this.commandCreditNoteDTOTransform.validateCreditAmountNotBelowUsed(
       oldCreditNote,
-      creditNoteModel.amount,
+      creditNoteModel.amount +
+        (creditNoteModel.isInclusiveTax
+          ? 0
+          : creditNoteModel.taxAmountWithheld || 0),
     );
     return { oldCreditNote, creditNoteModel };
   }

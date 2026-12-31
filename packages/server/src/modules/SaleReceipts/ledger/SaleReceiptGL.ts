@@ -9,6 +9,7 @@ import { ItemEntry } from '@/modules/TransactionItemEntry/models/ItemEntry';
 export class SaleReceiptGL {
   private saleReceipt: SaleReceipt;
   private discountAccountId: number;
+  private taxPayableAccountId: number;
   private otherChargesAccountId: number;
 
   /**
@@ -17,6 +18,15 @@ export class SaleReceiptGL {
    */
   constructor(saleReceipt: SaleReceipt) {
     this.saleReceipt = saleReceipt;
+  }
+
+  /**
+   * Sets the tax payable account id.
+   * @param {number} taxPayableAccountId - Tax payable account id.
+   */
+  public setTaxPayableAccountId(taxPayableAccountId: number) {
+    this.taxPayableAccountId = taxPayableAccountId;
+    return this;
   }
 
   /**
@@ -84,6 +94,8 @@ export class SaleReceiptGL {
         itemId: entry.itemId,
         // itemQuantity: entry.quantity,
         accountNormal: AccountNormal.CREDIT,
+        taxRateId: entry.taxRateId,
+        taxRate: entry.taxRate,
       };
     },
   );
@@ -103,6 +115,35 @@ export class SaleReceiptGL {
       accountNormal: AccountNormal.DEBIT,
     };
   };
+
+  /**
+   * Retrieves the tax entry of the given line.
+   * @param {ItemEntry} entry - Item entry.
+   * @param {number} index - Index.
+   * @returns {ILedgerEntry}
+   */
+  private getReceiptTaxEntry(entry: ItemEntry, index: number): ILedgerEntry {
+    return {
+      ...this.getIncomeGLCommonEntry(),
+      credit: entry.taxAmount * this.saleReceipt.exchangeRate,
+      accountId: this.taxPayableAccountId,
+      index: index + 1,
+      indexGroup: 30,
+      accountNormal: AccountNormal.CREDIT,
+      taxRateId: entry.taxRateId,
+      taxRate: entry.taxRate,
+    };
+  }
+
+  /**
+   * Retrieves the tax entries of the taxed lines.
+   * @returns {ILedgerEntry[]}
+   */
+  private get taxEntries(): ILedgerEntry[] {
+    return this.saleReceipt.entries
+      .filter((entry) => entry.taxAmount > 0)
+      .map((entry, index) => this.getReceiptTaxEntry(entry, index));
+  }
 
   /**
    * Retrieves the discount GL entry.
@@ -152,7 +193,13 @@ export class SaleReceiptGL {
     const discountEntry = this.getDiscountEntry();
     const adjustmentEntry = this.getAdjustmentEntry();
 
-    return [depositEntry, ...creditEntries, discountEntry, adjustmentEntry];
+    return [
+      depositEntry,
+      ...creditEntries,
+      ...this.taxEntries,
+      discountEntry,
+      adjustmentEntry,
+    ];
   };
 
   /**

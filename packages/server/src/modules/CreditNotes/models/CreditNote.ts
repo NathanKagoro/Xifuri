@@ -14,6 +14,14 @@ import { InjectModelDefaultViews } from '@/modules/Views/decorators/InjectModelD
 import { CreditNoteDefaultViews } from '../constants';
 import { InjectAttachable } from '@/modules/Attachments/decorators/InjectAttachable.decorator';
 
+/**
+ * Credit amount SQL expression that mirrors the `creditAmount` getter.
+ */
+const CREDIT_AMOUNT_SQL = `(
+  COALESCE(AMOUNT, 0)
+  + CASE WHEN IS_INCLUSIVE_TAX THEN 0 ELSE COALESCE(TAX_AMOUNT_WITHHELD, 0) END
+)`;
+
 @InjectAttachable()
 @ExportableModel()
 @ImportableModel()
@@ -26,6 +34,8 @@ export class CreditNote extends TenantBaseModel {
   public discount: number;
   public discountType: DiscountType;
   public adjustment: number;
+  public isInclusiveTax!: boolean;
+  public taxAmountWithheld!: number;
   public refundedAmount: number;
   public invoicesAmount: number;
   public creditNoteDate: Date;
@@ -83,6 +93,7 @@ export class CreditNote extends TenantBaseModel {
       'discountAmountLocal',
       'discountPercentage',
 
+      'taxAmountWithheldLocal',
       'total',
       'totalLocal',
 
@@ -153,7 +164,36 @@ export class CreditNote extends TenantBaseModel {
    * @returns {number}
    */
   get total() {
-    return this.subtotal - this.discountAmount + this.adjustment;
+    return (
+      this.subtotal -
+      this.discountAmount +
+      this.adjustment +
+      this.exclusiveTaxAmount
+    );
+  }
+
+  /**
+   * Tax amount that is added on top of the subtotal.
+   * @returns {number}
+   */
+  get exclusiveTaxAmount(): number {
+    return this.isInclusiveTax ? 0 : this.taxAmountWithheld || 0;
+  }
+
+  /**
+   * Tax amount in local currency.
+   * @returns {number}
+   */
+  get taxAmountWithheldLocal(): number {
+    return (this.taxAmountWithheld || 0) * this.exchangeRate;
+  }
+
+  /**
+   * Credit amount that can be applied or refunded, with its tax.
+   * @returns {number}
+   */
+  get creditAmount(): number {
+    return this.amount + this.exclusiveTaxAmount;
   }
 
   /**
@@ -200,7 +240,10 @@ export class CreditNote extends TenantBaseModel {
    * Retrieve the credits remaining.
    */
   get creditsRemaining() {
-    return Math.max(this.amount - this.refundedAmount - this.invoicesAmount, 0);
+    return Math.max(
+      this.creditAmount - this.refundedAmount - this.invoicesAmount,
+      0,
+    );
   }
 
   /**
@@ -236,7 +279,7 @@ export class CreditNote extends TenantBaseModel {
         query
           .where(
             raw(`COALESCE(REFUNDED_AMOUNT) + COALESCE(INVOICES_AMOUNT) <
-            COALESCE(AMOUNT)`),
+            ${CREDIT_AMOUNT_SQL}`),
           )
           .modify('published');
       },
@@ -248,7 +291,7 @@ export class CreditNote extends TenantBaseModel {
         query
           .where(
             raw(`COALESCE(REFUNDED_AMOUNT) + COALESCE(INVOICES_AMOUNT) =
-            COALESCE(AMOUNT)`),
+            ${CREDIT_AMOUNT_SQL}`),
           )
           .modify('published');
       },
@@ -280,7 +323,7 @@ export class CreditNote extends TenantBaseModel {
       sortByStatus(query, order) {
         const dir = sanitizeSortDirection(order);
         query.orderByRaw(
-          `COALESCE(REFUNDED_AMOUNT) + COALESCE(INVOICES_AMOUNT) = COALESCE(AMOUNT) ${dir}`,
+          `COALESCE(REFUNDED_AMOUNT) + COALESCE(INVOICES_AMOUNT) = ${CREDIT_AMOUNT_SQL} ${dir}`,
         );
       },
     };

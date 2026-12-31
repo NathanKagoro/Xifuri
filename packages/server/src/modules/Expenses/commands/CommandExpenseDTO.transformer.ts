@@ -1,3 +1,4 @@
+import { ItemEntriesTaxTransactions } from '@/modules/TaxRates/ItemEntriesTaxTransactions.service';
 import { Injectable } from '@nestjs/common';
 import { omit, sumBy } from 'lodash';
 import * as moment from 'moment';
@@ -18,6 +19,7 @@ export class ExpenseDTOTransformer {
   constructor(
     private readonly branchDTOTransform: BranchTransactionDTOTransformer,
     private readonly tenancyContext: TenancyContext,
+    private readonly taxDTOTransformer: ItemEntriesTaxTransactions,
   ) {}
 
   /**
@@ -55,10 +57,18 @@ export class ExpenseDTOTransformer {
     const landedCostAmount = this.getExpenseLandedCostAmount(expenseDTO);
     const totalAmount = this.getExpenseCategoriesTotal(expenseDTO.categories);
 
+    const categoriesWithTax =
+      await this.taxDTOTransformer.assocTaxRateFromTaxIdToEntries(
+        (expenseDTO.categories || []).map((category) => ({
+          ...category,
+          taxRateId: category.taxRateId ?? null,
+          taxRate: null,
+        })) as any[],
+      );
     const categories = R.compose(
       // Associate the default index to categories lines.
       assocItemEntriesDefaultIndex,
-    )(expenseDTO.categories || []);
+    )(categoriesWithTax as any[]);
 
     const initialDTO = {
       ...omit(expenseDTO, ['publish', 'attachments']),

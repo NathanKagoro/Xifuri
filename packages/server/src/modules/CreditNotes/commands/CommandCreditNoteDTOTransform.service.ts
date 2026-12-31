@@ -1,3 +1,4 @@
+import { ItemEntriesTaxTransactions } from '@/modules/TaxRates/ItemEntriesTaxTransactions.service';
 import { Injectable } from '@nestjs/common';
 import { omit } from 'lodash';
 import * as moment from 'moment';
@@ -34,6 +35,7 @@ export class CommandCreditNoteDTOTransform {
     private readonly warehouseDTOTransform: WarehouseTransactionDTOTransform,
     private readonly brandingTemplatesTransformer: BrandingTemplateDTOTransformer,
     private readonly creditNoteAutoIncrement: CreditNoteAutoIncrementService,
+    private readonly taxDTOTransformer: ItemEntriesTaxTransactions,
   ) {}
 
   /**
@@ -52,12 +54,15 @@ export class CommandCreditNoteDTOTransform {
     );
     const entriesWithDefaults =
       await this.itemsEntriesService.setItemsEntriesDefaultAccounts(
-        creditNoteDTO.entries.map((entry: CreditNoteEntryDto) => ({
-          ...entry,
-          referenceType: 'CreditNote',
-          batches: entry.batches ?? [],
-          batchId: entry.batchId ?? null,
-        })),
+        await this.taxDTOTransformer.assocTaxToEntries(
+          creditNoteDTO.entries.map((entry: CreditNoteEntryDto) => ({
+            ...entry,
+            referenceType: 'CreditNote',
+            batches: entry.batches ?? [],
+            batchId: entry.batchId ?? null,
+          })),
+          creditNoteDTO.isInclusiveTax,
+        ),
       );
     const entries = R.compose(
       // Associate the default index to each item entry.
@@ -102,7 +107,7 @@ export class CommandCreditNoteDTOTransform {
       ),
     )(initialDTO)) as CreditNote;
 
-    return asyncDto;
+    return this.taxDTOTransformer.assocTaxAmountWithheldFromEntries(asyncDto);
   };
 
   /** Requires a published credit note with enough credit for the application or refund. */

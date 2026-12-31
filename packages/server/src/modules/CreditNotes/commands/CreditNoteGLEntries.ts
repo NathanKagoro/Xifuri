@@ -53,8 +53,13 @@ export class CreditNoteGLEntries {
     const adjustmentAccount =
       await this.accountRepository.findOrCreateOtherChargesAccount({});
 
+    // Find or create the tax payable account.
+    const taxPayableAccount =
+      await this.accountRepository.findOrCreateTaxPayable({}, trx);
+
     const creditNoteLedger = new CreditNoteAccrualGL(creditNoteWithItems)
       .setARAccountId(ARAccount.id)
+      .setTaxPayableAccountId(taxPayableAccount.id)
       .setDiscountAccountId(discountAccount.id)
       .setAdjustmentAccountId(adjustmentAccount.id)
       .getCreditNoteLedger();

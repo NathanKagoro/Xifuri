@@ -1,4 +1,5 @@
 import { Knex } from 'knex';
+import { AccountRepository } from '@/modules/Accounts/repositories/Account.repository';
 import { ExpenseGL } from './ExpenseGL';
 import { Inject, Injectable } from '@nestjs/common';
 import { Expense } from '../models/Expense.model';
@@ -13,6 +14,7 @@ export class ExpenseGLEntriesService {
   constructor(
     @Inject(Expense.name)
     private readonly expense: TenantModelProxy<typeof Expense>,
+    private readonly accountRepository: AccountRepository,
   ) {}
 
   /**
@@ -32,16 +34,26 @@ export class ExpenseGLEntriesService {
       .withGraphFetched('paymentAccount')
       .throwIfNotFound();
 
-    return this.getExpenseLedger(expense);
+    // Find or create the tax payable account.
+    const taxPayableAccount =
+      await this.accountRepository.findOrCreateTaxPayable({}, trx);
+
+    return this.getExpenseLedger(expense, taxPayableAccount.id);
   };
 
   /**
    * Retrieves the given expense ledger.
    * @param {Expense} expense - Expense model.
+   * @param {number} taxPayableAccountId - Tax payable account id.
    * @returns {ILedger}
    */
-  public getExpenseLedger = (expense: Expense): ILedger => {
-    const expenseGL = new ExpenseGL(expense);
+  public getExpenseLedger = (
+    expense: Expense,
+    taxPayableAccountId: number,
+  ): ILedger => {
+    const expenseGL = new ExpenseGL(expense).setTaxPayableAccountId(
+      taxPayableAccountId,
+    );
 
     return expenseGL.getExpenseLedger();
   };

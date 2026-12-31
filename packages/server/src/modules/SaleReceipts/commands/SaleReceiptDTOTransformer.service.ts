@@ -1,3 +1,4 @@
+import { ItemEntriesTaxTransactions } from '@/modules/TaxRates/ItemEntriesTaxTransactions.service';
 import { Inject, Injectable } from '@nestjs/common';
 import * as R from 'ramda';
 import { sumBy, omit } from 'lodash';
@@ -41,6 +42,7 @@ export class SaleReceiptDTOTransformer {
 
     @Inject(ItemEntry.name)
     private readonly itemEntryModel: TenantModelProxy<typeof ItemEntry>,
+    private readonly taxDTOTransformer: ItemEntriesTaxTransactions,
   ) {}
 
   /**
@@ -78,7 +80,12 @@ export class SaleReceiptDTOTransformer {
     const asyncEntries = await composeAsync(
       // Sets default cost and sell account to receipt items entries.
       this.itemsEntriesService.setItemsEntriesDefaultAccounts,
-    )(initialEntries);
+    )(
+      await this.taxDTOTransformer.assocTaxToEntries(
+        initialEntries,
+        saleReceiptDTO.isInclusiveTax,
+      ),
+    );
 
     const entries = R.compose(
       // Associate the default index for each item entry.
@@ -111,6 +118,6 @@ export class SaleReceiptDTOTransformer {
       ),
     )(initialDTO);
 
-    return asyncDto;
+    return this.taxDTOTransformer.assocTaxAmountWithheldFromEntries(asyncDto);
   }
 }

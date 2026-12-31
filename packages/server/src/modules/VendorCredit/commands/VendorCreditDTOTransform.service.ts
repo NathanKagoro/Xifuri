@@ -11,6 +11,7 @@ import { assocItemEntriesDefaultIndex } from '@/utils/associate-item-entries-ind
 import { formatDateFields } from '@/utils/format-date-fields';
 import { VendorCreditAutoIncrementService } from './VendorCreditAutoIncrement.service';
 import { ServiceError } from '@/modules/Items/ServiceError';
+import { ItemEntriesTaxTransactions } from '@/modules/TaxRates/ItemEntriesTaxTransactions.service';
 import { Injectable } from '@nestjs/common';
 import {
   CreateVendorCreditDto,
@@ -31,6 +32,7 @@ export class VendorCreditDTOTransformService {
     private branchDTOTransform: BranchTransactionDTOTransformer,
     private warehouseDTOTransform: WarehouseTransactionDTOTransform,
     private vendorCreditAutoIncrement: VendorCreditAutoIncrementService,
+    private taxDTOTransformer: ItemEntriesTaxTransactions,
   ) {}
 
   /**
@@ -51,12 +53,15 @@ export class VendorCreditDTOTransformService {
     );
     const entriesWithDefaults =
       await this.itemsEntriesService.setPurchaseEntriesDefaultAccounts(
-        vendorCreditDTO.entries.map((entry: VendorCreditEntryDto) => ({
-          referenceType: 'VendorCredit',
-          ...entry,
-          batches: entry.batches ?? [],
-          batchId: entry.batchId ?? null,
-        })),
+        await this.taxDTOTransformer.assocTaxToEntries(
+          vendorCreditDTO.entries.map((entry: VendorCreditEntryDto) => ({
+            referenceType: 'VendorCredit',
+            ...entry,
+            batches: entry.batches ?? [],
+            batchId: entry.batchId ?? null,
+          })),
+          vendorCreditDTO.isInclusiveTax,
+        ),
       );
 
     const entries = R.compose(
@@ -88,10 +93,12 @@ export class VendorCreditDTOTransformService {
           openedAt: moment().toMySqlDateTime(),
         }),
     };
-    return composeAsync(
+    const asyncDto = await composeAsync(
       this.branchDTOTransform.transformDTO<VendorCredit>,
       this.warehouseDTOTransform.transformDTO<VendorCredit>,
-    )(initialDTO) as VendorCredit;
+    )(initialDTO);
+
+    return this.taxDTOTransformer.assocTaxAmountWithheldFromEntries(asyncDto);
   };
 
   /**

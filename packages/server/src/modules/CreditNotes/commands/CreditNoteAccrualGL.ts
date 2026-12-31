@@ -9,6 +9,7 @@ export class CreditNoteAccrualGL {
   creditNoteModel: CreditNote;
   ARAccountId: number;
   discountAccountId: number;
+  private taxPayableAccountId: number;
   adjustmentAccountId: number;
 
   /**
@@ -24,6 +25,15 @@ export class CreditNoteAccrualGL {
    */
   public setARAccountId(ARAccountId: number) {
     this.ARAccountId = ARAccountId;
+    return this;
+  }
+
+  /**
+   * Sets the tax payable account id.
+   * @param {number} taxPayableAccountId - Tax payable account id.
+   */
+  public setTaxPayableAccountId(taxPayableAccountId: number) {
+    this.taxPayableAccountId = taxPayableAccountId;
     return this;
   }
 
@@ -115,7 +125,38 @@ export class CreditNoteAccrualGL {
       index: index + 2,
       itemId: entry.itemId,
       accountNormal: AccountNormal.CREDIT,
+      taxRateId: entry.taxRateId,
+      taxRate: entry.taxRate,
     };
+  }
+
+  /**
+   * Retrieves the tax entry of the given line.
+   * @param {ItemEntry} entry - Item entry.
+   * @param {number} index - Index.
+   * @returns {ILedgerEntry}
+   */
+  private getCreditNoteTaxEntry(entry: ItemEntry, index: number): ILedgerEntry {
+    return {
+      ...this.creditNoteCommonEntry,
+      debit: entry.taxAmount * this.creditNoteModel.exchangeRate,
+      accountId: this.taxPayableAccountId,
+      index: index + 1,
+      indexGroup: 30,
+      accountNormal: AccountNormal.CREDIT,
+      taxRateId: entry.taxRateId,
+      taxRate: entry.taxRate,
+    };
+  }
+
+  /**
+   * Retrieves the tax entries of the taxed lines.
+   * @returns {ILedgerEntry[]}
+   */
+  private get taxEntries(): ILedgerEntry[] {
+    return this.creditNoteModel.entries
+      .filter((entry) => entry.taxAmount > 0)
+      .map((entry, index) => this.getCreditNoteTaxEntry(entry, index));
   }
 
   /**
@@ -171,7 +212,13 @@ export class CreditNoteAccrualGL {
     const discountEntry = this.discountEntry;
     const adjustmentEntry = this.adjustmentEntry;
 
-    return [AREntry, discountEntry, adjustmentEntry, ...itemsEntries];
+    return [
+      AREntry,
+      discountEntry,
+      adjustmentEntry,
+      ...itemsEntries,
+      ...this.taxEntries,
+    ];
   }
 
   /**

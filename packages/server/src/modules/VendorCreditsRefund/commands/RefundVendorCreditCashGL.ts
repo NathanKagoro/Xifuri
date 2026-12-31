@@ -19,6 +19,7 @@ export class RefundVendorCreditCashGL {
   private readonly refundVendorCredit: RefundVendorCredit;
 
   private purchaseDiscountAccountId: number;
+  private taxPayableAccountId: number;
   private otherExpensesAccountId: number;
 
   /**
@@ -27,6 +28,15 @@ export class RefundVendorCreditCashGL {
    */
   constructor(refundVendorCredit: RefundVendorCredit) {
     this.refundVendorCredit = refundVendorCredit;
+  }
+
+  /**
+   * Sets the tax payable account id.
+   * @param {number} taxPayableAccountId - Tax payable account id.
+   */
+  public setTaxPayableAccountId(taxPayableAccountId: number) {
+    this.taxPayableAccountId = taxPayableAccountId;
+    return this;
   }
 
   /**
@@ -157,6 +167,41 @@ export class RefundVendorCreditCashGL {
   }
 
   /**
+   * Retrieves the tax entry of the given line.
+   * @param {ItemEntry} entry - Item entry.
+   * @param {number} index - Index.
+   * @returns {ILedgerEntry}
+   */
+  private getVendorCreditTaxEntry(
+    entry: ItemEntry,
+    index: number,
+  ): ILedgerEntry {
+    return {
+      ...this.cashEntriesCommonEntry,
+      credit:
+        entry.taxAmount *
+        defaultTo(this.vendorCredit?.exchangeRate, 1) *
+        this.refundRatio,
+      accountId: this.taxPayableAccountId,
+      index: index + 1,
+      indexGroup: 30,
+      accountNormal: AccountNormal.CREDIT,
+      taxRateId: entry.taxRateId,
+      taxRate: entry.taxRate,
+    };
+  }
+
+  /**
+   * Retrieves the tax entries of the taxed lines.
+   * @returns {ILedgerEntry[]}
+   */
+  private get taxEntries(): ILedgerEntry[] {
+    return (this.vendorCredit?.entries || [])
+      .filter((entry) => entry.taxAmount > 0)
+      .map((entry, index) => this.getVendorCreditTaxEntry(entry, index));
+  }
+
+  /**
    * Retrieves the purchase discount entry mirroring the vendor credit.
    * @returns {ILedgerEntry[]}
    */
@@ -221,6 +266,7 @@ export class RefundVendorCreditCashGL {
       ...this.discountEntry,
       ...this.adjustmentEntry,
       ...itemsEntries,
+      ...this.taxEntries,
     ];
   }
 

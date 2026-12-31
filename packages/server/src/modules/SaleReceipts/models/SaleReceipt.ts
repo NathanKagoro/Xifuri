@@ -50,6 +50,8 @@ export class SaleReceipt extends ExtendedModel {
   public discountType!: DiscountType;
   public discount!: number;
   public adjustment!: number;
+  public isInclusiveTax!: boolean;
+  public taxAmountWithheld!: number;
 
   public branchId!: number;
   public warehouseId!: number;
@@ -92,6 +94,8 @@ export class SaleReceipt extends ExtendedModel {
 
       'total',
       'totalLocal',
+
+      'taxAmountWithheldLocal',
 
       'adjustment',
       'adjustmentLocal',
@@ -165,7 +169,28 @@ export class SaleReceipt extends ExtendedModel {
   get total(): number {
     const adjustmentAmount = defaultTo(this.adjustment, 0);
 
-    return this.subtotal - this.discountAmount + adjustmentAmount;
+    return (
+      this.subtotal -
+      this.discountAmount +
+      adjustmentAmount +
+      this.exclusiveTaxAmount
+    );
+  }
+
+  /**
+   * Tax amount that is added on top of the subtotal.
+   * @returns {number}
+   */
+  get exclusiveTaxAmount(): number {
+    return this.isInclusiveTax ? 0 : this.taxAmountWithheld || 0;
+  }
+
+  /**
+   * Tax amount in local currency.
+   * @returns {number}
+   */
+  get taxAmountWithheldLocal(): number {
+    return (this.taxAmountWithheld || 0) * this.exchangeRate;
   }
 
   /**

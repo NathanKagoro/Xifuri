@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { keyBy, sumBy } from 'lodash';
+import { keyBy, omit, sumBy } from 'lodash';
 import { ItemEntry } from '@/modules/TransactionItemEntry/models/ItemEntry';
 import { TaxRateModel } from './models/TaxRate.model';
 import { TenantModelProxy } from '../System/models/TenantBaseModel';
@@ -29,9 +29,9 @@ export class ItemEntriesTaxTransactions {
     );
     const taxAmountWithheld = sumBy(entries, 'taxAmount');
 
-    if (taxAmountWithheld) {
-      model.taxAmountWithheld = taxAmountWithheld;
-    }
+    // Always set the amount, so removing the tax on edit clears the old value.
+    model.taxAmountWithheld = taxAmountWithheld || 0;
+
     return model;
   };
 
@@ -85,5 +85,26 @@ export class ItemEntriesTaxTransactions {
       }
       return entry;
     });
+  };
+
+  /**
+   * Prepares the DTO entries with the inclusive flag and their tax rates.
+   * @param {any[]} entries
+   * @param {boolean} isInclusiveTax
+   * @returns {Promise<any[]>}
+   */
+  public assocTaxToEntries = async (
+    entries: any[],
+    isInclusiveTax?: boolean,
+  ): Promise<any[]> => {
+    const initialEntries = entries.map((entry) => ({
+      ...entry,
+      isInclusiveTax: !!isInclusiveTax,
+    }));
+    const withRateIds =
+      await this.assocTaxRateIdFromCodeToEntries(initialEntries);
+    const withRates = await this.assocTaxRateFromTaxIdToEntries(withRateIds);
+
+    return withRates.map((entry) => omit(entry, ['taxCode']));
   };
 }

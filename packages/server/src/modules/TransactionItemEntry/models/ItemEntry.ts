@@ -138,9 +138,20 @@ export class ItemEntry extends BaseModel {
    * @returns {number}
    */
   get discountAmount() {
+    const discount = this.discount || 0;
+
     return this.discountType === DiscountType.Percentage
-      ? this.amount * (this.discount / 100)
-      : this.discount;
+      ? this.amount * (discount / 100)
+      : discount;
+  }
+
+  /**
+   * Amount that the tax is calculated on, which is the amount after the line
+   * discount. It still includes the tax when the entry is tax inclusive.
+   * @returns {number}
+   */
+  get taxableAmount() {
+    return this.amount - this.discountAmount;
   }
 
   /**
@@ -152,13 +163,15 @@ export class ItemEntry extends BaseModel {
   }
 
   /**
-   * Tax amount withheld.
+   * Tax amount withheld. Entries without a tax rate have no tax.
    * @returns {number}
    */
   get taxAmount() {
+    const taxRate = this.taxRate || 0;
+
     return this.isInclusiveTax
-      ? getInclusiveTaxAmount(this.amount, this.taxRate)
-      : getExlusiveTaxAmount(this.amount, this.taxRate);
+      ? getInclusiveTaxAmount(this.taxableAmount, taxRate)
+      : getExlusiveTaxAmount(this.taxableAmount, taxRate);
   }
 
   /**

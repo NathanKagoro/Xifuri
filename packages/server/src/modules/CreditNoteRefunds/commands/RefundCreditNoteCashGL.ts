@@ -19,6 +19,7 @@ export class RefundCreditNoteCashGL {
   private readonly refundCreditNote: RefundCreditNote;
 
   private discountAccountId: number;
+  private taxPayableAccountId: number;
   private adjustmentAccountId: number;
 
   /**
@@ -27,6 +28,15 @@ export class RefundCreditNoteCashGL {
    */
   constructor(refundCreditNote: RefundCreditNote) {
     this.refundCreditNote = refundCreditNote;
+  }
+
+  /**
+   * Sets the tax payable account id.
+   * @param {number} taxPayableAccountId - Tax payable account id.
+   */
+  public setTaxPayableAccountId(taxPayableAccountId: number) {
+    this.taxPayableAccountId = taxPayableAccountId;
+    return this;
   }
 
   /**
@@ -134,6 +144,38 @@ export class RefundCreditNoteCashGL {
   }
 
   /**
+   * Retrieves the tax entry of the given line.
+   * @param {ItemEntry} entry - Item entry.
+   * @param {number} index - Index.
+   * @returns {ILedgerEntry}
+   */
+  private getCreditNoteTaxEntry(entry: ItemEntry, index: number): ILedgerEntry {
+    return {
+      ...this.cashEntriesCommonEntry,
+      debit:
+        entry.taxAmount *
+        defaultTo(this.refundCreditNote.creditNote?.exchangeRate, 1) *
+        this.refundRatio,
+      accountId: this.taxPayableAccountId,
+      index: index + 1,
+      indexGroup: 30,
+      accountNormal: AccountNormal.CREDIT,
+      taxRateId: entry.taxRateId,
+      taxRate: entry.taxRate,
+    };
+  }
+
+  /**
+   * Retrieves the tax entries of the taxed lines.
+   * @returns {ILedgerEntry[]}
+   */
+  private get taxEntries(): ILedgerEntry[] {
+    return (this.refundCreditNote.creditNote?.entries || [])
+      .filter((entry) => entry.taxAmount > 0)
+      .map((entry, index) => this.getCreditNoteTaxEntry(entry, index));
+  }
+
+  /**
    * Retrieves the discount entry mirroring the credit note discount.
    * @returns {ILedgerEntry[]}
    */
@@ -198,6 +240,7 @@ export class RefundCreditNoteCashGL {
       ...this.discountEntry,
       ...this.adjustmentEntry,
       ...itemsEntries,
+      ...this.taxEntries,
     ];
   }
 

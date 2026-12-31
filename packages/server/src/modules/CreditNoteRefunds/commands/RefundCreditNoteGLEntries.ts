@@ -145,7 +145,12 @@ export class RefundCreditNoteGLEntries {
     const adjustmentAccount =
       await this.accountRepository.findOrCreateOtherChargesAccount({}, trx);
 
+    // Find or create the tax payable account.
+    const taxPayableAccount =
+      await this.accountRepository.findOrCreateTaxPayable({}, trx);
+
     const refundCreditNoteCashGL = new RefundCreditNoteCashGL(refundCreditNote)
+      .setTaxPayableAccountId(taxPayableAccount.id)
       .setDiscountAccountId(discountAccount.id)
       .setAdjustmentAccountId(adjustmentAccount.id);
 

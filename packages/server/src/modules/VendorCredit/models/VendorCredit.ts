@@ -14,6 +14,14 @@ import { InjectModelDefaultViews } from '@/modules/Views/decorators/InjectModelD
 import { VendorCreditDefaultViews } from '../constants';
 import { InjectAttachable } from '@/modules/Attachments/decorators/InjectAttachable.decorator';
 
+/**
+ * Credit amount SQL expression that mirrors the `creditAmount` getter.
+ */
+const CREDIT_AMOUNT_SQL = `(
+  COALESCE(AMOUNT, 0)
+  + CASE WHEN IS_INCLUSIVE_TAX THEN 0 ELSE COALESCE(TAX_AMOUNT_WITHHELD, 0) END
+)`;
+
 @InjectAttachable()
 @ExportableModel()
 @ImportableModel()
@@ -31,6 +39,8 @@ export class VendorCredit extends TenantBaseModel {
   refundedAmount: number;
   invoicedAmount: number;
   adjustment: number;
+  public isInclusiveTax!: boolean;
+  public taxAmountWithheld!: number;
   exchangeRate: number;
   note: string;
   openedAt: Date;
@@ -120,7 +130,36 @@ export class VendorCredit extends TenantBaseModel {
    * @returns {number}
    */
   get total() {
-    return this.subtotal - this.discountAmount + this.adjustment;
+    return (
+      this.subtotal -
+      this.discountAmount +
+      this.adjustment +
+      this.exclusiveTaxAmount
+    );
+  }
+
+  /**
+   * Tax amount that is added on top of the subtotal.
+   * @returns {number}
+   */
+  get exclusiveTaxAmount(): number {
+    return this.isInclusiveTax ? 0 : this.taxAmountWithheld || 0;
+  }
+
+  /**
+   * Tax amount in local currency.
+   * @returns {number}
+   */
+  get taxAmountWithheldLocal(): number {
+    return (this.taxAmountWithheld || 0) * this.exchangeRate;
+  }
+
+  /**
+   * Credit amount that can be applied or refunded, with its tax.
+   * @returns {number}
+   */
+  get creditAmount(): number {
+    return this.amount + this.exclusiveTaxAmount;
   }
 
   /**
@@ -157,7 +196,7 @@ export class VendorCredit extends TenantBaseModel {
         query
           .where(
             raw(`COALESCE(REFUNDED_AMOUNT) + COALESCE(INVOICED_AMOUNT) <
-            COALESCE(AMOUNT)`),
+            ${CREDIT_AMOUNT_SQL}`),
           )
           .modify('published');
       },
@@ -169,7 +208,7 @@ export class VendorCredit extends TenantBaseModel {
         query
           .where(
             raw(`COALESCE(REFUNDED_AMOUNT) + COALESCE(INVOICED_AMOUNT) =
-            COALESCE(AMOUNT)`),
+            ${CREDIT_AMOUNT_SQL}`),
           )
           .modify('published');
       },
@@ -201,7 +240,7 @@ export class VendorCredit extends TenantBaseModel {
       sortByStatus(query, order) {
         const dir = sanitizeSortDirection(order);
         query.orderByRaw(
-          `COALESCE(REFUNDED_AMOUNT) + COALESCE(INVOICED_AMOUNT) = COALESCE(AMOUNT) ${dir}`,
+          `COALESCE(REFUNDED_AMOUNT) + COALESCE(INVOICED_AMOUNT) = ${CREDIT_AMOUNT_SQL} ${dir}`,
         );
       },
     };
@@ -233,6 +272,7 @@ export class VendorCredit extends TenantBaseModel {
 
       'adjustmentLocal',
 
+      'taxAmountWithheldLocal',
       'total',
       'totalLocal',
     ];
@@ -275,7 +315,10 @@ export class VendorCredit extends TenantBaseModel {
    * @returns {number}
    */
   get creditsRemaining() {
-    return Math.max(this.amount - this.refundedAmount - this.invoicedAmount, 0);
+    return Math.max(
+      this.creditAmount - this.refundedAmount - this.invoicedAmount,
+      0,
+    );
   }
 
   /**

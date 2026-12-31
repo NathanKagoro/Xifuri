@@ -71,6 +71,16 @@ export class ExpenseCategoryDto {
     description: 'The project id of the expense category',
   })
   projectId?: number;
+
+  @ToNumber()
+  @IsInt()
+  @IsOptional()
+  @ApiProperty({
+    example: 1,
+    description: 'The tax rate id of the tax included in the amount',
+    required: false,
+  })
+  taxRateId?: number;
 }
 
 export class CommandExpenseDto {

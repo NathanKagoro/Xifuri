@@ -31,6 +31,15 @@ class AttachmentDto {
 }
 
 export class CommandCreditNoteDto {
+  @IsOptional()
+  @IsBoolean()
+  @ApiProperty({
+    description: 'Whether the line prices include the tax',
+    example: false,
+    required: false,
+  })
+  isInclusiveTax?: boolean;
+
   @ToNumber()
   @IsInt()
   @IsNotEmpty()

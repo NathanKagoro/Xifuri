@@ -8,6 +8,7 @@ import { AccountingBasis } from '@/common/types/AccountingBasis';
 export class VendorCreditAccrualGL {
   private APAccountId: number;
   private purchaseDiscountAccountId: number;
+  private taxPayableAccountId: number;
   private otherExpensesAccountId: number;
 
   constructor(private vendorCredit: VendorCredit) {}
@@ -19,6 +20,15 @@ export class VendorCreditAccrualGL {
    */
   public setAPAccountId(APAccountId: number) {
     this.APAccountId = APAccountId;
+    return this;
+  }
+
+  /**
+   * Sets the tax payable account id.
+   * @param {number} taxPayableAccountId - Tax payable account id.
+   */
+  public setTaxPayableAccountId(taxPayableAccountId: number) {
+    this.taxPayableAccountId = taxPayableAccountId;
     return this;
   }
 
@@ -109,6 +119,38 @@ export class VendorCreditAccrualGL {
   }
 
   /**
+   * Retrieves the tax entry of the given line.
+   * @param {ItemEntry} entry - Item entry.
+   * @param {number} index - Index.
+   * @returns {ILedgerEntry}
+   */
+  private getVendorCreditTaxEntry(
+    entry: ItemEntry,
+    index: number,
+  ): ILedgerEntry {
+    return {
+      ...this.vendorCreditGLCommonEntry,
+      credit: entry.taxAmount * this.vendorCredit.exchangeRate,
+      accountId: this.taxPayableAccountId,
+      index: index + 1,
+      indexGroup: 30,
+      accountNormal: AccountNormal.CREDIT,
+      taxRateId: entry.taxRateId,
+      taxRate: entry.taxRate,
+    };
+  }
+
+  /**
+   * Retrieves the tax entries of the taxed lines.
+   * @returns {ILedgerEntry[]}
+   */
+  private get taxEntries(): ILedgerEntry[] {
+    return this.vendorCredit.entries
+      .filter((entry) => entry.taxAmount > 0)
+      .map((entry, index) => this.getVendorCreditTaxEntry(entry, index));
+  }
+
+  /**
    * Retrieves the vendor credit discount GL entry.
    * @returns {ILedgerEntry}
    */
@@ -156,7 +198,13 @@ export class VendorCreditAccrualGL {
     const discountEntry = this.discountEntry;
     const adjustmentEntry = this.adjustmentEntry;
 
-    return [payableEntry, discountEntry, adjustmentEntry, ...itemsEntries];
+    return [
+      payableEntry,
+      discountEntry,
+      adjustmentEntry,
+      ...itemsEntries,
+      ...this.taxEntries,
+    ];
   }
 
   /**

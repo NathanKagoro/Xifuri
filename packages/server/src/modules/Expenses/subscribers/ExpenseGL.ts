@@ -8,6 +8,7 @@ import { Expense } from '../models/Expense.model';
 
 export class ExpenseGL {
   private expense: Expense;
+  private taxPayableAccountId: number;
 
   /**
    * Constructor method.
@@ -15,6 +16,15 @@ export class ExpenseGL {
    */
   constructor(expense: Expense) {
     this.expense = expense;
+  }
+
+  /**
+   * Sets the tax payable account id.
+   * @param {number} taxPayableAccountId - Tax payable account id.
+   */
+  public setTaxPayableAccountId(taxPayableAccountId: number) {
+    this.taxPayableAccountId = taxPayableAccountId;
+    return this;
   }
 
   /**
@@ -66,7 +76,8 @@ export class ExpenseGL {
   private getExpenseGLCategoryEntry = R.curry(
     (category: ExpenseCategory, index: number): ILedgerEntry => {
       const commonEntry = this.getExpenseGLCommonEntry();
-      const localAmount = category.amount * this.expense.exchangeRate;
+      const localAmount =
+        category.amountExcludingTax * this.expense.exchangeRate;
 
       return {
         ...commonEntry,
@@ -81,6 +92,26 @@ export class ExpenseGL {
   );
 
   /**
+   * Retrieves the tax entries of the taxed categories.
+   * @returns {ILedgerEntry[]}
+   */
+  private getExpenseGLTaxEntries = (): ILedgerEntry[] => {
+    return this.expense.categories
+      .filter((category) => category.taxAmount > 0)
+      .map((category, index) => ({
+        ...this.getExpenseGLCommonEntry(),
+        accountId: this.taxPayableAccountId,
+        accountNormal: AccountNormal.CREDIT,
+        debit: category.taxAmount * this.expense.exchangeRate,
+        note: category.description,
+        index: index + 1,
+        indexGroup: 30,
+        taxRateId: category.taxRateId,
+        taxRate: category.taxRate,
+      }));
+  };
+
+  /**
    * Retrieves the expense GL entries.
    * @returns {ILedgerEntry[]}
    */
@@ -91,7 +122,7 @@ export class ExpenseGL {
     const categoryEntries = this.expense.categories.map((category, index) =>
       getCategoryEntry(category, index),
     );
-    return [paymentEntry, ...categoryEntries];
+    return [paymentEntry, ...categoryEntries, ...this.getExpenseGLTaxEntries()];
   };
 
   /**
