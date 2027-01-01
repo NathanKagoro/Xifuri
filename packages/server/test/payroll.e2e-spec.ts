@@ -38,6 +38,20 @@ describe('Payroll (e2e)', () => {
     expect(res.body.errors[0].type).toBe(type);
   };
 
+  /** The stored balances, which the bank page and account lists show. */
+  const getBalances = async () => {
+    const res = await request(app.getHttpServer())
+      .get(`/accounts/${bankId}`)
+      .set(authHeaders());
+    const list = await request(app.getHttpServer())
+      .get('/accounts')
+      .set(authHeaders());
+    const salaries = (list.body.accounts ?? list.body).find(
+      ({ code }) => code === '20030',
+    );
+    return { bank: res.body.amount, salaries: salaries.amount };
+  };
+
   const employee = (overrides: object = {}) => ({
     fullName: 'Asha Juma',
     employeeNo: 'E-1',
@@ -185,7 +199,12 @@ describe('Payroll (e2e)', () => {
       paymentMethod: 'bank',
       referenceNo: 'FT-1',
     };
+    const before = await getBalances();
     const paid = await succeed('post', `runs/${draft.id}/payments`, payment);
+    expect(await getBalances()).toEqual({
+      bank: before.bank - 2009000,
+      salaries: before.salaries - 2009000,
+    });
     const salaries = paid.payments.find(({ kind }) => kind === 'salaries');
     expect(salaries.paid.reference_no).toBe('FT-1');
 
@@ -208,6 +227,7 @@ describe('Payroll (e2e)', () => {
 
     await succeed('delete', `runs/${draft.id}/payments/${salaries.paid.id}`);
     expect(await fetchLegs('PayrollPayment', salaries.paid.id)).toHaveLength(0);
+    expect(await getBalances()).toEqual(before);
 
     await succeed('post', `runs/${draft.id}/reopen`);
     expect(await fetchLegs('PayrollRun', draft.id)).toHaveLength(0);

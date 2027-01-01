@@ -55,7 +55,10 @@ const taxableAmountAccessor: ColumnMapper = (data: any[]) => (column) => {
     id: column.key,
     accessor: getTableCellValueAccessor(column.cellIndex),
     className: column.key,
-    width: getColumnWidth(data, accessor, { minWidth: 120 }),
+    width: getColumnWidth(data, accessor, {
+      // Room for the heading too.
+      minWidth: Math.max(120, column.label.length * 8),
+    }),
     align: Align.Right,
     disableSortBy: true,
     money: true,

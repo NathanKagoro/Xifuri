@@ -1,10 +1,11 @@
-import { Injectable } from '@nestjs/common';
+import { Inject, Injectable } from '@nestjs/common';
 import { Knex } from 'knex';
 import { groupBy, sumBy } from 'lodash';
-import { AccountNormal } from '@/modules/Accounts/Accounts.types';
+import { Account } from '@/modules/Accounts/models/Account.model';
 import { Ledger } from '@/modules/Ledger/Ledger';
 import { LedgerStorageService } from '@/modules/Ledger/LedgerStorage.service';
 import { ILedgerEntry } from '@/modules/Ledger/types/Ledger.types';
+import { TenantModelProxy } from '@/modules/System/models/TenantBaseModel';
 import { TenancyContext } from '@/modules/Tenancy/TenancyContext.service';
 import { round } from './calculatePayslip';
 import { PayrollPayment } from './models/PayrollPayment.model';
@@ -55,6 +56,8 @@ export class PayrollLedger {
     private readonly ledgerStorage: LedgerStorageService,
     private readonly accounts: PayrollAccounts,
     private readonly tenancyContext: TenancyContext,
+    @Inject(Account.name)
+    private readonly accountModel: TenantModelProxy<typeof Account>,
   ) {}
 
   public async writeRun(
@@ -134,25 +137,33 @@ export class PayrollLedger {
     const { baseCurrency } = await this.tenancyContext.getTenantMetadata();
     const user = await this.tenancyContext.getSystemUser();
 
-    const entries = legs
-      .filter(({ debit, credit }) => (debit ?? 0) + (credit ?? 0) > 0)
-      .map(
-        ({ accountId, debit = 0, credit = 0 }, index) =>
-          ({
-            accountId,
-            debit,
-            credit,
-            accountNormal: debit ? AccountNormal.DEBIT : AccountNormal.CREDIT,
-            currencyCode: baseCurrency,
-            exchangeRate: 1,
-            transactionType,
-            transactionId,
-            referenceNumber,
-            date,
-            userId: user.id,
-            index: index + 1,
-          }) as unknown as ILedgerEntry,
-      );
+    const used = legs.filter(
+      ({ debit, credit }) => (debit ?? 0) + (credit ?? 0) > 0,
+    );
+    // The side that raises the balance belongs to the account, not to the leg.
+    const accounts = await this.accountModel()
+      .query(trx)
+      .findByIds(used.map(({ accountId }) => accountId));
+    const normals = new Map(
+      accounts.map((account) => [account.id, account.accountNormal]),
+    );
+    const entries = used.map(
+      ({ accountId, debit = 0, credit = 0 }, index) =>
+        ({
+          accountId,
+          debit,
+          credit,
+          accountNormal: normals.get(accountId),
+          currencyCode: baseCurrency,
+          exchangeRate: 1,
+          transactionType,
+          transactionId,
+          referenceNumber,
+          date,
+          userId: user.id,
+          index: index + 1,
+        }) as unknown as ILedgerEntry,
+    );
     await this.ledgerStorage.commit(new Ledger(entries), trx);
   }
 }

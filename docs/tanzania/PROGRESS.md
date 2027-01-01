@@ -41,6 +41,8 @@ test address, so its test mode uses the same one as live.
 - The reference typed on a supplier payment was never saved.
 - Warehouse transfers of any item with a known cost were refused.
 - Mark as paid did nothing, without a message, right after making an invoice. It opened before its number had loaded.
+- Paying salaries raised the stored balance of the bank account instead of lowering it. The reports were right.
+- The VAT report called the tax on purchases and credit notes "Collected Tax".
 - VAT was charged before a discount on the whole document. Documents made before the fix keep their VAT until they are edited.
 - A printed invoice with taxed and untaxed lines showed VAT on all of them.
 - A discounted credit note could be applied for more than its total.

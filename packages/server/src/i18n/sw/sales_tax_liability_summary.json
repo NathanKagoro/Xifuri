@@ -2,8 +2,8 @@
   "sheet_name": "Muhtasari wa Kodi ya Mauzo Inayodaiwa",
   "total": "Jumla",
   "tax_name": "Jina la Kodi",
-  "tax_percentage": "Asilimia ya Kodi",
-  "taxable_amount": "Kiasi Kinachotozwa Kodi",
-  "collected_tax": "Kodi Iliyokusanywa",
-  "tax_amount": "Kiasi cha Kodi"
+  "tax_percentage": "Ya kulipa, % ya mauzo",
+  "taxable_amount": "Mauzo bila kodi",
+  "collected_tax": "Kodi ya manunuzi na hati za krediti",
+  "tax_amount": "Kodi ya kulipa"
 }
