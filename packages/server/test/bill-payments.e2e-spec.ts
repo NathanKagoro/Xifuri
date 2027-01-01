@@ -1,3 +1,4 @@
+import { IDEMPOTENCY_RETENTION_HOURS } from '@/modules/Idempotency/Idempotency.constants';
 import request = require('supertest');
 import { faker } from '@faker-js/faker';
 import type { Knex } from 'knex';
@@ -128,7 +129,7 @@ describe('Bill Payments (e2e)', () => {
     expect(billPayments.body).toHaveLength(1);
   });
 
-  it('allows a new bill payment with the same key after 24 hours', async () => {
+  it('allows a new bill payment with the same key after the retention time', async () => {
     const billId = await createBill();
     const payment = createBillPaymentRequest(billId);
     const key = randomUUID();
@@ -163,11 +164,11 @@ describe('Bill Payments (e2e)', () => {
         expect(updated).toBe(1);
       });
 
-    await setCompletionAge(23);
+    await setCompletionAge(IDEMPOTENCY_RETENTION_HOURS - 1);
     const replay = await postPayment(payment).expect(201);
     expect(replay.body).toEqual(created.body);
 
-    await setCompletionAge(24);
+    await setCompletionAge(IDEMPOTENCY_RETENTION_HOURS);
     const nextPayment = {
       ...createBillPaymentRequest(billId),
       entries: [{ billId, paymentAmount: 700 }],

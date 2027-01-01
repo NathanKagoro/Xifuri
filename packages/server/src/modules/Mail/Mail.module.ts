@@ -3,7 +3,7 @@ import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createTransport } from 'nodemailer';
 import { MAIL_OUTBOX_QUEUE, MAIL_TRANSPORTER_PROVIDER } from './Mail.constants';
-import { MailOutbox, MailOutboxProcessor } from './MailOutbox.service';
+import { MailOutbox } from './MailOutbox.service';
 import { MailTransporter } from './MailTransporter.service';
 
 @Module({
@@ -30,7 +30,6 @@ import { MailTransporter } from './MailTransporter.service';
     },
     MailTransporter,
     MailOutbox,
-    MailOutboxProcessor,
   ],
   exports: [MAIL_TRANSPORTER_PROVIDER, MailTransporter, MailOutbox],
 })
