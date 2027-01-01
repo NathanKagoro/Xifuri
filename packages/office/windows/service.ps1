@@ -1,0 +1,41 @@
+# Puts the service in Windows, or takes it out. Run by the installer.
+param([Parameter(Mandatory)][ValidateSet('install', 'uninstall')] $Action)
+
+$ErrorActionPreference = 'Stop'
+$service = Join-Path $PSScriptRoot 'Xifuri.exe'
+$data = Join-Path $env:ProgramData 'Xifuri'
+$account = 'NT SERVICE\Xifuri'
+
+function Invoke-Program {
+  $program, $rest = $args
+  & $program @rest | Out-Host
+  if ($LASTEXITCODE -ne 0) { throw "$program $rest ended with $LASTEXITCODE" }
+}
+
+& netsh advfirewall firewall delete rule name="Xifuri" | Out-Null
+
+if ($Action -eq 'uninstall') {
+  & $service stopwait | Out-Host
+  & $service uninstall | Out-Host
+  exit 0
+}
+
+if (-not (Get-Service Xifuri -ErrorAction SilentlyContinue)) {
+  Invoke-Program $service install
+}
+# An account of its own, with no rights on the rest of the computer.
+Invoke-Program sc.exe config Xifuri obj= $account
+# Starts after Windows itself is ready.
+Invoke-Program sc.exe config Xifuri start= delayed-auto
+
+# The books are only for the service and the administrators.
+New-Item -ItemType Directory -Force (Join-Path $data 'logs') | Out-Null
+Invoke-Program icacls.exe $data /inheritance:r /grant:r `
+  '*S-1-5-18:(OI)(CI)F' '*S-1-5-32-544:(OI)(CI)F' "${account}:(OI)(CI)F" /Q
+
+# Office WiFi is often marked as public, so the rule goes by address instead:
+# only computers on the same network can connect.
+Invoke-Program netsh advfirewall firewall add rule name="Xifuri" dir=in `
+  action=allow protocol=TCP localport=8080 remoteip=localsubnet profile=any
+
+Invoke-Program $service start

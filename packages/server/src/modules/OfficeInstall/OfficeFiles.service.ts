@@ -1,6 +1,6 @@
 import { createReadStream, existsSync, ReadStream } from 'fs';
 import { readdir, readFile, rename, stat, writeFile } from 'fs/promises';
-import { networkInterfaces } from 'os';
+import { hostname, networkInterfaces } from 'os';
 import { basename, join } from 'path';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -29,13 +29,20 @@ export class OfficeFilesService {
   getAddresses(): string[] {
     const port = this.configService.get<number>('office.port');
 
-    return Object.values(networkInterfaces())
+    const addresses = Object.values(networkInterfaces())
       .flat()
       .filter((address) => address?.family === 'IPv4' && !address.internal)
       .filter(({ address }) => !address.startsWith('169.254.'))
-      .map(
-        ({ address }) => `http://${address}${port === 80 ? '' : `:${port}`}`,
-      );
+      .map(({ address }) => address);
+
+    // Windows computers find each other by name too, which stays the same
+    // when the router gives this computer another number.
+    const names =
+      addresses.length > 0 && process.platform === 'win32' ? [hostname()] : [];
+
+    return [...addresses, ...names].map(
+      (address) => `http://${address}${port === 80 ? '' : `:${port}`}`,
+    );
   }
 
   async getBackups(): Promise<OfficeBackup[]> {
