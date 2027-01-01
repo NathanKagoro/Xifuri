@@ -46,4 +46,4 @@ foreach ($file in 'Xifuri.xml', 'service.ps1', 'restore.cmd', 'reset-password.cm
 
 New-Item -ItemType Directory (Join-Path $App 'node') | Out-Null
 Copy-Item (Get-Command node).Source (Join-Path $App 'node\node.exe')
-Copy-Item (Join-Path $PSScriptRoot '..\..\webapp\public\favicons\favicon.ico') (Join-Path $App 'app.ico')
+Copy-Item (Join-Path $PSScriptRoot '..\..\webapp\public\favicons\favicon-32.ico') (Join-Path $App 'app.ico')
