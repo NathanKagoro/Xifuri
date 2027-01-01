@@ -25,6 +25,7 @@ import queue from './queue';
 import bullBoard from './bull-board';
 import clickhouse from './clickhouse';
 import twoFactor from './two-factor';
+import tanzaniaPayments from './tanzania-payments';
 import ai from './ai';
 
 export const config = [
@@ -55,5 +56,6 @@ export const config = [
   bullBoard,
   clickhouse,
   twoFactor,
+  tanzaniaPayments,
   ai,
 ];

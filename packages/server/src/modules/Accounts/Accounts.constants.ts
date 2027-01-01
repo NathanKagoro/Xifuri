@@ -53,6 +53,17 @@ export const StripeClearingAccount = {
   predefined: true,
 };
 
+export const MobileMoneyAccount = {
+  name: 'Mobile Money Clearing',
+  slug: 'mobile-money-clearing',
+  accountType: 'other-current-asset',
+  parentAccountId: null,
+  code: '100030',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
 export const DiscountExpenseAccount = {
   name: 'Discount',
   slug: 'discount',

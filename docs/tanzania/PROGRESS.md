@@ -6,7 +6,7 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 | --- | --- |
 | 1. VAT | Done and tested |
 | 2. Tax identity | Done and tested |
-| 3. Online payments | Not started |
+| 3. Online payments | Server done and tested against fake gateways. Screens next, then real sandbox keys |
 | 4. Withholding tax | Not started |
 | 5. Swahili | Not started |
 | 6. Payroll, SMS, large amounts | Not started |
@@ -15,7 +15,7 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 
 ## Next step
 
-Start stage 3: payment gateways, in `packages/server/src/modules/TanzaniaPayments`.
+Payment screens in `packages/webapp`: gateway settings, request payment from an invoice, pay from the shared link.
 
 ## Bugs found in the original code and fixed
 

@@ -12,6 +12,7 @@ import {
   PrepardExpenses,
   PurchaseDiscountAccount,
   StripeClearingAccount,
+  MobileMoneyAccount,
   TaxPayableAccount,
   UnearnedRevenueAccount,
 } from '../Accounts.constants';
@@ -261,6 +262,24 @@ export class AccountRepository extends TenantRepository {
       });
     }
     return result;
+  }
+
+  /**
+   * Finds or creates the account of the received mobile money.
+   * @param {Knex.Transaction} trx
+   */
+  public async findOrCreateMobileMoney(trx?: Knex.Transaction) {
+    const { baseCurrency } = await this.tenancyContext.getTenantMetadata();
+    const result = await this.model
+      .query(trx)
+      .findOne({ slug: MobileMoneyAccount.slug });
+
+    return (
+      result ??
+      this.model
+        .query(trx)
+        .insertAndFetch({ ...MobileMoneyAccount, currencyCode: baseCurrency })
+    );
   }
 
   /**
