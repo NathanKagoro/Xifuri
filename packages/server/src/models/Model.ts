@@ -1,4 +1,9 @@
-import { QueryBuilder, Model, mixin } from 'objection';
+import {
+  ForeignKeyViolationError,
+  QueryBuilder,
+  Model,
+  mixin,
+} from 'objection';
 import { ModelHasRelationsError } from '@/common/exceptions/ModelHasRelations.exception';
 import { withDateSessionMixin } from './withDateSessionMixin';
 
@@ -42,12 +47,23 @@ export class PaginationQueryBuilder<
     type?: string;
     message?: string;
   } = {}) {
+    // The database also refuses it for records that no relation here names.
+    const remove = async (query: QueryBuilder<any, any>) => {
+      try {
+        return await query.delete();
+      } catch (error) {
+        if (error instanceof ForeignKeyViolationError) {
+          throw new ModelHasRelationsError(type, message);
+        }
+        throw error;
+      }
+    };
     const relationMappings = this.modelClass().relationMappings;
     const relationNames = Object.keys(relationMappings || {});
 
     if (relationNames.length === 0) {
       // No relations defined
-      return this.delete();
+      return remove(this);
     }
 
     // Only check HasManyRelation and ManyToManyRelation relations, as BelongsToOneRelation are just
@@ -63,7 +79,7 @@ export class PaginationQueryBuilder<
 
     if (dependentRelationNames.length === 0) {
       // No dependent relations defined, safe to delete
-      return this.delete();
+      return remove(this);
     }
 
     const recordQuery = this.clone();
@@ -79,7 +95,7 @@ export class PaginationQueryBuilder<
       return Array.isArray(val) ? val.length > 0 : val != null;
     });
     if (!hasRelations) {
-      return this.clone().delete();
+      return remove(this.clone());
     } else {
       throw new ModelHasRelationsError(type, message);
     }

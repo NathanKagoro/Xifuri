@@ -454,6 +454,48 @@ describe('Tanzania VAT (e2e)', () => {
       expect(content).toContain('18,000');
       expect(content).toContain('118,000');
     });
+
+    it('prints invoices that add up, also with a credit note', async () => {
+      const print = async (id: number) => {
+        const res = await request(app.getHttpServer())
+          .get(`/sale-invoices/${id}`)
+          .set({ ...authHeaders(), Accept: 'application/json+html' })
+          .expect(200);
+        return JSON.stringify(res.body);
+      };
+      const { id } = await send(
+        'post',
+        '/sale-invoices',
+        invoiceBody({
+          discount: 10,
+          discountType: 'percentage',
+          entries: [line({ quantity: 2, taxRateId: vat18 })],
+        }),
+      );
+      // 200,000 less 10%, and 32,400 VAT. Only the line and subtotal say 200,000.
+      const plain = await print(id);
+      expect(plain.match(/200,000\.00/g)).toHaveLength(2);
+      expect(plain).toContain('212,400.00');
+      expect(plain).not.toContain('Payments and Credits');
+
+      const creditNote = await send('post', '/credit-notes', creditNoteBody());
+      await send('post', `/credit-notes/${creditNote.id}/apply-invoices`, {
+        entries: [{ invoiceId: id, amount: 50000 }],
+      });
+      const credited = await print(id);
+      expect(credited).toContain('Payments and Credits');
+      expect(credited).toContain('162,400.00');
+
+      const inclusive = await send(
+        'post',
+        '/sale-invoices',
+        invoiceBody({
+          isInclusiveTax: true,
+          entries: [line({ rate: 118000, taxRateId: vat18 })],
+        }),
+      );
+      expect(await print(inclusive.id)).toContain('(included)');
+    });
   });
 
   describe('VAT report', () => {

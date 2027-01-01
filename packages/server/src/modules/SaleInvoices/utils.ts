@@ -1,6 +1,7 @@
 import { pickBy } from 'lodash';
 import { InvoicePdfTemplateAttributes } from './SaleInvoice.types';
 import { SaleInvoiceResponseDto } from './dtos/SaleInvoiceResponse.dto';
+import { formatNumber } from '@/utils/format-number';
 import { contactAddressTextFormat } from '@/utils/address-text-format';
 
 export const mergePdfTemplateWithDefaultAttributes = (
@@ -20,6 +21,8 @@ export const mergePdfTemplateWithDefaultAttributes = (
 export const transformInvoiceToPdfTemplate = (
   invoice: SaleInvoiceResponseDto,
 ): Partial<InvoicePdfTemplateAttributes> => {
+  const credited = Number(invoice.creditedAmount) || 0;
+
   return {
     dueDate: invoice.dueDateFormatted,
     dateIssue: invoice.invoiceDateFormatted,
@@ -29,6 +32,14 @@ export const transformInvoiceToPdfTemplate = (
     total: invoice.totalFormatted,
     subtotal: invoice.subtotalFormatted,
     paymentMade: invoice.paymentAmountFormatted,
+    // Without the credit notes the total does not lead to the balance.
+    ...(credited > 0 && {
+      paymentMade: formatNumber(Number(invoice.paymentAmount) + credited, {
+        currencyCode: invoice.currencyCode,
+        money: false,
+      }),
+      paymentMadeLabel: 'Payments and Credits',
+    }),
     dueAmount: invoice.dueAmountFormatted,
 
     termsConditions: invoice.termsConditions,
@@ -42,7 +53,7 @@ export const transformInvoiceToPdfTemplate = (
       total: entry.totalFormatted,
     })),
     taxes: invoice.taxes.map((tax) => ({
-      label: tax.name,
+      label: invoice.isInclusiveTax ? `${tax.name} (included)` : tax.name,
       amount: tax.taxRateAmountFormatted,
     })),
     discount: invoice.discountAmountFormatted,

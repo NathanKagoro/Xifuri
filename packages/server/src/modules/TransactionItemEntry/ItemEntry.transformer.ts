@@ -56,12 +56,13 @@ export class ItemEntryTransformer extends Transformer<
   };
 
   /**
-   * Retrieves the formatted total of item entry.
+   * Retrieves the formatted total of item entry. The lines add up to the
+   * subtotal, since the tax and the document discount come after it.
    * @param {IItemEntry} entry
    * @returns {string}
    */
   protected totalFormatted = (entry: ItemEntry): string => {
-    return this.formatNumber(entry.total, {
+    return this.formatNumber(entry.amount - entry.discountAmount, {
       currencyCode: this.context.currencyCode,
       money: false,
     });
