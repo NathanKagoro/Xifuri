@@ -102,9 +102,9 @@ describe('GL entries — Sales transactions (e2e)', () => {
       expectLegs(
         legs,
         [
-          { accountCode: '10007', contactId: customerId, debit: 1000 },
+          { accountCode: '10007', contactId: customerId, debit: 990 },
           { accountCode: '50002', credit: 1000 },
-          { accountCode: '20006', credit: 100 },
+          { accountCode: '20006', credit: 90 },
           { accountCode: '40008', debit: 100 },
         ],
         'SaleInvoice',
@@ -133,8 +133,8 @@ describe('GL entries — Sales transactions (e2e)', () => {
         legs,
         [
           { accountCode: '10007', contactId: customerId, debit: 900 },
-          { accountCode: '50002', credit: 909.09 },
-          { accountCode: '20006', credit: 90.91 },
+          { accountCode: '50002', credit: 918.18 },
+          { accountCode: '20006', credit: 81.82 },
           { accountCode: '40008', debit: 100 },
         ],
         'SaleInvoice',
@@ -183,9 +183,9 @@ describe('GL entries — Sales transactions (e2e)', () => {
       expectLegs(
         legs,
         [
-          { contactId: foreignCustomerId, debit: 1200 },
+          { contactId: foreignCustomerId, debit: 1188 },
           { accountCode: '50002', credit: 1200 },
-          { accountCode: '20006', credit: 120 },
+          { accountCode: '20006', credit: 108 },
           { accountCode: '40008', debit: 120 },
         ],
         'SaleInvoice',

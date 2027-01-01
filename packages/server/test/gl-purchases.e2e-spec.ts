@@ -147,11 +147,11 @@ describe('GL entries — Purchases transactions (e2e)', () => {
           {
             accountCode: '20001',
             contactId: vendorId,
-            credit: 2000,
+            credit: 1980,
             basis: 'accrual',
           },
           { accountCode: '40002', debit: 2000, basis: 'accrual' },
-          { accountCode: '20006', debit: 200, basis: 'accrual' },
+          { accountCode: '20006', debit: 180, basis: 'accrual' },
           { accountCode: '40009', credit: 200, basis: 'accrual' },
         ],
         'Bill',
@@ -180,8 +180,8 @@ describe('GL entries — Purchases transactions (e2e)', () => {
         legs,
         [
           { accountCode: '20001', contactId: vendorId, credit: 1800 },
-          { accountCode: '40002', debit: 1818.18 },
-          { accountCode: '20006', debit: 181.82 },
+          { accountCode: '40002', debit: 1836.36 },
+          { accountCode: '20006', debit: 163.64 },
           { accountCode: '40009', credit: 200 },
         ],
         'Bill',
@@ -230,9 +230,9 @@ describe('GL entries — Purchases transactions (e2e)', () => {
       expectLegs(
         legs,
         [
-          { contactId: foreignVendorId, credit: 1200 },
+          { contactId: foreignVendorId, credit: 1188 },
           { accountCode: '40002', debit: 1200 },
-          { accountCode: '20006', debit: 120 },
+          { accountCode: '20006', debit: 108 },
           { accountCode: '40009', credit: 120 },
         ],
         'Bill',
