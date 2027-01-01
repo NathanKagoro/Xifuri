@@ -7,6 +7,7 @@ import intl from 'react-intl-universal';
 import { useQuickPaymentMadeContext } from './QuickPaymentMadeFormProvider';
 import type { QuickPaymentMadeBill, QuickPaymentMadeFormValues } from './types';
 import { AppToaster } from '@/components';
+import { defaultPaymentProofValues } from '@/containers/PaymentProof/constants';
 import { PAYMENT_MADE_ERRORS } from '@/containers/Purchases/PaymentsMade/constants';
 
 interface ResponseError {
@@ -30,6 +31,8 @@ export const defaultPaymentMade: QuickPaymentMadeFormValues = {
   // statement: '',
   exchangeRate: 1,
   branchId: '',
+  ...defaultPaymentProofValues,
+  attachments: [],
 };
 
 export const transformErrors = (

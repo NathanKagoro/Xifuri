@@ -27,7 +27,7 @@ function QuickPaymentMadeFormDialog({
   return (
     <Dialog
       name={dialogName}
-      title={<T id={'quick_made_payment'} />}
+      title={<T id={'payment_proof.mark_as_paid'} />}
       isOpen={isOpen}
       // FIXME: typo `canEscapeJeyClose` preserved from the original.
       canEscapeJeyClose={true}

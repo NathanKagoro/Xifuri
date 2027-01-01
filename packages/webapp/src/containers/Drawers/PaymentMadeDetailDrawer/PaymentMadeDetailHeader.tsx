@@ -12,6 +12,7 @@ import {
   ExchangeRateDetailItem,
   VendorDrawerLink,
 } from '@/components';
+import { PaymentProofDetails } from '@/containers/PaymentProof/PaymentProofDetails';
 
 /**
  * Payment made - detail panel - header.
@@ -66,9 +67,9 @@ export function PaymentMadeDetailHeader() {
             direction={'horizantal'}
             minLabelSize={'180px'}
           >
-            <DetailItem
-              label={intl.get('reference')}
-              children={defaultTo(paymentMade.reference, '-')}
+            <PaymentProofDetails
+              payment={paymentMade}
+              reference={paymentMade.reference}
             />
             <DetailItem
               label={intl.get('created_at')}

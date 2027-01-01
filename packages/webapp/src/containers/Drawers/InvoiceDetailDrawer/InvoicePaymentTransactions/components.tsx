@@ -9,6 +9,8 @@ import {
   AbilitySubject,
 } from '@/constants/abilityOption';
 import { CLASSES } from '@/constants/classes';
+import { getPaymentMethodLabel } from '@/containers/PaymentProof/constants';
+import { ProofFileButtons } from '@/containers/PaymentProof/ProofFileButtons';
 import { safeCallback } from '@/utils';
 
 type InvoicePaymentTransaction = InvoicePaymentTransactionsResponse[number];
@@ -90,13 +92,30 @@ export const useInvoicePaymentTransactionsColumns = () => {
         textOverview: true,
       },
       {
+        id: 'payment_method',
+        Header: intl.get('payment_proof.method'),
+        accessor: (payment: InvoicePaymentTransaction) =>
+          getPaymentMethodLabel(payment.paymentMethod),
+        width: 100,
+        textOverview: true,
+      },
+      {
         id: 'payment_reference_no',
-        Header: intl.get('reference_no'),
+        Header: intl.get('payment_proof.reference'),
         accessor: 'paymentReferenceNo',
-        width: 90,
+        width: 190,
         className: 'payment_reference_no',
         clickable: true,
         textOverview: true,
+      },
+      {
+        id: 'proof',
+        Header: intl.get('payment_proof.proof'),
+        accessor: 'attachments',
+        Cell: ({ row: { original } }: Pick<ActionsMenuProps, 'row'>) => (
+          <ProofFileButtons files={original.attachments ?? []} />
+        ),
+        width: 90,
       },
     ],
     [],

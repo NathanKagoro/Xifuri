@@ -29,6 +29,7 @@ import {
 } from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
+import { usePaymentOptions } from '@/hooks/query/tanzania-payments';
 import {
   withAlertActions,
   WithAlertActionsProps,
@@ -41,6 +42,7 @@ import {
   withDrawerActions,
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
+import { InvoiceWhatsAppButton } from './InvoiceWhatsAppButton';
 import { MobilePaymentForm } from '@/containers/MobilePayments/MobilePaymentForm';
 import { ArrowBottomLeft } from '@/icons/ArrowBottomLeft';
 
@@ -68,6 +70,17 @@ function InvoiceDetailActionsBarInner({
 
   // Invoice detail drawer context.
   const { invoiceId, invoice } = useInvoiceDetailDrawerContext();
+  const isPayable =
+    invoice?.currencyCode === 'TZS' &&
+    !!invoice.isDelivered &&
+    !invoice.isFullyPaid;
+
+  // Online payments stay out of sight until a provider is set up.
+  const { data: paymentOptions } = usePaymentOptions(
+    { invoiceId: Number(invoiceId) },
+    { enabled: isPayable },
+  );
+  const canRequestPayment = isPayable && !!paymentOptions?.length;
 
   if (!invoice) {
     return null;
@@ -153,14 +166,6 @@ function InvoiceDetailActionsBarInner({
               text={<T id={'add_payment'} />}
               onClick={handleQuickPaymentInvoice}
             />
-            {invoice.currencyCode === 'TZS' && (
-              <Button
-                className={Classes.MINIMAL}
-                icon={'mobile-phone'}
-                text={intl.get('tz_payments.request_payment')}
-                onClick={() => setIsPaymentOpen(true)}
-              />
-            )}
             <NavbarDivider />
           </If>
         </Can>
@@ -171,6 +176,7 @@ function InvoiceDetailActionsBarInner({
             onClick={handleMailInvoice}
             className={Classes.MINIMAL}
           />
+          <InvoiceWhatsAppButton />
         </Can>
         <Can I={SaleInvoiceAction.View} a={AbilitySubject.Invoice}>
           <Button
@@ -208,6 +214,9 @@ function InvoiceDetailActionsBarInner({
               onNotifyViaSMS: handleNotifyViaSMS,
               onConvert: handleConvertToCreitNote,
               onDeliver: handleDeliverInvoice,
+              ...(canRequestPayment && {
+                onRequestPayment: () => setIsPaymentOpen(true),
+              }),
             }}
           />
         </Can>

@@ -36,7 +36,7 @@ function QuickPaymentReceiveFloatingActionsInner({
           style={{ minWidth: '75px' }}
           type="submit"
         >
-          {<T id={'make_payment'} />}
+          <T id={'save'} />
         </Button>
       </div>
     </div>

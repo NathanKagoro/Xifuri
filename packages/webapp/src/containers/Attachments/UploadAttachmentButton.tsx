@@ -37,14 +37,14 @@ function UploadAttachmentButtonButtonContentField() {
   );
 }
 
-export function UploadAttachmentButton() {
+export function UploadAttachmentButton({ label }: { label?: string }) {
   const { values } = useFormikContext<AttachmentFormValues>();
   const uploadedFiles = values?.attachments?.length || 0;
 
   return (
     <FFormGroup
       name={'attachments'}
-      label={'Attachments'}
+      label={label ?? 'Attachments'}
       className={styles.attachmentField}
       fastField={true}
     >

@@ -8,6 +8,10 @@ import { PAYMENT_MADE_ERRORS } from '../constants';
 import { usePaymentMadeFormContext } from './PaymentMadeFormProvider';
 import { AppToaster } from '@/components';
 import {
+  defaultPaymentProofValues,
+  transformPaymentProofToRequest,
+} from '@/containers/PaymentProof/constants';
+import {
   transformAttachmentsToForm,
   transformAttachmentsToRequest,
 } from '@/containers/Attachments/utils';
@@ -45,6 +49,10 @@ export type PaymentMadeFormValues = {
   statement: string;
   currencyCode: string;
   branchId: string | number;
+  paymentMethod?: string;
+  withholdingTaxAmount?: number | string;
+  withholdingVatAmount?: number | string;
+  withholdingCertificateNo?: string;
   exchangeRate: number;
   entries: PaymentMadeEntry[];
   attachments: unknown[];
@@ -115,6 +123,7 @@ export const defaultPaymentMadeEntry: PaymentMadeEntry = {
 
 // Default initial values of payment made.
 export const defaultPaymentMade: PaymentMadeFormValues = {
+  ...defaultPaymentProofValues,
   amount: '',
   vendorId: '',
   paymentAccountId: '',
@@ -216,6 +225,7 @@ export const transformFormToRequest = (
 
   return {
     ...form,
+    ...transformPaymentProofToRequest(form),
     entries: orderingLinesIndexes(entries),
     attachments,
   } as PaymentMadeRequestBody;

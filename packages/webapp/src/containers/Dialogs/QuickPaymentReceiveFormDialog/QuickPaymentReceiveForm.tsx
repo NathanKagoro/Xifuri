@@ -15,7 +15,9 @@ import {
 import type { QuickPaymentReceiveFormValues } from './types';
 import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActions';
 import { AppToaster } from '@/components';
+import { transformAttachmentsToRequest } from '@/containers/Attachments/utils';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+import { transformPaymentProofToRequest } from '@/containers/PaymentProof/constants';
 import { transactionNumber } from '@/utils';
 
 /**
@@ -87,6 +89,8 @@ function QuickPaymentReceiveFormInner({
     ];
     const form = {
       ...rest,
+      ...transformPaymentProofToRequest(values),
+      attachments: transformAttachmentsToRequest(values),
       ...(!paymentReceiveAutoIncrement && {
         paymentReceiveNo: values.paymentReceiveNo,
       }),

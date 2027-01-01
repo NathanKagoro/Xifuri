@@ -6,6 +6,8 @@ import { isEmpty, toSafeInteger } from 'lodash';
 import React, { useMemo } from 'react';
 import intl from 'react-intl-universal';
 import styled from 'styled-components';
+import { PaymentMethodField } from '@/containers/PaymentProof/PaymentMethodField';
+import { WithheldTaxFields } from '@/containers/PaymentProof/WithheldTaxFields';
 import { PaymentMadeExchangeRateInputField } from './components';
 import { usePaymentMadeFormContext } from './PaymentMadeFormProvider';
 import {
@@ -194,14 +196,18 @@ function PaymentMadeFormHeaderFieldsInner() {
       </FFormGroup>
 
       {/* ------------ Reference ------------ */}
+      <PaymentMethodField inline />
+
       <FFormGroup
         name={'reference'}
-        label={intl.get('reference')}
+        label={intl.get('payment_proof.reference')}
         inline={true}
         fastField
       >
         <FInputGroup name={'reference'} fastField />
       </FFormGroup>
+
+      <WithheldTaxFields withheldBy={'company'} inline />
     </Stack>
   );
 }

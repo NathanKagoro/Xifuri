@@ -89,11 +89,13 @@ export function useSavePaymentGateway() {
 /** Retrieves the ways to pay an invoice. */
 export function usePaymentOptions(
   source: PaymentSource,
+  { enabled = true }: { enabled?: boolean } = {},
 ): UseQueryResult<PaymentOption[]> {
   const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
 
   return useQuery({
     queryKey: [KEY, 'options', source],
+    enabled,
     queryFn: async () => {
       const { data } =
         'linkId' in source

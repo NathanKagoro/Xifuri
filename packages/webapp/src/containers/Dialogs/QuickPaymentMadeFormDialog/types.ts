@@ -5,6 +5,8 @@ import type { Account, Branch } from '@bigcapital/sdk-ts';
 export interface QuickPaymentMadeBill {
   id: number;
   dueAmount?: number;
+  total?: number;
+  taxAmountWithheld?: number;
   vendorId?: number | string;
   currencyCode?: string;
   [key: string]: unknown;
@@ -20,6 +22,10 @@ export interface QuickPaymentMadeFormValues {
   amount: number | string;
   exchangeRate: number;
   branchId: number | string;
+  paymentMethod?: string;
+  withholdingTaxAmount?: number | string;
+  withholdingVatAmount?: number | string;
+  withholdingCertificateNo?: string;
   currencyCode?: string;
   statement?: string;
   [key: string]: unknown;

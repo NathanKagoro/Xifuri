@@ -1,0 +1,18 @@
+.columns {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  column-gap: 16px;
+
+  @media (max-width: 560px) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+// Shows only the word, while its list shows the full rates.
+.rate {
+  flex: 0 0 76px !important;
+}
+
+.error {
+  color: #cd4246;
+}

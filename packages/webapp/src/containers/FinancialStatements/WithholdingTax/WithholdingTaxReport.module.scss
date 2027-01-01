@@ -1,0 +1,41 @@
+.page {
+  padding: 24px 32px;
+}
+
+.dates {
+  margin-bottom: 24px;
+}
+
+.group {
+  margin-bottom: 36px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  h2 {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+.scroll {
+  overflow-x: auto;
+}
+
+.table {
+  width: 100%;
+  white-space: nowrap;
+
+  tfoot th {
+    border-top: 1px solid currentColor;
+  }
+}
+
+.amount {
+  text-align: right !important;
+  font-variant-numeric: tabular-nums;
+}

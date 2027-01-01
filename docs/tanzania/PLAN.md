@@ -21,7 +21,16 @@ Test: ledger balances for each document, credit note clears its invoice, VAT rep
 TIN and VRN on customers, suppliers and the company. TRA receipt number and verification code on invoices and receipts. Printed on PDFs.
 Test: format checks, saved values, printed values.
 
-## Stage 3: Online payments
+## Stage 3: Mark as paid, WhatsApp, larger amounts
+
+The main way to record a payment: amount, account, how it was paid, payment ID and a proof file.
+WhatsApp only opens with the message filled in. The user presses send, so there is no API and no charge.
+No SMS: clients use WhatsApp and email. Amounts go up to 15 digits.
+Test: payment with proof, file links, TSh 50 billion invoice, browser journey.
+
+## Stage 3b: Online payments (optional)
+
+Not promoted to clients. Stays hidden until a provider is set up in Preferences, Payment Methods.
 
 | Gateway | Covers |
 | --- | --- |
@@ -49,10 +58,10 @@ Starts once stages 1 to 5 work. Installable app that keeps working without inter
 Main risk: two people changing the same record offline. The server stays the source of truth, documents are queued and numbers are assigned on sync.
 Test: create invoices offline, reconnect, no duplicates or lost records.
 
-## Stage 7: Payroll, SMS and large amounts
+## Stage 7: Payroll
 
-PAYE, NSSF, SDL, WCF, payslips and journal. A local SMS provider. Amounts above TSh 10 billion.
-Test: PAYE at each band edge, balanced journal, large amounts saved exactly.
+PAYE, NSSF, SDL, WCF, payslips and journal.
+Test: PAYE at each band edge, balanced journal.
 
 ## Stage 8: Counter sales
 

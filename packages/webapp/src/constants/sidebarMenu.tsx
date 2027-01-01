@@ -825,6 +825,15 @@ export const SidebarMenu: SidebarMenuItem[] = [
                   ability: ReportsAction.READ_SALES_TAX_LIABILITY_SUMMARY,
                 },
               },
+              {
+                text: <T id={'withholding.report.title'} />,
+                href: '/financial-reports/withholding-tax',
+                type: ISidebarMenuItemType.Link,
+                permission: {
+                  subject: AbilitySubject.Report,
+                  ability: ReportsAction.READ_SALES_TAX_LIABILITY_SUMMARY,
+                },
+              },
             ],
           },
           {

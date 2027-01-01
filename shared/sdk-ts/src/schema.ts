@@ -5764,6 +5764,23 @@ export interface paths {
         patch: operations["TanzaniaPaymentsWebhooksController_handleCallback_patch"];
         trace?: never;
     };
+    "/api/reports/withholding-tax": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lists the tax withheld from payments. */
+        get: operations["WithholdingTaxController_getReport"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/build": {
         parameters: {
             query?: never;
@@ -9038,6 +9055,15 @@ export interface components {
              */
             htmlContent: string;
         };
+        InvoicePaymentProofDto: {
+            /** @description The key of the file */
+            key: string;
+            /**
+             * @description The name of the file
+             * @example slip.jpg
+             */
+            originName: string;
+        };
         InvoicePaymentTransactionDto: {
             /**
              * @description The invoice ID
@@ -9084,6 +9110,23 @@ export interface components {
              * @example REF-001
              */
             paymentReferenceNo: string | null;
+            /**
+             * @description How the payment was made
+             * @example mobile_money
+             */
+            paymentMethod: string | null;
+            /**
+             * @description The income tax withheld
+             * @example 0
+             */
+            withholdingTaxAmount: number;
+            /**
+             * @description The VAT withheld
+             * @example 0
+             */
+            withholdingVatAmount: number;
+            /** @description The proof files of the payment */
+            attachments: components["schemas"]["InvoicePaymentProofDto"][];
             /**
              * @description The invoice number
              * @example INV-001
@@ -10522,6 +10565,26 @@ export interface components {
         };
         PaymentReceivedResponseDto: {
             /**
+             * @description How the payment was made
+             * @example mobile_money
+             */
+            paymentMethod?: string;
+            /**
+             * @description Income tax withheld from the payment
+             * @example 50000
+             */
+            withholdingTaxAmount?: number;
+            /**
+             * @description VAT withheld from the payment
+             * @example 60000
+             */
+            withholdingVatAmount?: number;
+            /**
+             * @description Number of the withholding tax certificate
+             * @example WHT-0001
+             */
+            withholdingCertificateNo?: string;
+            /**
              * @description The unique identifier of the payment received
              * @example 1
              */
@@ -10742,6 +10805,26 @@ export interface components {
         };
         CreatePaymentReceivedDto: {
             /**
+             * @description How the payment was made
+             * @example mobile_money
+             */
+            paymentMethod?: string;
+            /**
+             * @description Income tax withheld from the payment
+             * @example 50000
+             */
+            withholdingTaxAmount?: number;
+            /**
+             * @description VAT withheld from the payment
+             * @example 60000
+             */
+            withholdingVatAmount?: number;
+            /**
+             * @description Number of the withholding tax certificate
+             * @example WHT-0001
+             */
+            withholdingCertificateNo?: string;
+            /**
              * @description The id of the customer
              * @example 1
              */
@@ -10808,6 +10891,26 @@ export interface components {
             attachments: string[];
         };
         EditPaymentReceivedDto: {
+            /**
+             * @description How the payment was made
+             * @example mobile_money
+             */
+            paymentMethod?: string;
+            /**
+             * @description Income tax withheld from the payment
+             * @example 50000
+             */
+            withholdingTaxAmount?: number;
+            /**
+             * @description VAT withheld from the payment
+             * @example 60000
+             */
+            withholdingVatAmount?: number;
+            /**
+             * @description Number of the withholding tax certificate
+             * @example WHT-0001
+             */
+            withholdingCertificateNo?: string;
             /**
              * @description The id of the customer
              * @example 1
@@ -16269,6 +16372,26 @@ export interface components {
         };
         BillPaymentResponseDto: {
             /**
+             * @description How the payment was made
+             * @example mobile_money
+             */
+            paymentMethod?: string;
+            /**
+             * @description Income tax withheld from the payment
+             * @example 50000
+             */
+            withholdingTaxAmount?: number;
+            /**
+             * @description VAT withheld from the payment
+             * @example 60000
+             */
+            withholdingVatAmount?: number;
+            /**
+             * @description Number of the withholding tax certificate
+             * @example WHT-0001
+             */
+            withholdingCertificateNo?: string;
+            /**
              * @description The unique identifier of the bill payment
              * @example 1
              */
@@ -16424,6 +16547,26 @@ export interface components {
         };
         CreateBillPaymentDto: {
             /**
+             * @description How the payment was made
+             * @example mobile_money
+             */
+            paymentMethod?: string;
+            /**
+             * @description Income tax withheld from the payment
+             * @example 50000
+             */
+            withholdingTaxAmount?: number;
+            /**
+             * @description VAT withheld from the payment
+             * @example 60000
+             */
+            withholdingVatAmount?: number;
+            /**
+             * @description Number of the withholding tax certificate
+             * @example WHT-0001
+             */
+            withholdingCertificateNo?: string;
+            /**
              * @description The id of the vendor
              * @example 1
              */
@@ -16458,6 +16601,11 @@ export interface components {
              * @example 123456
              */
             statement: string;
+            /**
+             * @description The reference of the bill payment, such as a payment ID
+             * @example MP260101.1200.A12345
+             */
+            reference?: string;
             /**
              * @description The entries of the bill payment
              * @example [
@@ -16486,6 +16634,26 @@ export interface components {
         };
         EditBillPaymentDto: {
             /**
+             * @description How the payment was made
+             * @example mobile_money
+             */
+            paymentMethod?: string;
+            /**
+             * @description Income tax withheld from the payment
+             * @example 50000
+             */
+            withholdingTaxAmount?: number;
+            /**
+             * @description VAT withheld from the payment
+             * @example 60000
+             */
+            withholdingVatAmount?: number;
+            /**
+             * @description Number of the withholding tax certificate
+             * @example WHT-0001
+             */
+            withholdingCertificateNo?: string;
+            /**
              * @description The id of the vendor
              * @example 1
              */
@@ -16520,6 +16688,11 @@ export interface components {
              * @example 123456
              */
             statement: string;
+            /**
+             * @description The reference of the bill payment, such as a payment ID
+             * @example MP260101.1200.A12345
+             */
+            reference?: string;
             /**
              * @description The entries of the bill payment
              * @example [
@@ -20800,6 +20973,42 @@ export interface components {
              * @example 50000
              */
             amount?: number;
+        };
+        WithholdingTaxReportRowDto: {
+            /**
+             * @description The payment id
+             * @example 1
+             */
+            paymentId: number;
+            /** @example 2027-01-05 */
+            date: string;
+            /** @example Kilimanjaro Traders Ltd */
+            contactName: string;
+            /** @example 123-456-789 */
+            contactTaxNumber: string | null;
+            /** @example PAY-0001 */
+            paymentNumber: string | null;
+            /** @example WHT-0001 */
+            certificateNo: string | null;
+            /** @description The payment before the withheld tax, in the base currency */
+            paymentAmount: number;
+            /** @description The income tax withheld */
+            taxAmount: number;
+            /** @description The VAT withheld */
+            vatAmount: number;
+        };
+        WithholdingTaxReportGroupDto: {
+            rows: components["schemas"]["WithholdingTaxReportRowDto"][];
+            totalTaxAmount: number;
+            totalVatAmount: number;
+        };
+        WithholdingTaxReportDto: {
+            /** @example TZS */
+            currencyCode: string;
+            /** @description Tax that customers withheld from this company */
+            fromCustomers: components["schemas"]["WithholdingTaxReportGroupDto"];
+            /** @description Tax this company withheld and owes to the TRA */
+            fromSuppliers: components["schemas"]["WithholdingTaxReportGroupDto"];
         };
         OrgBaseCurrencyMutateLockDto: {
             /**
@@ -39821,6 +40030,33 @@ export interface operations {
                     [name: string]: unknown;
                 };
                 content?: never;
+            };
+        };
+    };
+    WithholdingTaxController_getReport: {
+        parameters: {
+            query: {
+                fromDate: string;
+                toDate: string;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["WithholdingTaxReportDto"];
+                };
             };
         };
     };

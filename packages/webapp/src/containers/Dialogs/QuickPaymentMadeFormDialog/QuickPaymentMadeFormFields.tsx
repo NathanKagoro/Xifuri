@@ -5,6 +5,7 @@ import { isEqual } from 'lodash';
 import React from 'react';
 import intl from 'react-intl-universal';
 import styled from 'styled-components';
+import styles from '@/containers/PaymentProof/PaymentProof.module.scss';
 import { useQuickPaymentMadeContext } from './QuickPaymentMadeFormProvider';
 import { useSetPrimaryBranchToForm } from './utils';
 import type { QuickPaymentMadeFormValues } from './types';
@@ -27,6 +28,10 @@ import {
 } from '@/components';
 import { CLASSES, ACCOUNT_TYPE, Features } from '@/constants';
 import { NS } from '@/constants/classes';
+import { UploadAttachmentButton } from '@/containers/Attachments/UploadAttachmentButton';
+import { getNetRatio } from '@/containers/PaymentProof/constants';
+import { PaymentMethodField } from '@/containers/PaymentProof/PaymentMethodField';
+import { WithheldTaxFields } from '@/containers/PaymentProof/WithheldTaxFields';
 import { useAutofocus, useDateInputFormatter } from '@/hooks';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 
@@ -35,7 +40,7 @@ import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
  */
 function QuickPaymentMadeFormFieldsInner(): React.ReactElement {
   const baseCurrency = useCurrentOrganizationBaseCurrency();
-  const { accounts, branches } = useQuickPaymentMadeContext();
+  const { accounts, branches, bill } = useQuickPaymentMadeContext();
 
   // Intl context.
   const { values } = useFormikContext<QuickPaymentMadeFormValues>();
@@ -63,24 +68,17 @@ function QuickPaymentMadeFormFieldsInner(): React.ReactElement {
         <BranchRowDivider />
       </FeatureCan>
 
-      <Row>
-        {/* ------------- Vendor name ------------- */}
-        <Col xs={5}>
-          <FFormGroup name={'vendorId'} label={intl.get('vendor_name')}>
-            <FInputGroup name={'vendorId'} disabled={true} />
-          </FFormGroup>
-        </Col>
-
+      <div className={styles.columns}>
         {/* ------------ Payment number. ------------ */}
-        <Col xs={5}>
+        <div>
           <FFormGroup name={'paymentNumber'} label={intl.get('payment_no')}>
             <FInputGroup name={'paymentNumber'} />
           </FFormGroup>
-        </Col>
-      </Row>
+        </div>
+      </div>
 
       {/*------------ Amount Received ----------- */}
-      <FFormGroup name={'amount'} label={intl.get('amount_received')}>
+      <FFormGroup name={'amount'} label={intl.get('payment_proof.amount_paid')}>
         <ControlGroup>
           <InputPrependText text={values.currencyCode} />
           <FMoneyInputGroup
@@ -105,8 +103,8 @@ function QuickPaymentMadeFormFieldsInner(): React.ReactElement {
         />
       </If>
 
-      <Row>
-        <Col xs={5}>
+      <div className={styles.columns}>
+        <div>
           {/* ------------- Payment date ------------- */}
           <FFormGroup
             name={'paymentDate'}
@@ -123,13 +121,14 @@ function QuickPaymentMadeFormFieldsInner(): React.ReactElement {
               }}
             />
           </FFormGroup>
-        </Col>
+        </div>
 
-        <Col xs={5}>
+        <div>
           {/* ------------ payment account ------------ */}
           <FFormGroup
             name={'paymentAccountId'}
             label={intl.get('payment_account')}
+            labelInfo={<FieldRequiredHint />}
           >
             <FAccountsSuggestField
               name={'paymentAccountId'}
@@ -144,13 +143,32 @@ function QuickPaymentMadeFormFieldsInner(): React.ReactElement {
               ]}
             />
           </FFormGroup>
-        </Col>
-      </Row>
+        </div>
+      </div>
 
-      {/* ------------ Reference No. ------------ */}
-      <FFormGroup name={'reference'} label={intl.get('reference')}>
-        <FInputGroup name={'reference'} />
-      </FFormGroup>
+      <div className={styles.columns}>
+        <div>
+          <PaymentMethodField />
+        </div>
+        <div>
+          <FFormGroup
+            name={'reference'}
+            label={intl.get('payment_proof.reference')}
+          >
+            <FInputGroup
+              name={'reference'}
+              placeholder={intl.get('payment_proof.reference_placeholder')}
+            />
+          </FFormGroup>
+        </div>
+      </div>
+
+      <UploadAttachmentButton label={intl.get('payment_proof.proof')} />
+
+      <WithheldTaxFields
+        withheldBy={'company'}
+        netRatio={getNetRatio(bill?.total, bill?.taxAmountWithheld)}
+      />
 
       {/* --------- Statement --------- */}
       <FFormGroup name={'statement'} label={intl.get('statement')}>

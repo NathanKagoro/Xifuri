@@ -4,6 +4,7 @@ import { isEqual } from 'lodash';
 import React from 'react';
 import intl from 'react-intl-universal';
 import styled from 'styled-components';
+import styles from '@/containers/PaymentProof/PaymentProof.module.scss';
 import { useQuickPaymentReceiveContext } from './QuickPaymentReceiveFormProvider';
 import { useSetPrimaryBranchToForm } from './utils';
 import type { QuickPaymentReceiveFormValues } from './types';
@@ -26,6 +27,10 @@ import {
 } from '@/components';
 import { Features, ACCOUNT_TYPE } from '@/constants';
 import { NS } from '@/constants/classes';
+import { UploadAttachmentButton } from '@/containers/Attachments/UploadAttachmentButton';
+import { getNetRatio } from '@/containers/PaymentProof/constants';
+import { PaymentMethodField } from '@/containers/PaymentProof/PaymentMethodField';
+import { WithheldTaxFields } from '@/containers/PaymentProof/WithheldTaxFields';
 import { useAutofocus, useDateInputFormatter } from '@/hooks';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 
@@ -33,7 +38,7 @@ import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
  * Quick payment receive form fields.
  */
 function QuickPaymentReceiveFormFieldsInner(): React.ReactElement {
-  const { accounts, branches, paymentReceiveSettings } =
+  const { accounts, branches, paymentReceiveSettings, invoice } =
     useQuickPaymentReceiveContext();
   const paymentReceiveAutoIncrement = paymentReceiveSettings?.autoIncrement as
     | boolean
@@ -64,28 +69,11 @@ function QuickPaymentReceiveFormFieldsInner(): React.ReactElement {
         <BranchRowDivider />
       </FeatureCan>
 
-      <Row>
-        <Col xs={5}>
-          {/* ------------- Customer name ------------- */}
-          <FFormGroup
-            name={'customerId'}
-            label={intl.get('customer_name')}
-            labelInfo={<FieldRequiredHint />}
-          >
-            <FInputGroup name={'customerId'} disabled />
-          </FFormGroup>
-        </Col>
-
-        <Col xs={5}>
-          {/* ------------ Payment receive no. ------------ */}
-          <FFormGroup name={'paymentReceiveNo'} label={intl.get('payment_no')}>
-            <FInputGroup
-              name={'paymentReceiveNo'}
-              disabled={paymentReceiveAutoIncrement}
-            />
-          </FFormGroup>
-        </Col>
-      </Row>
+      {!paymentReceiveAutoIncrement && (
+        <FFormGroup name={'paymentReceiveNo'} label={intl.get('payment_no')}>
+          <FInputGroup name={'paymentReceiveNo'} />
+        </FFormGroup>
+      )}
       {/*------------ Amount Received ----------- */}
 
       <FFormGroup name={'amount'} label={intl.get('amount_received')}>
@@ -113,8 +101,8 @@ function QuickPaymentReceiveFormFieldsInner(): React.ReactElement {
         />
       </If>
 
-      <Row>
-        <Col xs={5}>
+      <div className={styles.columns}>
+        <div>
           {/* ------------- Payment date ------------- */}
           <FFormGroup name={'paymentDate'} label={intl.get('payment_date')}>
             <FDateInput
@@ -126,11 +114,15 @@ function QuickPaymentReceiveFormFieldsInner(): React.ReactElement {
               }}
             />
           </FFormGroup>
-        </Col>
+        </div>
 
-        <Col xs={5}>
+        <div>
           {/* ------------ Deposit account ------------ */}
-          <FFormGroup name={'depositAccountId'} label={intl.get('deposit_to')}>
+          <FFormGroup
+            name={'depositAccountId'}
+            label={intl.get('deposit_to')}
+            labelInfo={<FieldRequiredHint />}
+          >
             <FAccountsSuggestField
               name={'depositAccountId'}
               items={accounts ?? []}
@@ -144,13 +136,32 @@ function QuickPaymentReceiveFormFieldsInner(): React.ReactElement {
               ]}
             />
           </FFormGroup>
-        </Col>
-      </Row>
+        </div>
+      </div>
 
-      {/* ------------ Reference No. ------------ */}
-      <FFormGroup label={intl.get('reference')} name={'referenceNo'}>
-        <FInputGroup name={'referenceNo'} />
-      </FFormGroup>
+      <div className={styles.columns}>
+        <div>
+          <PaymentMethodField />
+        </div>
+        <div>
+          <FFormGroup
+            name={'referenceNo'}
+            label={intl.get('payment_proof.reference')}
+          >
+            <FInputGroup
+              name={'referenceNo'}
+              placeholder={intl.get('payment_proof.reference_placeholder')}
+            />
+          </FFormGroup>
+        </div>
+      </div>
+
+      <UploadAttachmentButton label={intl.get('payment_proof.proof')} />
+
+      <WithheldTaxFields
+        withheldBy={'customer'}
+        netRatio={getNetRatio(invoice?.total, invoice?.taxAmountWithheld)}
+      />
 
       {/* --------- Statement --------- */}
       <FFormGroup

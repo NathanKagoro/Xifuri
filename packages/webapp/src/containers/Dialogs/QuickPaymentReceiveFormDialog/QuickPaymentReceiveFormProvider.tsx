@@ -67,6 +67,8 @@ function QuickPaymentReceiveFormProvider({
         'dueAmount',
         'customerId',
         'currencyCode',
+        'total',
+        'taxAmountWithheld',
       ]) as QuickPaymentReceiveContextValue['invoice'],
     [invoice],
   );

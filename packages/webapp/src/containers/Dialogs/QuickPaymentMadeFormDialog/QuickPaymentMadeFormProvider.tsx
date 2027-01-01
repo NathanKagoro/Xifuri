@@ -60,6 +60,8 @@ function QuickPaymentMadeFormProvider({
         'dueAmount',
         'vendorId',
         'currencyCode',
+        'total',
+        'taxAmountWithheld',
       ]) as QuickPaymentMadeContextValue['bill'],
     [bill],
   );

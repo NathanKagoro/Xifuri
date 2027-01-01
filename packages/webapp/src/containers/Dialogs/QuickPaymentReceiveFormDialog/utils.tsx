@@ -10,6 +10,7 @@ import type {
   QuickPaymentReceiveInvoice,
 } from './types';
 import { AppToaster } from '@/components';
+import { defaultPaymentProofValues } from '@/containers/PaymentProof/constants';
 
 interface ResponseError {
   type: string;
@@ -31,6 +32,8 @@ export const defaultInitialValues: QuickPaymentReceiveFormValues = {
   // statement: '',
   exchangeRate: 1,
   branchId: '',
+  ...defaultPaymentProofValues,
+  attachments: [],
 };
 
 export const transformErrors = (

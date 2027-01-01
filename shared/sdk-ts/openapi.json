@@ -28079,6 +28079,66 @@
         ]
       }
     },
+    "/api/reports/withholding-tax": {
+      "get": {
+        "operationId": "WithholdingTaxController_getReport",
+        "summary": "Lists the tax withheld from payments.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "fromDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "2027-01-01",
+              "type": "string"
+            }
+          },
+          {
+            "name": "toDate",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "example": "2027-01-31",
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/WithholdingTaxReportDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Reports"
+        ]
+      }
+    },
     "/api/organization/build": {
       "post": {
         "operationId": "OrganizationController_build",
@@ -35771,6 +35831,24 @@
           "htmlContent"
         ]
       },
+      "InvoicePaymentProofDto": {
+        "type": "object",
+        "properties": {
+          "key": {
+            "type": "string",
+            "description": "The key of the file"
+          },
+          "originName": {
+            "type": "string",
+            "description": "The name of the file",
+            "example": "slip.jpg"
+          }
+        },
+        "required": [
+          "key",
+          "originName"
+        ]
+      },
       "InvoicePaymentTransactionDto": {
         "type": "object",
         "properties": {
@@ -35820,6 +35898,29 @@
             "example": "REF-001",
             "nullable": true
           },
+          "paymentMethod": {
+            "type": "string",
+            "description": "How the payment was made",
+            "example": "mobile_money",
+            "nullable": true
+          },
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "The income tax withheld",
+            "example": 0
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "The VAT withheld",
+            "example": 0
+          },
+          "attachments": {
+            "description": "The proof files of the payment",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvoicePaymentProofDto"
+            }
+          },
           "invoiceNumber": {
             "type": "string",
             "description": "The invoice number",
@@ -35857,6 +35958,10 @@
           "currencyCode",
           "paymentNumber",
           "paymentReferenceNo",
+          "paymentMethod",
+          "withholdingTaxAmount",
+          "withholdingVatAmount",
+          "attachments",
           "invoiceNumber",
           "invoiceReferenceNo",
           "depositAccountId",
@@ -38018,6 +38123,26 @@
       "PaymentReceivedResponseDto": {
         "type": "object",
         "properties": {
+          "paymentMethod": {
+            "type": "string",
+            "description": "How the payment was made",
+            "example": "mobile_money"
+          },
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "Income tax withheld from the payment",
+            "example": 50000
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "VAT withheld from the payment",
+            "example": 60000
+          },
+          "withholdingCertificateNo": {
+            "type": "string",
+            "description": "Number of the withholding tax certificate",
+            "example": "WHT-0001"
+          },
           "id": {
             "type": "number",
             "description": "The unique identifier of the payment received",
@@ -38330,6 +38455,26 @@
       "CreatePaymentReceivedDto": {
         "type": "object",
         "properties": {
+          "paymentMethod": {
+            "type": "string",
+            "description": "How the payment was made",
+            "example": "mobile_money"
+          },
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "Income tax withheld from the payment",
+            "example": 50000
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "VAT withheld from the payment",
+            "example": 60000
+          },
+          "withholdingCertificateNo": {
+            "type": "string",
+            "description": "Number of the withholding tax certificate",
+            "example": "WHT-0001"
+          },
           "customerId": {
             "type": "number",
             "description": "The id of the customer",
@@ -38419,6 +38564,26 @@
       "EditPaymentReceivedDto": {
         "type": "object",
         "properties": {
+          "paymentMethod": {
+            "type": "string",
+            "description": "How the payment was made",
+            "example": "mobile_money"
+          },
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "Income tax withheld from the payment",
+            "example": 50000
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "VAT withheld from the payment",
+            "example": 60000
+          },
+          "withholdingCertificateNo": {
+            "type": "string",
+            "description": "Number of the withholding tax certificate",
+            "example": "WHT-0001"
+          },
           "customerId": {
             "type": "number",
             "description": "The id of the customer",
@@ -46957,6 +47122,26 @@
       "BillPaymentResponseDto": {
         "type": "object",
         "properties": {
+          "paymentMethod": {
+            "type": "string",
+            "description": "How the payment was made",
+            "example": "mobile_money"
+          },
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "Income tax withheld from the payment",
+            "example": 50000
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "VAT withheld from the payment",
+            "example": 60000
+          },
+          "withholdingCertificateNo": {
+            "type": "string",
+            "description": "Number of the withholding tax certificate",
+            "example": "WHT-0001"
+          },
           "id": {
             "type": "number",
             "description": "The unique identifier of the bill payment",
@@ -47185,6 +47370,26 @@
       "CreateBillPaymentDto": {
         "type": "object",
         "properties": {
+          "paymentMethod": {
+            "type": "string",
+            "description": "How the payment was made",
+            "example": "mobile_money"
+          },
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "Income tax withheld from the payment",
+            "example": 50000
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "VAT withheld from the payment",
+            "example": 60000
+          },
+          "withholdingCertificateNo": {
+            "type": "string",
+            "description": "Number of the withholding tax certificate",
+            "example": "WHT-0001"
+          },
           "vendorId": {
             "type": "number",
             "description": "The id of the vendor",
@@ -47219,6 +47424,11 @@
             "type": "string",
             "description": "The statement of the bill payment",
             "example": "123456"
+          },
+          "reference": {
+            "type": "string",
+            "description": "The reference of the bill payment, such as a payment ID",
+            "example": "MP260101.1200.A12345"
           },
           "entries": {
             "description": "The entries of the bill payment",
@@ -47268,6 +47478,26 @@
       "EditBillPaymentDto": {
         "type": "object",
         "properties": {
+          "paymentMethod": {
+            "type": "string",
+            "description": "How the payment was made",
+            "example": "mobile_money"
+          },
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "Income tax withheld from the payment",
+            "example": 50000
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "VAT withheld from the payment",
+            "example": 60000
+          },
+          "withholdingCertificateNo": {
+            "type": "string",
+            "description": "Number of the withholding tax certificate",
+            "example": "WHT-0001"
+          },
           "vendorId": {
             "type": "number",
             "description": "The id of the vendor",
@@ -47302,6 +47532,11 @@
             "type": "string",
             "description": "The statement of the bill payment",
             "example": "123456"
+          },
+          "reference": {
+            "type": "string",
+            "description": "The reference of the bill payment, such as a payment ID",
+            "example": "MP260101.1200.A12345"
           },
           "entries": {
             "description": "The entries of the bill payment",
@@ -57563,6 +57798,114 @@
         "required": [
           "gateway",
           "phone"
+        ]
+      },
+      "WithholdingTaxReportRowDto": {
+        "type": "object",
+        "properties": {
+          "paymentId": {
+            "type": "number",
+            "description": "The payment id",
+            "example": 1
+          },
+          "date": {
+            "type": "string",
+            "example": "2027-01-05"
+          },
+          "contactName": {
+            "type": "string",
+            "example": "Kilimanjaro Traders Ltd"
+          },
+          "contactTaxNumber": {
+            "type": "string",
+            "nullable": true,
+            "example": "123-456-789"
+          },
+          "paymentNumber": {
+            "type": "string",
+            "nullable": true,
+            "example": "PAY-0001"
+          },
+          "certificateNo": {
+            "type": "string",
+            "nullable": true,
+            "example": "WHT-0001"
+          },
+          "paymentAmount": {
+            "type": "number",
+            "description": "The payment before the withheld tax, in the base currency"
+          },
+          "taxAmount": {
+            "type": "number",
+            "description": "The income tax withheld"
+          },
+          "vatAmount": {
+            "type": "number",
+            "description": "The VAT withheld"
+          }
+        },
+        "required": [
+          "paymentId",
+          "date",
+          "contactName",
+          "contactTaxNumber",
+          "paymentNumber",
+          "certificateNo",
+          "paymentAmount",
+          "taxAmount",
+          "vatAmount"
+        ]
+      },
+      "WithholdingTaxReportGroupDto": {
+        "type": "object",
+        "properties": {
+          "rows": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/WithholdingTaxReportRowDto"
+            }
+          },
+          "totalTaxAmount": {
+            "type": "number"
+          },
+          "totalVatAmount": {
+            "type": "number"
+          }
+        },
+        "required": [
+          "rows",
+          "totalTaxAmount",
+          "totalVatAmount"
+        ]
+      },
+      "WithholdingTaxReportDto": {
+        "type": "object",
+        "properties": {
+          "currencyCode": {
+            "type": "string",
+            "example": "TZS"
+          },
+          "fromCustomers": {
+            "description": "Tax that customers withheld from this company",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WithholdingTaxReportGroupDto"
+              }
+            ]
+          },
+          "fromSuppliers": {
+            "description": "Tax this company withheld and owes to the TRA",
+            "allOf": [
+              {
+                "$ref": "#/components/schemas/WithholdingTaxReportGroupDto"
+              }
+            ]
+          }
+        },
+        "required": [
+          "currencyCode",
+          "fromCustomers",
+          "fromSuppliers"
         ]
       },
       "OrgBaseCurrencyMutateLockDto": {

@@ -7,6 +7,7 @@ import {
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { usePaymentReceiveDetailContext } from './PaymentReceiveDetailProvider';
 import { PaymentReceiveMoreMenuItems } from './utils';
@@ -33,6 +34,8 @@ import {
   withDrawerActions,
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
+import { WhatsAppButton } from '@/containers/WhatsApp/WhatsAppButton';
+import { useCurrentOrganization } from '@/hooks/query';
 
 interface PaymentReceiveActionsBarInnerProps
   extends WithDialogActionsProps,
@@ -56,7 +59,8 @@ function PaymentsReceivedActionsBar({
   const history = useHistory();
 
   // Retrieve the payment receive drawer context.
-  const { paymentReceiveId } = usePaymentReceiveDetailContext();
+  const { paymentReceiveId, paymentReceive } = usePaymentReceiveDetailContext();
+  const { data: organization } = useCurrentOrganization();
 
   // Handle edit payment receive.
   const handleEditPaymentReceive = () => {
@@ -103,6 +107,20 @@ function PaymentsReceivedActionsBar({
             icon={<Icon icon="envelope" />}
             onClick={handleMailPaymentReceive}
           />
+          {paymentReceive && (
+            <WhatsAppButton
+              phone={
+                paymentReceive.customer?.personalPhone ||
+                paymentReceive.customer?.workPhone
+              }
+              message={intl.get('whatsapp.payment_message', {
+                customer: paymentReceive.customer?.displayName,
+                company: organization?.metadata?.name,
+                amount: paymentReceive.formattedAmount,
+                date: paymentReceive.formattedPaymentDate,
+              })}
+            />
+          )}
         </Can>
         <Can I={PaymentReceiveAction.View} a={AbilitySubject.PaymentReceive}>
           <Button

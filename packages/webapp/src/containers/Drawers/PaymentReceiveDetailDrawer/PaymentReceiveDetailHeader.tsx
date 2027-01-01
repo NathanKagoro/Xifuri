@@ -12,6 +12,7 @@ import {
   CustomerDrawerLink,
   ExchangeRateDetailItem,
 } from '@/components';
+import { PaymentProofDetails } from '@/containers/PaymentProof/PaymentProofDetails';
 
 /**
  * Payment receive detail header.
@@ -67,9 +68,9 @@ export function PaymentReceiveDetailHeader() {
             direction={'horizantal'}
             minLabelSize={'180px'}
           >
-            <DetailItem
-              label={intl.get('reference')}
-              children={defaultTo(paymentReceive.referenceNo, '-')}
+            <PaymentProofDetails
+              payment={paymentReceive}
+              reference={paymentReceive.referenceNo}
             />
             <DetailItem
               label={intl.get('created_at')}

@@ -235,6 +235,13 @@ export const financialReportMenus: FinancialSection[] = [
         ability: ReportsAction.READ_SALES_TAX_LIABILITY_SUMMARY,
         feature: Features.SalesTax,
       },
+      {
+        title: <T id={'withholding.report.title'} />,
+        desc: <T id={'withholding.report.desc'} />,
+        link: '/financial-reports/withholding-tax',
+        subject: AbilitySubject.Report,
+        ability: ReportsAction.READ_SALES_TAX_LIABILITY_SUMMARY,
+      },
     ],
   },
   {

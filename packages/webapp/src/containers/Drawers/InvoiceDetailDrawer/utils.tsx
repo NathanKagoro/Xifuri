@@ -38,6 +38,7 @@ interface BadDebtMenuItemPayload {
   onNotifyViaSMS: () => void;
   onConvert: () => void;
   onDeliver: () => void;
+  onRequestPayment?: () => void;
 }
 
 interface BadDebtMenuItemProps {
@@ -144,8 +145,14 @@ export const BadDebtMenuItem = ({ payload }: BadDebtMenuItemProps) => {
     return null;
   }
 
-  const { onCancelBadDebt, onBadDebt, onNotifyViaSMS, onConvert, onDeliver } =
-    payload;
+  const {
+    onCancelBadDebt,
+    onBadDebt,
+    onNotifyViaSMS,
+    onConvert,
+    onDeliver,
+    onRequestPayment,
+  } = payload;
 
   return (
     <Popover
@@ -157,6 +164,12 @@ export const BadDebtMenuItem = ({ payload }: BadDebtMenuItemProps) => {
       }}
       content={
         <Menu>
+          {onRequestPayment && (
+            <MenuItem
+              onClick={onRequestPayment}
+              text={intl.get('tz_payments.request_payment')}
+            />
+          )}
           <If condition={!invoice.isDelivered}>
             <MenuItem
               onClick={onDeliver}

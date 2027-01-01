@@ -669,6 +669,18 @@ const buildDashboardRoutes = () => [
     feature: Features.SalesTax,
   },
   {
+    path: '/financial-reports/withholding-tax',
+    component: lazy(() =>
+      import(
+        '@/containers/FinancialStatements/WithholdingTax/WithholdingTaxReport'
+      ).then((m) => ({ default: m.WithholdingTaxReport })),
+    ),
+    breadcrumb: intl.get('withholding.report.title'),
+    pageTitle: intl.get('withholding.report.title'),
+    backLink: true,
+    sidebarExpand: false,
+  },
+  {
     path: `/financial-reports/audit-log`,
     component: lazy(() =>
       import('@/containers/FinancialStatements/AuditLog/AuditLogReport').then(

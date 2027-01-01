@@ -73,6 +73,18 @@ test('sets up a provider, then gets paid from the app and the shared link', asyn
     return (await res.json()).id;
   };
 
+  // Online payments stay out of sight until a provider is set up.
+  const openMenu = () =>
+    page
+      .locator('[class*="drawer"] button:has([data-icon="more-vert"])')
+      .click();
+  const invoiceId = await createInvoice();
+  await page.goto('/invoices');
+  await page.getByText('Mwanza Traders').first().click();
+  await openMenu();
+  await expect(page.getByText('Convert to Credit Note')).toBeVisible();
+  await expect(page.getByText('Request mobile payment')).toHaveCount(0);
+
   // Settings.
   await page.goto('/preferences/payment-methods');
   await page.getByTestId('gateway-setup-ClickPesa').click();
@@ -84,10 +96,10 @@ test('sets up a provider, then gets paid from the app and the shared link', asyn
   await page.screenshot({ path: '/tmp/gateways.png' });
 
   // From the invoice.
-  const invoiceId = await createInvoice();
   await page.goto('/invoices');
   await page.getByText('Mwanza Traders').first().click();
-  await page.getByRole('button', { name: 'Request mobile payment' }).click();
+  await openMenu();
+  await page.getByText('Request mobile payment').click();
   await page.locator('#tz-phone').fill('0754123456');
   await page.screenshot({ path: '/tmp/request.png' });
   await page.getByRole('button', { name: 'Send payment request' }).click();

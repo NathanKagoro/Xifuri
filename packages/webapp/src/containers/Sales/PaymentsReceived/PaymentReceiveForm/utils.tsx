@@ -7,6 +7,10 @@ import intl from 'react-intl-universal';
 import { usePaymentReceiveFormContext } from './PaymentReceiveFormProvider';
 import { AppToaster } from '@/components';
 import {
+  defaultPaymentProofValues,
+  transformPaymentProofToRequest,
+} from '@/containers/PaymentProof/constants';
+import {
   transformAttachmentsToForm,
   transformAttachmentsToRequest,
 } from '@/containers/Attachments/utils';
@@ -35,6 +39,10 @@ export type PaymentReceiveEntry = {
 };
 
 export type PaymentReceiveFormValues = {
+  paymentMethod?: string;
+  withholdingTaxAmount?: number | string;
+  withholdingVatAmount?: number | string;
+  withholdingCertificateNo?: string;
   customerId: string | number;
   depositAccountId: string | number;
   paymentDate: string;
@@ -92,6 +100,7 @@ export const defaultPaymentReceiveEntry: PaymentReceiveEntry = {
 
 // Form initial values.
 export const defaultPaymentReceive: PaymentReceiveFormValues = {
+  ...defaultPaymentProofValues,
   customerId: '',
   depositAccountId: '',
   paymentDate: moment(new Date()).format('YYYY-MM-DD'),
@@ -277,6 +286,7 @@ export const transformFormToRequest = (
     ...(form.paymentReceiveNoManually && {
       paymentReceiveNo: form.paymentReceiveNo,
     }),
+    ...transformPaymentProofToRequest(form),
     entries: orderingLinesIndexes(entries),
     attachments,
   } as PaymentReceiveRequestBody;
