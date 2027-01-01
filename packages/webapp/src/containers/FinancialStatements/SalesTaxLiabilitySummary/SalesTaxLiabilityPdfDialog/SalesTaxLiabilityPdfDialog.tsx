@@ -4,6 +4,7 @@ import React, { lazy } from 'react';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
 import { CLASSES } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 // Lazy loading the content.
 const SalesTaxLiabilityPdfDialogContent = lazy(() =>
@@ -29,7 +30,7 @@ function SalesTaxLiabilityPdfDialogRoot({
   return (
     <Dialog
       name={dialogName}
-      title={'Sales Tax Liability Print Preview'}
+      title={tx('Sales Tax Liability Print Preview')}
       className={classNames(CLASSES.DIALOG_PDF_PREVIEW)}
       autoFocus={true}
       canEscapeKeyClose={true}

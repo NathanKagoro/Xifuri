@@ -8,6 +8,7 @@ import React from 'react';
 import styled from 'styled-components';
 import { PaymentMethodSelectField } from './PaymentMethodSelect';
 import { Stack } from '@/components';
+import { tx } from '@/lang/locale';
 
 interface PaymentOptionsButtonPopverProps {
   paymentMethods: Array<any>;
@@ -25,13 +26,13 @@ export function PaymentOptionsButtonPopver({
       minimal={true}
       content={
         <Stack spacing={8}>
-          <PaymentMethodsTitle>Payment Options</PaymentMethodsTitle>
+          <PaymentMethodsTitle>{tx('Payment Options')}</PaymentMethodsTitle>
 
           <Stack spacing={8}>
             {paymentMethods?.map((service, key) => (
               <PaymentMethodSelectField
                 name={`payment_methods.${service.id}.enable`}
-                label={'Card (Stripe)'}
+                label={tx('Card (Stripe)')}
                 key={key}
               />
             ))}

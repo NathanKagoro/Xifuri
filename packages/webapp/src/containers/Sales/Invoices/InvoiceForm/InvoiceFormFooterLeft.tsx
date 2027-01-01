@@ -2,7 +2,6 @@ import { Button, Intent } from '@blueprintjs/core';
 import { isEmpty } from 'lodash';
 import React from 'react';
 import intl from 'react-intl-universal';
-import { useHistory } from 'react-router-dom';
 import styled from 'styled-components';
 import { useInvoiceFormContext } from './InvoiceFormProvider';
 import { FFormGroup, FEditableText, Box, Group, Stack } from '@/components';
@@ -10,14 +9,10 @@ import { NS } from '@/constants/classes';
 import { PaymentOptionsButtonPopver } from '@/containers/PaymentMethods/SelectPaymentMethodPopover';
 import { MastercardIcon } from '@/icons/Mastercard';
 import { VisaIcon } from '@/icons/Visa';
+import { tx } from '@/lang/locale';
 
 export function InvoiceFormFooterLeft() {
   const { paymentServices } = useInvoiceFormContext();
-  const history = useHistory();
-
-  const handleSetupPaymentsClick = () => {
-    history.push('/preferences/payment-methods');
-  };
 
   return (
     <Stack spacing={20}>
@@ -49,35 +44,26 @@ export function InvoiceFormFooterLeft() {
         />
       </TermsConditsFormGroup>
 
-      {/* --------- Payment Options --------- */}
-      <PaymentOptionsFormGroup
-        label={'Payment Options'}
-        name={'paymentMethodId'}
-      >
-        <PaymentOptionsText>
-          Select an online payment option to get paid faster{' '}
-          <Group spacing={6} style={{ marginLeft: 8 }}>
-            <VisaIcon />
-            <MastercardIcon />
-          </Group>
-          {isEmpty(paymentServices) ? (
-            <PaymentOptionsButton
-              intent={Intent.PRIMARY}
-              onClick={handleSetupPaymentsClick}
-              small
-              minimal
-            >
-              Setup payment gateways
-            </PaymentOptionsButton>
-          ) : (
+      {/* Online payments stay out of sight until a provider is set up. */}
+      {!isEmpty(paymentServices) && (
+        <PaymentOptionsFormGroup
+          label={tx('Payment Options')}
+          name={'paymentMethodId'}
+        >
+          <PaymentOptionsText>
+            {tx('Select an online payment option to get paid faster')}{' '}
+            <Group spacing={6} style={{ marginLeft: 8 }}>
+              <VisaIcon />
+              <MastercardIcon />
+            </Group>
             <PaymentOptionsButtonPopver paymentMethods={paymentServices ?? []}>
               <PaymentOptionsButton intent={Intent.PRIMARY} small minimal>
-                Payment Options
+                {tx('Payment Options')}
               </PaymentOptionsButton>
             </PaymentOptionsButtonPopver>
-          )}
-        </PaymentOptionsText>
-      </PaymentOptionsFormGroup>
+          </PaymentOptionsText>
+        </PaymentOptionsFormGroup>
+      )}
     </Stack>
   );
 }

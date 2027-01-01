@@ -6,6 +6,7 @@ import { Features } from '@/constants';
 import { InclusiveTaxOptions } from '@/constants/InclusiveTaxOptions';
 import { EntriesActionsBar } from '@/containers/Entries/EntriesActionBar';
 import { useFeatureCan } from '@/hooks/state';
+import { tx } from '@/lang/locale';
 
 export function BillFormEntriesActions() {
   const { featureCan } = useFeatureCan();
@@ -41,7 +42,7 @@ export function BillExclusiveInclusiveSelect(props: Record<string, unknown>) {
   return (
     <InclusiveFormGroup
       name={'inclusiveExclusiveTax'}
-      label={'Amounts are'}
+      label={tx('Amounts are')}
       inline={true}
     >
       <FSelect

@@ -9,6 +9,7 @@ import { DataTable, TableSkeletonRows, AppToaster } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { useResendInvitation } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 // See components.tsx — UserRow widens the SDK User with legacy property names.
 type UserRow = {
@@ -76,7 +77,7 @@ function UsersDataTableInner({
       resendInviation(user.id)
         .then(() => {
           AppToaster.show({
-            message: 'User invitation has been re-sent to the user.',
+            message: tx('User invitation has been re-sent to the user.'),
             intent: Intent.SUCCESS,
           });
         })
@@ -84,8 +85,9 @@ function UsersDataTableInner({
           const errors = err?.data?.errors ?? [];
           if (errors.find((e) => e.type === 'USER_RECENTLY_INVITED')) {
             AppToaster.show({
-              message:
+              message: tx(
                 'This person was recently invited. No need to invite them again just yet.',
+              ),
               intent: Intent.WARNING,
             });
           }

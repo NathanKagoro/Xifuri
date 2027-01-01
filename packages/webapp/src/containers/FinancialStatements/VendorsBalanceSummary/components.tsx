@@ -15,6 +15,7 @@ import {
   useVendorBalanceSummaryXlsxExport,
 } from '@/hooks/query';
 import { firstMatch, when } from '@/utils/fp';
+import { tx } from '@/lang/locale';
 
 interface ColumnDef {
   key: string;
@@ -122,8 +123,8 @@ export function VendorSummarySheetExportMenu() {
       <Stack spacing={8}>
         <Text>
           {done
-            ? 'The report has been exported successfully.'
-            : 'Exporting the report…'}
+            ? tx('The report has been exported successfully.')
+            : tx('Exporting the report…')}
         </Text>
         <ProgressBar
           className={classNames('toast-progress', {
@@ -162,7 +163,7 @@ export function VendorSummarySheetExportMenu() {
   return (
     <Menu>
       <MenuItem
-        text={'XLSX (Microsoft Excel)'}
+        text={tx('XLSX (Microsoft Excel)')}
         onClick={handleXlsxExportBtnClick}
       />
       <MenuItem text={'CSV'} onClick={handleCsvExportBtnClick} />

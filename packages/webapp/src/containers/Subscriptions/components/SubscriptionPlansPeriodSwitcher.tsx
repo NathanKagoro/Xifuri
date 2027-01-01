@@ -1,6 +1,7 @@
 import { Intent, Switch, Tag, Text } from '@blueprintjs/core';
 import type { SubscriptionPlansPeriod } from '../component/SubscriptionPlan';
 import { Group } from '@/components';
+import { tx } from '@/lang/locale';
 
 interface SubscriptionPlansPeriodSwitcherProps {
   period: SubscriptionPlansPeriod;
@@ -20,16 +21,16 @@ export function SubscriptionPlansPeriodSwitcher({
 
   return (
     <Group position={'center'} spacing={10} style={{ marginBottom: '1.6rem' }}>
-      <Text>Pay Monthly</Text>
+      <Text>{tx('Pay Monthly')}</Text>
       <Switch
         large
         checked={period === 'annually'}
         onChange={handleSwitchChange}
       />
       <Text>
-        Pay Yearly{' '}
+        {tx('Pay Yearly')}{' '}
         <Tag minimal intent={Intent.NONE}>
-          Save more
+          {tx('Save more')}
         </Tag>
       </Text>
     </Group>

@@ -15,6 +15,7 @@ import {
 } from '@/components';
 import { Features } from '@/constants';
 import { ACCOUNT_TYPE } from '@/constants/accountTypes';
+import { tx } from '@/lang/locale';
 
 export function ItemFormInventorySection() {
   const { accounts } = useItemFormContext();
@@ -22,7 +23,7 @@ export function ItemFormInventorySection() {
 
   return (
     <Box data-section-id="inventory">
-      <ItemFormSectionTitle>Inventory details</ItemFormSectionTitle>
+      <ItemFormSectionTitle>{tx('Inventory details')}</ItemFormSectionTitle>
 
       {/*------------- Inventory Account ------------- */}
       <FFormGroup

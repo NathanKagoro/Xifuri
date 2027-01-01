@@ -4,6 +4,7 @@ import { Icon } from '../Icon';
 import { Box, BoxProps, Group } from '../Layout';
 import styles from './Aside.module.scss';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 interface AsideProps extends BoxProps {
   title?: string;
@@ -32,7 +33,7 @@ export function Aside({
         {title}
         {hideCloseButton !== true && (
           <Button
-            aria-label="Close"
+            aria-label={tx('Close')}
             className={Classes.DIALOG_CLOSE_BUTTON}
             icon={
               <Icon icon={'smallCross'} color={isDarkMode ? '#fff' : '#000'} />

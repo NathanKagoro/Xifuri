@@ -4,6 +4,7 @@ import { SetupCongratsPage } from './SetupCongratsPage';
 import { SetupInitializingForm } from './SetupInitializingForm';
 import { SetupOrganizationPage } from './SetupOrganizationPage';
 import { Stepper } from '@/components/Stepper';
+import { tx } from '@/lang/locale';
 
 interface SetupWizardContentProps {
   stepIndex: number;
@@ -29,15 +30,15 @@ export function SetupWizardContent({
           items: itemsClassName,
         }}
       >
-        <Stepper.Step label={'Organization'}>
+        <Stepper.Step label={tx('Organization')}>
           <SetupOrganizationPage />
         </Stepper.Step>
 
-        <Stepper.Step label={'Initializing'}>
+        <Stepper.Step label={tx('Initializing')}>
           <SetupInitializingForm />
         </Stepper.Step>
 
-        <Stepper.Step label={'Congrats'}>
+        <Stepper.Step label={tx('Congrats')}>
           <SetupCongratsPage />
         </Stepper.Step>
       </Stepper>

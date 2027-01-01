@@ -12,6 +12,7 @@ import {
   AUTH_SET_USER_ID,
   RESET,
 } from '@/store/types';
+import { getCurrentLocale } from '@/lang/locale';
 import { getCookie } from '@/utils';
 
 export interface AuthenticationState {
@@ -28,7 +29,7 @@ const initialState: AuthenticationState = {
   token: getCookie('token', null) || null,
   organizationId: getCookie('organization_id', null) || null,
   userId: getCookie('authenticated_user_id', null) || null,
-  locale: getCookie('locale', 'en') as string,
+  locale: getCurrentLocale(),
   verified: true,
   verifyEmail: null,
   errors: [],

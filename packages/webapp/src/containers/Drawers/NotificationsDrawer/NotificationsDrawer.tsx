@@ -4,6 +4,7 @@ import React, { lazy } from 'react';
 import { Drawer, DrawerHeaderContent, DrawerSuspense } from '@/components';
 import { DRAWERS } from '@/constants/drawers';
 import { withDrawers } from '@/containers/Drawer/withDrawers';
+import { tx } from '@/lang/locale';
 
 const NotificationsDrawerContent = lazy(
   () => import('./NotificationsDrawerContent'),
@@ -27,7 +28,7 @@ function NotificationsDrawer({
       <DrawerSuspense>
         <DrawerHeaderContent
           name={DRAWERS.NOTIFICATIONS}
-          title={'Notifications'}
+          title={tx('Notifications')}
         />
         <NotificationsDrawerContent />
       </DrawerSuspense>

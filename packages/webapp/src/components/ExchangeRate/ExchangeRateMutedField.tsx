@@ -12,6 +12,7 @@ import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import { ExchangeRateInputGroup, Icon } from '@/components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 interface ExchangeRateMutedFieldProps {
   name?: string;
@@ -46,7 +47,10 @@ export function ExchangeRateMutedField({
   );
 
   return (
-    <ExchangeRateFormGroup label={`As on ${date},`} {...formGroupProps}>
+    <ExchangeRateFormGroup
+      label={`${tx('As on')} ${date},`}
+      {...formGroupProps}
+    >
       <Popover
         content={content}
         interactionKind={PopoverInteractionKind.CLICK}

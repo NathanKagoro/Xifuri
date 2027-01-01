@@ -6,6 +6,7 @@ import { ReceiptSendMailForm } from './ReceiptSendMailForm';
 import { ReceiptSendMailFormFields } from './ReceiptSendMailFormFields';
 import { ReceiptSendMailPreviewTabs } from './ReceiptSendMailPreviewTabs';
 import { Stack } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function ReceiptSendMailContent() {
   return (
@@ -13,7 +14,7 @@ export function ReceiptSendMailContent() {
       <ReceiptSendMailBoot>
         <ReceiptSendMailForm>
           <SendMailViewLayout
-            header={<SendMailViewHeader label={'Send Receipt Mail'} />}
+            header={<SendMailViewHeader label={tx('Send Receipt Mail')} />}
             fields={<ReceiptSendMailFormFields />}
             preview={<ReceiptSendMailPreviewTabs />}
           />

@@ -118,7 +118,9 @@ export class GetBudgetAccounts {
             id: account.id,
             code: account.code ?? '',
             accountTypeLabel: account.accountTypeLabel
-              ? this.i18n.t(account.accountTypeLabel)
+              ? this.i18n.t(`account.type.${account.accountType}`, {
+                  defaultValue: account.accountTypeLabel,
+                })
               : account.accountType,
             rootType: account.accountRootType ?? '',
           },

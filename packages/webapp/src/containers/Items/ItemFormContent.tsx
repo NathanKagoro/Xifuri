@@ -4,6 +4,7 @@ import { useState } from 'react';
 import { ItemFormSections } from './ItemFormFields';
 import { ItemFormFloatingActions } from './ItemFormFloatingActions';
 import { Card, Group } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function ItemFormContent() {
   const [selectedTabId, setSelectedTabId] = useState<string>('primary');
@@ -38,10 +39,10 @@ export function ItemFormContent() {
           `}
           vertical
         >
-          <Tab id={'primary'} title={'Basic'} />
-          <Tab id={'selling'} title={'Selling'} />
-          <Tab id={'purchasing'} title={'Purchasing'} />
-          <Tab id={'inventory'} title={'Inventory'} />
+          <Tab id={'primary'} title={tx('Basic')} />
+          <Tab id={'selling'} title={tx('Selling')} />
+          <Tab id={'purchasing'} title={tx('Purchasing')} />
+          <Tab id={'inventory'} title={tx('Inventory')} />
         </Tabs>
 
         <ItemFormSections />

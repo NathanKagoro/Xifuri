@@ -1,12 +1,13 @@
 // @ts-nocheck
 import PropTypes from 'prop-types';
 import React from 'react';
+import { tx } from '@/lang/locale';
 
 function ErrorBoundary({ error, errorInfo, children }) {
   if (errorInfo) {
     return (
       <div>
-        <h2>Something went wrong.</h2>
+        <h2>{tx('Something went wrong.')}</h2>
 
         <details style={{ whiteSpace: 'pre-wrap' }}>
           {error && error.toString()}

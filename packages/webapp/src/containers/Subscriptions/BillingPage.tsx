@@ -10,6 +10,7 @@ import { BillingPageContent } from './BillingPageContent';
 import type { WithAlertActionsProps } from '../Alert/withAlertActions';
 import type { WithDashboardActionsProps } from '../Dashboard/withDashboardActions';
 import { useDashboardMeta } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 interface BillingPageRootProps
   extends WithDashboardActionsProps,
@@ -27,7 +28,7 @@ function BillingPageRoot({
   });
 
   useEffect(() => {
-    changePreferencesPageTitle('Billing');
+    changePreferencesPageTitle(tx('Billing'));
   }, [changePreferencesPageTitle]);
 
   if (isLoading) {

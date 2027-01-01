@@ -31,6 +31,7 @@ import type { WithBankingActionsProps } from '../withBankingActions';
 import { AppToaster, Box, FormatNumber, Group, Stack } from '@/components';
 import { useMatchUncategorizedTransaction } from '@/hooks/query/banking';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 const initialValues: MatchingTransactionFormValues = {
   matched: {},
@@ -64,7 +65,7 @@ function MatchingBankTransactionRoot({
 
     if (_values.matchedTransactions?.length === 0) {
       AppToaster.show({
-        message: 'You should select at least one transaction for matching.',
+        message: tx('You should select at least one transaction for matching.'),
         intent: Intent.DANGER,
       });
       return;
@@ -76,7 +77,7 @@ function MatchingBankTransactionRoot({
       .then(() => {
         AppToaster.show({
           intent: Intent.SUCCESS,
-          message: 'The bank transaction has been matched successfully.',
+          message: tx('The bank transaction has been matched successfully.'),
         });
         setSubmitting(false);
         closeMatchingTransactionAside();
@@ -91,7 +92,9 @@ function MatchingBankTransactionRoot({
             )
           ) {
             AppToaster.show({
-              message: `The total amount does not equal the uncategorized transaction.`,
+              message: tx(
+                'The total amount does not equal the uncategorized transaction.',
+              ),
               intent: Intent.DANGER,
             });
             setSubmitting(false);
@@ -99,7 +102,7 @@ function MatchingBankTransactionRoot({
           }
           AppToaster.show({
             intent: Intent.DANGER,
-            message: 'Something went wrong.',
+            message: tx('Something went wrong.'),
           });
           setSubmitting(false);
         },
@@ -227,7 +230,7 @@ function PerfectMatchingTransactions() {
     <>
       <Box className={styles.matchBar}>
         <Group spacing={6}>
-          <h2 className={styles.matchBarTitle}>Perfect Matchines</h2>
+          <h2 className={styles.matchBarTitle}>{tx('Perfect Matchines')}</h2>
           <Tag minimal round intent={Intent.SUCCESS}>
             {perfectMatchesCount}
           </Tag>
@@ -263,7 +266,7 @@ function PossibleMatchingTransactions() {
     <>
       <Box className={styles.matchBar}>
         <Stack spacing={2}>
-          <h2 className={styles.matchBarTitle}>Possible Matches</h2>
+          <h2 className={styles.matchBarTitle}>{tx('Possible Matches')}</h2>
         </Stack>
       </Box>
 
@@ -360,7 +363,7 @@ const MatchTransactionFooter = FF.pipe(
                 intent={Intent.PRIMARY}
                 onClick={handleReconcileTransaction}
               >
-                Add Reconcile Transaction +
+                {tx('Add Reconcile Transaction +')}
               </AnchorButton>
             )}
             <Text
@@ -371,7 +374,7 @@ const MatchTransactionFooter = FF.pipe(
               }}
               tagName="span"
             >
-              Pending{' '}
+              {tx('Pending')}{' '}
               <FormatNumber
                 value={totalPending}
                 currency={'USD'}
@@ -390,10 +393,10 @@ const MatchTransactionFooter = FF.pipe(
               loading={isSubmitting}
               disabled={submitDisabled}
             >
-              Match
+              {tx('Match')}
             </Button>
 
-            <Button onClick={handleCancelBtnClick}>Cancel</Button>
+            <Button onClick={handleCancelBtnClick}>{tx('Cancel')}</Button>
           </Group>
         </Box>
       </Box>

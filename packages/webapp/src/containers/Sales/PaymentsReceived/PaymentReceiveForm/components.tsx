@@ -13,6 +13,7 @@ import { Money, ExchangeRateInputGroup, MoneyFieldCell } from '@/components';
 import { CLASSES } from '@/constants/classes';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 import { transactionNumber } from '@/utils';
+import { tx } from '@/lang/locale';
 
 type OnViewInvoiceDetail = (invoiceId: number) => void;
 
@@ -120,7 +121,7 @@ export const usePaymentReceiveEntriesColumns = (
   return React.useMemo(
     () => [
       {
-        Header: 'Invoice date',
+        Header: tx('Invoice date'),
         id: 'invoiceDate',
         accessor: 'invoiceDate',
         Cell: createInvoiceDateCell(onViewInvoiceDetail),

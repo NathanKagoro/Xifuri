@@ -45,6 +45,7 @@ import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
 import { useSaveSettings } from '@/hooks/query';
 import { useDownloadExportPdf } from '@/hooks/query/FinancialReports/use-export-pdf';
 import { useRefreshReceipts } from '@/hooks/query/receipts';
+import { tx } from '@/lang/locale';
 
 interface ReceiptActionsBarProps
   extends Pick<WithReceiptsProps, 'receiptSelectedRows'>,
@@ -237,7 +238,7 @@ function ReceiptActionsBarInner({
             <Menu>
               <MenuItem
                 onClick={handleCustomizeBtnClick}
-                text={'Customize Template'}
+                text={tx('Customize Template')}
               />
             </Menu>
           }

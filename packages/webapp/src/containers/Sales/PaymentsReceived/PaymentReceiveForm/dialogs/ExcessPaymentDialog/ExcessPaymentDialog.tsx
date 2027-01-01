@@ -2,6 +2,7 @@ import * as FF from 'fp-ts/function';
 import React from 'react';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
+import { tx } from '@/lang/locale';
 
 const ExcessPaymentDialogContent = React.lazy(() =>
   import('./ExcessPaymentDialogContent').then((module) => ({
@@ -24,7 +25,7 @@ function ExcessPaymentDialogRoot({
   return (
     <Dialog
       name={dialogName}
-      title={'Excess Payment'}
+      title={tx('Excess Payment')}
       isOpen={isOpen}
       canEscapeJeyClose={true}
       autoFocus={true}

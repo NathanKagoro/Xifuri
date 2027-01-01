@@ -4,6 +4,7 @@ import clsx from 'classnames';
 import { useMemo } from 'react';
 import type { TaxRate } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
+import { tx } from '@/lang/locale';
 
 const codeAccessor = (taxRate: TaxRate) => {
   return (
@@ -16,11 +17,11 @@ const codeAccessor = (taxRate: TaxRate) => {
 const statusAccessor = (taxRate: TaxRate) => {
   return taxRate.active ? (
     <Tag round={false} intent={Intent.SUCCESS}>
-      Active
+      {tx('Active')}
     </Tag>
   ) : (
     <Tag round={false} intent={Intent.NONE}>
-      Inactive
+      {tx('Inactive')}
     </Tag>
   );
 };
@@ -30,7 +31,7 @@ const nameAccessor = (taxRate: TaxRate) => {
     <>
       <span>{taxRate.name}</span>
       {!!taxRate.isCompound && (
-        <span className={clsx(Classes.TEXT_MUTED)}>(Compound tax)</span>
+        <span className={clsx(Classes.TEXT_MUTED)}>({tx('Compound tax')})</span>
       )}
     </>
   );
@@ -50,32 +51,32 @@ export function useTaxRatesTableColumns() {
       column.columns([
         column.accessor('name', {
           id: 'name',
-          header: 'Name',
+          header: tx('Name'),
           size: 200,
           cell: ({ row }) => nameAccessor(row.original),
         }),
         column.accessor('code', {
           id: 'code',
-          header: 'Code',
+          header: tx('Code'),
           size: 120,
           cell: ({ row }) => codeAccessor(row.original),
         }),
         column.accessor('rate', {
           id: 'rate',
-          header: 'Rate',
+          header: tx('Rate'),
           size: 100,
           cell: ({ row }) => row.original.rateFormatted,
           meta: { textAlign: 'right', bodyCellClassName: 'numeric-cell' },
         }),
         column.accessor('description', {
           id: 'description',
-          header: 'Description',
+          header: tx('Description'),
           size: 240,
           cell: ({ row }) => DescriptionAccessor(row.original),
         }),
         column.accessor('active', {
           id: 'status',
-          header: 'Status',
+          header: tx('Status'),
           size: 110,
           cell: ({ row }) => statusAccessor(row.original),
         }),

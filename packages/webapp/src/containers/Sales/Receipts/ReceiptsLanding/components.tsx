@@ -18,6 +18,7 @@ import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import { CLASSES } from '@/constants';
 import { SaleReceiptAction, AbilitySubject } from '@/constants/abilityOption';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 export type ReceiptTableRow = NonNullable<
   SaleReceiptsListResponse['data']
@@ -69,7 +70,7 @@ export function ActionsMenu({
         </If>
         <MenuItem
           icon={<Icon icon={'envelope'} iconSize={16} />}
-          text={'Send Mail'}
+          text={tx('Send Mail')}
           onClick={safeCallback(onSendMail, receipt)}
         />
       </Can>

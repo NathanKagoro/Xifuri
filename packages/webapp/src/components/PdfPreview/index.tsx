@@ -2,6 +2,7 @@
 import { Spinner, Classes } from '@blueprintjs/core';
 import classNames from 'classnames';
 import React from 'react';
+import { tx } from '@/lang/locale';
 
 /**
  * Previews the pdf document of the given object url.
@@ -17,7 +18,7 @@ export function PdfDocumentPreview({
     <Spinner size={30} />
   ) : isError ? (
     <div className="pdf-preview__error">
-      Failed to load the PDF document. Please try again.
+      {tx('Failed to load the PDF document. Please try again.')}
     </div>
   ) : (
     <embed src={url} height={height} width={width} />

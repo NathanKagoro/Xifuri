@@ -11,6 +11,7 @@ import styles from './ImportSampleDownload.module.scss';
 import type { ImportFileFormat } from './_types';
 import { AppToaster, Box, Group } from '@/components';
 import { useSampleSheetImport } from '@/hooks/query/import';
+import { tx } from '@/lang/locale';
 
 export function ImportSampleDownload() {
   const { resource, sampleFileName, exampleTitle, exampleDescription } =
@@ -26,7 +27,7 @@ export function ImportSampleDownload() {
       .then(() => {
         AppToaster.show({
           intent: Intent.SUCCESS,
-          message: 'The sample sheet has been downloaded successfully.',
+          message: tx('The sample sheet has been downloaded successfully.'),
         });
       })
       .catch(() => {});
@@ -55,7 +56,7 @@ export function ImportSampleDownload() {
           minimal
         >
           <Button minimal outlined>
-            Download File
+            {tx('Download File')}
           </Button>
         </Popover>
       </Box>

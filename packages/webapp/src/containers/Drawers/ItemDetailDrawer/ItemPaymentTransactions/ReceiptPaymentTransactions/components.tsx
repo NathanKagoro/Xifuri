@@ -7,6 +7,7 @@ import { Can, FormatDateCell, Icon } from '@/components';
 import { SaleReceiptAction, AbilitySubject } from '@/constants/abilityOption';
 import { CLASSES } from '@/constants/classes';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 export type ItemReceiptTransaction = ItemAssociatedReceiptsResponse[number];
 
@@ -88,7 +89,7 @@ export const useReceiptTransactionsColumns = () => {
       },
       {
         id: 'rate',
-        Header: 'Rate',
+        Header: tx('Rate'),
         accessor: 'formattedRate',
         align: 'right',
         width: 100,

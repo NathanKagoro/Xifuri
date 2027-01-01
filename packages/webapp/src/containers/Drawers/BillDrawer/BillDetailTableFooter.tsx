@@ -7,6 +7,7 @@ import {
   TotalLines,
   TotalLine,
 } from '@/components';
+import { tx } from '@/lang/locale';
 
 /**
  * Bill read-only details table footer.
@@ -38,15 +39,18 @@ export function BillDetailTableFooter() {
           <TotalLine
             title={
               bill.discountPercentageFormatted
-                ? `Discount [${bill.discountPercentageFormatted}]`
-                : 'Discount'
+                ? `${tx('Discount')} [${bill.discountPercentageFormatted}]`
+                : tx('Discount')
             }
             value={bill.discountAmountFormatted}
             textStyle={TotalLineTextStyle.Regular}
           />
         )}
         {bill.adjustmentFormatted && (
-          <TotalLine title={'Adjustment'} value={bill.adjustmentFormatted} />
+          <TotalLine
+            title={tx('Adjustment')}
+            value={bill.adjustmentFormatted}
+          />
         )}
         <TotalLine
           title={<T id={'bill.details.total'} />}

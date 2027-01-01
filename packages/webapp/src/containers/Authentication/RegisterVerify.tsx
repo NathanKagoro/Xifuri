@@ -7,6 +7,7 @@ import { AppToaster, Stack } from '@/components';
 import { useAuthSignUpVerifyResendMail } from '@/hooks/query';
 import { useAuthActions, useAuthUserVerifyEmail } from '@/hooks/state';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 export function RegisterVerify() {
   const { setLogout } = useAuthActions();
@@ -21,13 +22,13 @@ export function RegisterVerify() {
       .then(() => {
         AppToaster.show({
           intent: Intent.SUCCESS,
-          message: 'The verification mail has sent successfully.',
+          message: tx('The verification mail has sent successfully.'),
         });
       })
       .catch(() => {
         AppToaster.show({
           intent: Intent.DANGER,
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
         });
       });
   };
@@ -45,7 +46,7 @@ export function RegisterVerify() {
             mb="0.5rem"
             color={isDarkMode ? 'rgba(255, 255, 255, 0.85)' : '#252A31'}
           >
-            Please verify your email
+            {tx('Please verify your email')}
           </x.h2>
           <x.p
             mb="1rem"
@@ -53,8 +54,8 @@ export function RegisterVerify() {
             lineHeight="1.45"
             color={isDarkMode ? 'rgba(255, 255, 255, 0.7)' : '#404854'}
           >
-            We sent an email to <strong>{emailAddress}</strong> Click the link
-            inside to get started.
+            {tx('We sent an email to')} <strong>{emailAddress}</strong>{' '}
+            {tx('Click the link inside to get started.')}
           </x.p>
 
           <Stack spacing={4}>
@@ -65,7 +66,7 @@ export function RegisterVerify() {
               intent={Intent.NONE}
               onClick={handleResendMailBtnClick}
             >
-              Resend email
+              {tx('Resend email')}
             </Button>
 
             <Button
@@ -75,7 +76,7 @@ export function RegisterVerify() {
               intent={Intent.DANGER}
               onClick={handleSignOutBtnClick}
             >
-              Not my email
+              {tx('Not my email')}
             </Button>
           </Stack>
         </AuthInsiderCard>

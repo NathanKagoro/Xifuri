@@ -4,6 +4,7 @@ import React from 'react';
 import styles from './MatchTransactionCheckbox.module.scss';
 import { Group, Stack } from '@/components';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
+import { tx } from '@/lang/locale';
 
 export interface MatchTransactionCheckboxProps {
   active?: boolean;
@@ -45,7 +46,9 @@ export function MatchTransactionCheckbox({
     >
       <Stack spacing={2}>
         <span className={styles.label}>{label}</span>
-        <Text className={styles.date}>Date: {date}</Text>
+        <Text className={styles.date}>
+          {tx('Date:')} {date}
+        </Text>
       </Stack>
 
       <Checkbox

@@ -10,6 +10,7 @@ import { DialogsName } from '@/constants/dialogs';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { useResourceExport } from '@/hooks/query/FinancialReports/use-export';
 import { transformToForm } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface ExportDialogFormValues {
   resource: string;
@@ -53,7 +54,7 @@ function ExportDialogFormRoot({
         setSubmitting(false);
         AppToaster.show({
           intent: Intent.DANGER,
-          message: 'Something went wrong!',
+          message: tx('Something went wrong!'),
         });
       });
   };

@@ -1,6 +1,7 @@
 import { QRCodeSVG } from 'qrcode.react';
 import React from 'react';
 import styled from 'styled-components';
+import { tx } from '@/lang/locale';
 
 interface TwoFactorQrCodeProps {
   otpauthUrl: string;
@@ -20,7 +21,7 @@ export function TwoFactorQrCode({ otpauthUrl }: TwoFactorQrCodeProps) {
         marginSize={2}
         bgColor="#ffffff"
         fgColor="#000000"
-        title="QR code for the authenticator app"
+        title={tx('QR code for the authenticator app')}
       />
     </QrCodeRoot>
   );

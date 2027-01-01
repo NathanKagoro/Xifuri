@@ -14,6 +14,7 @@ import {
 } from '@/hooks/query/attachments';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
 import { formatBytes } from '@/utils/format-bytes';
+import { tx } from '@/lang/locale';
 
 export interface AttachmentFile {
   originName: string;
@@ -120,13 +121,13 @@ export function UploadAttachmentsPopoverContent({
   return (
     <div className={styles.content}>
       <div>
-        <Text className={styles.label}>Attach documents</Text>
+        <Text className={styles.label}>{tx('Attach documents')}</Text>
         <Stack spacing={0}>
           <ImportDropzoneField
             uploadIcon={null}
             value={null}
             title={''}
-            subtitle={'Drag and drop file here or choose file'}
+            subtitle={tx('Drag and drop file here or choose file')}
             classNames={{ root: styles.dropzoneRoot }}
             onChange={handleChangeDropzone}
             dropzoneProps={{
@@ -141,7 +142,7 @@ export function UploadAttachmentsPopoverContent({
             {...dropzoneFieldProps}
           />
           <Group className={styles.hintText}>
-            <Box>Maximum: 25MB</Box>
+            <Box>{tx('Maximum: 25MB')}</Box>
           </Group>
         </Stack>
 
@@ -171,7 +172,7 @@ export function UploadAttachmentsPopoverContent({
                     </Text>
                     {localFile.loading ? (
                       <Text className={styles.attachmentLoadingText}>
-                        Loading...
+                        {tx('Loading...')}
                       </Text>
                     ) : (
                       <Text className={styles.attachmentSizeText}>
@@ -225,7 +226,7 @@ const ViewButton = ({ fileKey }: { fileKey: string }) => {
       disabled={isLoading}
       intent={Intent.PRIMARY}
     >
-      View
+      {tx('View')}
     </Button>
   );
 };

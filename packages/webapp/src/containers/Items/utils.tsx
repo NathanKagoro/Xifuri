@@ -15,6 +15,7 @@ import {
   transformTableStateToQuery,
   defaultFastFieldShouldUpdate,
 } from '@/utils';
+import { tx } from '@/lang/locale';
 
 type ItemError = { type: string };
 
@@ -330,7 +331,7 @@ export function useWatchItemError(itemQuery: ItemQuery): void {
       ?.response?.status;
     if (isError && includes([400, 404], status)) {
       AppToaster.show({
-        message: 'The given item not found.',
+        message: tx('The given item not found.'),
         intent: Intent.DANGER,
       });
       history.push('/items');

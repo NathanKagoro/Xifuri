@@ -2,6 +2,7 @@ import { Classes } from '@blueprintjs/core';
 import { fieldsGroups } from './constants';
 import { FInputGroup, FSwitch, Group, Stack } from '@/components';
 import { CLASSES } from '@/constants';
+import { tx } from '@/lang/locale';
 
 export function EstimateCustomizeContentFields() {
   return (
@@ -10,10 +11,11 @@ export function EstimateCustomizeContentFields() {
       style={{ padding: 20, paddingBottom: 40, flex: '1 1 auto' }}
     >
       <Stack spacing={10}>
-        <h3 style={{ fontWeight: 600 }}>Estimate Content</h3>
+        <h3 style={{ fontWeight: 600 }}>{tx('Estimate Content')}</h3>
         <p className={Classes.TEXT_MUTED}>
-          Customize your estimate by editing the items label or hiding some
-          items to match your needs.
+          {tx(
+            'Customize your estimate by editing the items label or hiding some items to match your needs.',
+          )}
         </p>
       </Stack>
 

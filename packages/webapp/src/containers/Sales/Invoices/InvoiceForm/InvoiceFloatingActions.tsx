@@ -24,6 +24,7 @@ import {
 import { useDrawerActions } from '@/hooks/state';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
 import { MoreIcon } from '@/icons/More';
+import { tx } from '@/lang/locale';
 
 /**
  * Invoice floating actions bar.
@@ -216,7 +217,7 @@ export function InvoiceFloatingActions() {
         {/* ----------- Branding Template Select ----------- */}
         <BrandingThemeFormGroup
           name={'pdfTemplateId'}
-          label={'Branding'}
+          label={tx('Branding')}
           inline
           fastField
           style={{ marginLeft: 20 }}
@@ -225,7 +226,7 @@ export function InvoiceFloatingActions() {
             name={'pdfTemplateId'}
             items={brandingTemplatesOptions}
             input={({ text }: { text?: string }) => (
-              <BrandingThemeSelectButton text={text || 'Brand Theme'} />
+              <BrandingThemeSelectButton text={text || tx('Brand Theme')} />
             )}
             filterable={false}
             popoverProps={{ minimal: true }}
@@ -242,7 +243,7 @@ export function InvoiceFloatingActions() {
           content={
             <Menu>
               <MenuItem
-                text={'Customize Templates'}
+                text={tx('Customize Templates')}
                 onClick={handleCustomizeBtnClick}
               />
             </Menu>

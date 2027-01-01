@@ -240,6 +240,56 @@ describe('Recurring Invoices (e2e)', () => {
     expect(invoice.body.entries[0].sell_account_id).toBe(1026);
   });
 
+  it('skips an automatic number that was typed by hand', async () => {
+    const send = (method: 'get' | 'post', path: string, body = {}) =>
+      request(app.getHttpServer())
+        [method](path)
+        .set('organization-id', orgainzationId)
+        .set('Authorization', AuthorizationHeader)
+        .send(body);
+    const source = await send(
+      'post',
+      '/recurring-invoices',
+      requestRecurringInvoiceBody(),
+    ).expect(201);
+    const first = await send(
+      'post',
+      `/recurring-invoices/${source.body.id}/generate`,
+    ).expect(200);
+    const firstInvoice = await send('get', `/sale-invoices/${first.body.id}`);
+
+    // Types the number that the next automatic invoice would get.
+    const typed = firstInvoice.body.invoice_no.replace(/\d+$/, (digits) =>
+      String(Number(digits) + 2).padStart(digits.length, '0'),
+    );
+    const { customer_id: customerId, entries } = firstInvoice.body;
+    await send('post', '/sale-invoices', {
+      customerId,
+      invoiceDate: '2026-01-01',
+      dueDate: '2026-01-31',
+      invoiceNo: typed,
+      entries: entries.map((entry) => ({
+        index: entry.index,
+        itemId: entry.item_id,
+        quantity: entry.quantity,
+        rate: entry.rate,
+        description: entry.description,
+        sellAccountId: entry.sell_account_id,
+      })),
+    }).expect(201);
+
+    const numbers = [];
+    for (let count = 0; count < 3; count++) {
+      const generated = await send(
+        'post',
+        `/recurring-invoices/${source.body.id}/generate`,
+      ).expect(200);
+      const invoice = await send('get', `/sale-invoices/${generated.body.id}`);
+      numbers.push(invoice.body.invoice_no);
+    }
+    expect(new Set([...numbers, typed]).size).toBe(4);
+  });
+
   it('generates a due invoice in the background', async () => {
     const recurring = await request(app.getHttpServer())
       .post('/recurring-invoices')

@@ -25,6 +25,7 @@ import { getAllCurrenciesOptions } from '@/constants/currencies';
 import { getFiscalYear } from '@/constants/fiscalYearOptions';
 import { getLanguages } from '@/constants/languagesOptions';
 import { inputIntent } from '@/utils';
+import { tx } from '@/lang/locale';
 
 const Countries = getAllCountries();
 
@@ -120,38 +121,42 @@ export function PreferencesGeneralForm({
       {/* ---------- Address ---------- */}
       <FFormGroup
         name={'address'}
-        label={'Organization Address'}
+        label={tx('Organization Address')}
         inline
         fastField
       >
         <Stack>
           <FInputGroup
             name={'address.address1'}
-            placeholder={'Address 1'}
+            placeholder={tx('Address 1')}
             fastField
           />
           <FInputGroup
             name={'address.address2'}
-            placeholder={'Address 2'}
+            placeholder={tx('Address 2')}
             fastField
           />
           <Group spacing={15}>
-            <FInputGroup name={'address.city'} placeholder={'City'} fastField />
+            <FInputGroup
+              name={'address.city'}
+              placeholder={tx('City')}
+              fastField
+            />
             <FInputGroup
               name={'address.postalCode'}
-              placeholder={'ZIP Code'}
+              placeholder={tx('ZIP Code')}
               fastField
             />
           </Group>
           <Group spacing={15}>
             <FInputGroup
               name={'address.stateProvince'}
-              placeholder={'State or Province'}
+              placeholder={tx('State or Province')}
               fastField
             />
             <FInputGroup
               name={'address.phone'}
-              placeholder={'Phone number'}
+              placeholder={tx('Phone number')}
               fastField
             />
           </Group>

@@ -13,6 +13,7 @@ import { SectionCard, Section } from '@/components/Section';
 import { CLASSES } from '@/constants';
 import { NS } from '@/constants/classes';
 import { useImportFileProcess } from '@/hooks/query/import';
+import { tx } from '@/lang/locale';
 
 export function ImportFilePreview() {
   const { importId } = useImportFileContext();
@@ -36,8 +37,8 @@ function ImportFilePreviewContent() {
               importPreview.createdCount <= 0 ? Intent.DANGER : Intent.NONE
             }
           >
-            {importPreview.createdCount} of {importPreview.totalCount} Items in
-            your file are ready to be imported.
+            {importPreview.createdCount} of {importPreview.totalCount}{' '}
+            {tx('Items in your file are ready to be imported.')}
           </Callout>
 
           <ImportFilePreviewImported />
@@ -60,17 +61,21 @@ function ImportFilePreviewImported() {
     >
       <SectionCard padded={true}>
         <Text>
-          Items that are ready to be imported - {importPreview.createdCount}
+          {tx('Items that are ready to be imported -')}{' '}
+          {importPreview.createdCount}
         </Text>
         <ul className={styles.previewList}>
           <li>
-            Items to be created: <span>({importPreview.createdCount})</span>
+            {tx('Items to be created:')}{' '}
+            <span>({importPreview.createdCount})</span>
           </li>
           <li>
-            Items to be skipped: <span>({importPreview.skippedCount})</span>
+            {tx('Items to be skipped:')}{' '}
+            <span>({importPreview.skippedCount})</span>
           </li>
           <li>
-            Items have errors: <span>({importPreview.errorsCount})</span>
+            {tx('Items have errors:')}{' '}
+            <span>({importPreview.errorsCount})</span>
           </li>
         </ul>
       </SectionCard>
@@ -157,7 +162,7 @@ function ImportFilePreviewFloatingActions() {
   return (
     <div className={clsx(CLASSES.PAGE_FORM_FLOATING_ACTIONS)}>
       <Group spacing={10}>
-        <Button onClick={handleCancelBtnClick}>Cancel</Button>
+        <Button onClick={handleCancelBtnClick}>{tx('Cancel')}</Button>
         <Button
           type="submit"
           intent={Intent.PRIMARY}
@@ -165,7 +170,7 @@ function ImportFilePreviewFloatingActions() {
           onClick={handleSubmitBtn}
           disabled={!isValidToImport}
         >
-          Import
+          {tx('Import')}
         </Button>
       </Group>
     </div>

@@ -1,0 +1,8 @@
+{
+  "status.canceled": "Imeghairiwa",
+  "status.active": "Inatumika",
+  "status.inactive": "Haitumiki",
+  "status.expired": "Muda umeisha",
+  "status.on_trial": "Kwenye Majaribio",
+  "status.past_due": "Imechelewa"
+}

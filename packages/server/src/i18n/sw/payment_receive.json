@@ -1,0 +1,19 @@
+{
+  "field.customer": "Mteja",
+  "field.payment_date": "Tarehe ya Malipo",
+  "field.amount": "Kiasi",
+  "field.reference_no": "Na. ya Rejea",
+  "field.deposit_account": "Akaunti ya Kuweka Fedha",
+  "field.payment_receive_no": "Na. ya Malipo",
+  "field.statement": "Maelezo",
+  "field.entries": "Maingizo",
+  "field.exchange_rate": "Kiwango cha Ubadilishaji",
+  "field.invoice": "Ankara",
+  "field.entries.payment_amount": "Kiasi cha Malipo",
+  "field.created_at": "Tarehe ya Kuundwa",
+  "field.payment_no_hint": "Namba ya malipo isirudiwe.",
+  "field.invoice_hint": "Inalingana na namba ya ankara.",
+  "mail.total": "Jumla",
+  "mail.subtotal": "Jumla ndogo",
+  "mail.payment_number": "Malipo # {paymentNumber}"
+}

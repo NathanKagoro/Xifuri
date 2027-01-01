@@ -3,6 +3,7 @@ import intl from 'react-intl-universal';
 import { useEstimateDetailDrawerContext } from './EstimateDetailDrawerProvider';
 import { TextOverviewTooltipCell } from '@/components';
 import { getColumnWidth } from '@/utils';
+import { tx } from '@/lang/locale';
 
 /**
  * Retrieve table columns of estimate readonly entries details.
@@ -54,7 +55,7 @@ export const useEstimateReadonlyEntriesColumns = () => {
       },
       {
         id: 'discount',
-        Header: 'Discount',
+        Header: tx('Discount'),
         accessor: 'discountFormatted',
         align: 'right',
         disableSortBy: true,

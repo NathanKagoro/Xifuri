@@ -9,6 +9,7 @@ import {
   BUDGET_VS_ACTUAL_PERMISSION,
 } from '@/constants/abilityOption';
 import { Features } from '@/constants/features';
+import { tx } from '@/lang/locale';
 
 export const financialReportMenus: FinancialSection[] = [
   {
@@ -225,11 +226,13 @@ export const financialReportMenus: FinancialSection[] = [
     ],
   },
   {
-    sectionTitle: 'Taxes',
+    sectionTitle: tx('Taxes'),
     reports: [
       {
-        title: 'Sales Tax Liability Summary',
-        desc: 'Reports the total amount of sales tax collected from customers',
+        title: tx('Sales Tax Liability Summary'),
+        desc: tx(
+          'Reports the total amount of sales tax collected from customers',
+        ),
         link: '/financial-reports/sales-tax-liability-summary',
         subject: AbilitySubject.Report,
         ability: ReportsAction.READ_SALES_TAX_LIABILITY_SUMMARY,

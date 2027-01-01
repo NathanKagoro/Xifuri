@@ -4,6 +4,7 @@ import { formatDistanceToNow } from 'date-fns';
 import React from 'react';
 import styles from './NotificationsDrawer.module.scss';
 import { Notification } from '@/hooks/query/notifications';
+import { tx } from '@/lang/locale';
 
 interface NotificationItemProps {
   notification: Notification;
@@ -82,7 +83,7 @@ export function NotificationItem({
         )}
       </div>
       <div className={styles.actions}>
-        <Tooltip content="Delete" position={Position.TOP}>
+        <Tooltip content={tx('Delete')} position={Position.TOP}>
           <button className={styles.deleteButton} onClick={handleDelete}>
             <Icon icon="cross" iconSize={14} />
           </button>

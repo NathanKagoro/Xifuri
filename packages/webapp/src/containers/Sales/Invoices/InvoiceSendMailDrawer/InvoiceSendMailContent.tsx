@@ -6,6 +6,7 @@ import { InvoiceSendMailFields } from './InvoiceSendMailFields';
 import { InvoiceSendMailForm } from './InvoiceSendMailForm';
 import { InvoiceSendMailPreview } from './InvoiceSendMailPreview';
 import { Stack } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function InvoiceSendMailContent() {
   return (
@@ -13,7 +14,7 @@ export function InvoiceSendMailContent() {
       <InvoiceSendMailBoot>
         <InvoiceSendMailForm>
           <SendMailViewLayout
-            header={<SendMailViewHeader label={'Send Invoice Mail'} />}
+            header={<SendMailViewHeader label={tx('Send Invoice Mail')} />}
             fields={<InvoiceSendMailFields />}
             preview={<InvoiceSendMailPreview />}
           />

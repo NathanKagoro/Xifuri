@@ -8,6 +8,7 @@ import {
   FRichEditor,
 } from '@/components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 type MailOption = SelectOptionProps & { mail?: string };
 
@@ -31,7 +32,12 @@ export function MailNotificationForm({
   return (
     <Box>
       <HeaderBox>
-        <FFormGroup label={'From'} name={'from'} inline={true} fastField={true}>
+        <FFormGroup
+          label={tx('From')}
+          name={'from'}
+          inline={true}
+          fastField={true}
+        >
           <FMultiSelect
             items={fromAddresses}
             name={'from'}
@@ -44,7 +50,7 @@ export function MailNotificationForm({
           />
         </FFormGroup>
 
-        <FFormGroup label={'To'} name={'to'} inline={true} fastField={true}>
+        <FFormGroup label={tx('To')} name={'to'} inline={true} fastField={true}>
           <FMultiSelect
             items={toAddresses}
             name={'to'}
@@ -58,7 +64,7 @@ export function MailNotificationForm({
         </FFormGroup>
 
         <FFormGroup
-          label={'Subject'}
+          label={tx('Subject')}
           name={'subject'}
           inline={true}
           fastField={true}

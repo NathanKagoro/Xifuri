@@ -1,5 +1,6 @@
 import { camelCase, get, upperFirst } from 'lodash';
 import { MoneyCategoryPerCreditAccountRootType } from '@/constants/cashflowOptions';
+import { tx } from '@/lang/locale';
 
 export const initialValues = {
   name: '',
@@ -32,26 +33,26 @@ export interface RuleFormValues {
 }
 
 export const TransactionTypeOptions = [
-  { value: 'deposit', text: 'Deposit' },
-  { value: 'withdrawal', text: 'Withdrawal' },
+  { value: 'deposit', text: tx('Deposit') },
+  { value: 'withdrawal', text: tx('Withdrawal') },
 ];
 export const Fields = [
-  { value: 'description', text: 'Description' },
-  { value: 'amount', text: 'Amount' },
-  { value: 'payee', text: 'Payee' },
+  { value: 'description', text: tx('Description') },
+  { value: 'amount', text: tx('Amount') },
+  { value: 'payee', text: tx('Payee') },
 ];
 
 export const TextFieldConditions = [
-  { value: 'contains', text: 'Contains' },
-  { value: 'equals', text: 'Equals' },
-  { value: 'not_contains', text: 'Not Contains' },
+  { value: 'contains', text: tx('Contains') },
+  { value: 'equals', text: tx('Equals') },
+  { value: 'not_contains', text: tx('Not Contains') },
 ];
 export const NumberFieldConditions = [
-  { value: 'equal', text: 'Equal' },
-  { value: 'bigger', text: 'Bigger' },
-  { value: 'bigger_or_equal', text: 'Bigger or Equal' },
-  { value: 'smaller', text: 'Smaller' },
-  { value: 'smaller_or_equal', text: 'Smaller or Equal' },
+  { value: 'equal', text: tx('Equal') },
+  { value: 'bigger', text: tx('Bigger') },
+  { value: 'bigger_or_equal', text: tx('Bigger or Equal') },
+  { value: 'smaller', text: tx('Smaller') },
+  { value: 'smaller_or_equal', text: tx('Smaller or Equal') },
 ];
 
 export const FieldCondition = [
@@ -60,7 +61,7 @@ export const FieldCondition = [
 ];
 
 export const AssignTransactionTypeOptions = [
-  { value: 'expense', text: 'Expense' },
+  { value: 'expense', text: tx('Expense') },
 ];
 
 export const getAccountRootFromMoneyCategory = (category: string): string[] => {

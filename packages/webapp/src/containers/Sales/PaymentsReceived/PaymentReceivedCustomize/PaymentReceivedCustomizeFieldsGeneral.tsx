@@ -10,6 +10,7 @@ import {
 import { FColorInput } from '@/components/Forms/FColorInput';
 import { useIsTemplateNamedFilled } from '@/containers/BrandingTemplates/utils';
 import { BrandingCompanyLogoUploadField } from '@/containers/ElementCustomize/components/BrandingCompanyLogoUploadField';
+import { tx } from '@/lang/locale';
 
 export function PaymentReceivedCustomizeGeneralField() {
   const isTemplateNameFilled = useIsTemplateNamedFilled();
@@ -18,18 +19,19 @@ export function PaymentReceivedCustomizeGeneralField() {
     <Stack style={{ padding: 20, flex: '1 1 auto' }}>
       <Stack spacing={0}>
         <h2 style={{ fontSize: 16, marginBottom: 10, fontWeight: 600 }}>
-          General Branding
+          {tx('General Branding')}
         </h2>
 
         <p className={Classes.TEXT_MUTED}>
-          Set your company logo and branding colors to be automatically applied
-          to your payment receipts.
+          {tx(
+            'Set your company logo and branding colors to be automatically applied to your payment receipts.',
+          )}
         </p>
       </Stack>
 
       <FFormGroup
         name={'templateName'}
-        label={'Template Name'}
+        label={tx('Template Name')}
         labelInfo={<FieldRequiredHint />}
         style={{ marginBottom: 10 }}
         fastField
@@ -41,7 +43,7 @@ export function PaymentReceivedCustomizeGeneralField() {
         <Stack spacing={0}>
           <FFormGroup
             name={'primaryColor'}
-            label={'Primary Color'}
+            label={tx('Primary Color')}
             style={{ justifyContent: 'space-between' }}
             inline
             fastField
@@ -55,7 +57,7 @@ export function PaymentReceivedCustomizeGeneralField() {
 
           <FFormGroup
             name={'secondaryColor'}
-            label={'Secondary Color'}
+            label={tx('Secondary Color')}
             style={{ justifyContent: 'space-between' }}
             inline
             fastField
@@ -70,13 +72,13 @@ export function PaymentReceivedCustomizeGeneralField() {
           <Stack spacing={10}>
             <FFormGroup
               name={'showCompanyLogo'}
-              label={'Logo'}
+              label={tx('Logo')}
               fastField
               style={{ marginBottom: 0 }}
             >
               <FSwitch
                 name={'showCompanyLogo'}
-                label={'Display company logo in the paper'}
+                label={tx('Display company logo in the paper')}
                 style={{ fontSize: 14 }}
                 fastField
               />

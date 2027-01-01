@@ -2,6 +2,7 @@ import { ReactNode } from 'react';
 import styled from 'styled-components';
 import { AuthInsiderContent, AuthInsiderCopyright } from './_components';
 import { AuthCopyright } from './AuthCopyright';
+import { LanguageSwitch } from '@/components/LanguageSwitch';
 
 export interface AuthInsiderProps {
   logo?: boolean;
@@ -27,6 +28,8 @@ export function AuthInsider({
       <AuthInsiderContentWrap className={classNames?.content}>
         {children}
       </AuthInsiderContentWrap>
+
+      <LanguageSwitch />
 
       {copyright && (
         <AuthInsiderCopyright className={classNames?.copyrightWrap}>

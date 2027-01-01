@@ -4,6 +4,7 @@ import React, { lazy } from 'react';
 import { Drawer, DrawerHeaderContent, DrawerSuspense } from '@/components';
 import { DRAWERS } from '@/constants/drawers';
 import { withDrawers, WithDrawersProps } from '@/containers/Drawer/withDrawers';
+import { tx } from '@/lang/locale';
 
 const ChangeSubscriptionPlanContent = lazy(() =>
   import('./ChangeSubscriptionPlanContent').then((m) => ({
@@ -33,7 +34,7 @@ function ChangeSubscriptionPlanDrawerInner({
       <DrawerSuspense>
         <DrawerHeaderContent
           name={DRAWERS.CHANGE_SUBSCARIPTION_PLAN}
-          title={'Change Subscription Plan'}
+          title={tx('Change Subscription Plan')}
         />
         <ChangeSubscriptionPlanContent />
       </DrawerSuspense>

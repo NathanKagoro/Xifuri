@@ -8,6 +8,7 @@ import {
   TotalLineBorderStyle,
   TotalLineTextStyle,
 } from '@/components';
+import { tx } from '@/lang/locale';
 
 /**
  * Estimate details panel footer content.
@@ -31,8 +32,8 @@ export function EstimateDetailTableFooter() {
           <TotalLine
             title={
               estimate.discountPercentageFormatted
-                ? `Discount [${estimate.discountPercentageFormatted}]`
-                : 'Discount'
+                ? `${tx('Discount')} [${estimate.discountPercentageFormatted}]`
+                : tx('Discount')
             }
             value={estimate.discountAmountFormatted}
             textStyle={TotalLineTextStyle.Regular}
@@ -40,7 +41,7 @@ export function EstimateDetailTableFooter() {
         )}
         {estimate?.adjustmentFormatted && (
           <TotalLine
-            title="Adjustment"
+            title={tx('Adjustment')}
             value={estimate.adjustmentFormatted}
             textStyle={TotalLineTextStyle.Regular}
           />

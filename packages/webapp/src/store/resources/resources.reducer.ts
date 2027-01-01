@@ -4,6 +4,7 @@ import {
   RESOURCE_DATA_SET,
   RESOURCE_FIELDS_SET,
 } from '@/store/types';
+import { tx } from '@/lang/locale';
 
 interface ResourcesState {
   data: { resources: Record<string, unknown> };
@@ -33,15 +34,15 @@ const initialState: ResourcesState = {
 
   metadata: {
     accounts: {
-      label: 'Accounts',
+      label: tx('Accounts'),
       baseRoute: '/accounts',
     },
     items: {
-      label: 'Items',
+      label: tx('Items'),
       baseRoute: '/items',
     },
     manual_journals: {
-      label: 'Journals',
+      label: tx('Journals'),
       baseRoute: '/manual-journals',
     },
   },

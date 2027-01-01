@@ -32,6 +32,7 @@ import {
   SaleBatchAllocationsPopover,
 } from '@/ee/batches/components';
 import { formattedAmount } from '@/utils';
+import { tx } from '@/lang/locale';
 
 /**
  * Item header cell.
@@ -307,7 +308,7 @@ export function useEditableItemsEntriesColumns() {
       ...(enableTaxRates
         ? [
             {
-              Header: 'Tax rate',
+              Header: tx('Tax rate'),
               accessor: 'taxRateId',
               Cell: TaxRatesSuggestInputCell,
               disableSortBy: true,

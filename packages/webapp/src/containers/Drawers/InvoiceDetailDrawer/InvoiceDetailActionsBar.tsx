@@ -45,6 +45,7 @@ import {
 import { InvoiceWhatsAppButton } from './InvoiceWhatsAppButton';
 import { MobilePaymentForm } from '@/containers/MobilePayments/MobilePaymentForm';
 import { ArrowBottomLeft } from '@/icons/ArrowBottomLeft';
+import { tx } from '@/lang/locale';
 
 interface InvoiceDetailActionsBarInnerProps
   extends WithDialogActionsProps,
@@ -171,7 +172,7 @@ function InvoiceDetailActionsBarInner({
         </Can>
         <Can I={SaleInvoiceAction.Edit} a={AbilitySubject.Invoice}>
           <Button
-            text={'Send Mail'}
+            text={tx('Send Mail')}
             icon={<Icon icon="envelope" />}
             onClick={handleMailInvoice}
             className={Classes.MINIMAL}
@@ -197,7 +198,7 @@ function InvoiceDetailActionsBarInner({
           />
         </Can>
         <NavbarDivider />
-        <Tooltip content="Share" position={Position.BOTTOM} minimal>
+        <Tooltip content={tx('Share')} position={Position.BOTTOM} minimal>
           <Button
             className={Classes.MINIMAL}
             icon={<Icon icon={'share'} iconSize={16} />}

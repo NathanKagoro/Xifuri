@@ -1,6 +1,7 @@
 import { TaxType } from '@/interfaces/TaxRates';
+import { tx } from '@/lang/locale';
 
 export const InclusiveTaxOptions = [
-  { key: TaxType.Inclusive, label: 'Inclusive of Tax' },
-  { key: TaxType.Exclusive, label: 'Exclusive of Tax' },
+  { key: TaxType.Inclusive, label: tx('Inclusive of Tax') },
+  { key: TaxType.Exclusive, label: tx('Exclusive of Tax') },
 ];

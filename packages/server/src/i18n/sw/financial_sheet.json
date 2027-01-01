@@ -1,0 +1,12 @@
+{
+  "previoud_period_date": "{date} (PP)",
+  "previous_period_percentage": "% ya Mabadiliko (PP)",
+  "previous_period_change": "Mabadiliko (PP)",
+  "previous_year_date": "{date} (PY)",
+  "previous_year_change": "Mabadiliko (PY)",
+  "previous_year_percentage": "% ya Mabadiliko (PY)",
+  "from_date": "Kuanzia",
+  "to_date": "Hadi",
+  "as_date": "Hadi",
+  "total_row": "Jumla ya {value}"
+}

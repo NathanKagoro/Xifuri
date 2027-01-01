@@ -13,6 +13,7 @@ import type { WithBankingActionsProps } from '../../withBankingActions';
 import { AppToaster } from '@/components';
 import { getRowId } from '@/components/Datatable/blueprintTable';
 import { useUnexcludeUncategorizedTransaction } from '@/hooks/query/banking';
+import { tx } from '@/lang/locale';
 
 interface ExcludeTransactionsTableProps
   extends Pick<WithBankingProps, 'excludedTransactionsIdsSelected'>,
@@ -51,12 +52,12 @@ function ExcludedTransactionsTableRoot({
     try {
       await unexcludeBankTransaction(transaction.id);
       AppToaster.show({
-        message: 'The excluded bank transaction has been restored.',
+        message: tx('The excluded bank transaction has been restored.'),
         intent: Intent.SUCCESS,
       });
     } catch {
       AppToaster.show({
-        message: 'Something went wrong.',
+        message: tx('Something went wrong.'),
         intent: Intent.DANGER,
       });
     }

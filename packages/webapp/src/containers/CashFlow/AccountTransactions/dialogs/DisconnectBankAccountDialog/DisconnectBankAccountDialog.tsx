@@ -3,6 +3,7 @@ import React from 'react';
 import type { DialogBaseProps } from '@/components/DialogReduxConnect';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
+import { tx } from '@/lang/locale';
 
 const DisconnectBankAccountDialogContent = React.lazy(() =>
   import('./DisconnectBankAccountDialogContent').then((m) => ({
@@ -30,7 +31,7 @@ function DisconnectBankAccountDialogRoot({
   return (
     <Dialog
       name={dialogName}
-      title={'Disconnect Bank Account'}
+      title={tx('Disconnect Bank Account')}
       isOpen={isOpen}
       canEscapeJeyClose={true}
       autoFocus={true}

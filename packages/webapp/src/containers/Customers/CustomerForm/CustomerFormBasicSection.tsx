@@ -18,6 +18,7 @@ import {
   Stack,
 } from '@/components';
 import { useAutofocus } from '@/hooks';
+import { tx } from '@/lang/locale';
 
 export function CustomerFormBasicSection() {
   const firstNameFieldRef = useAutofocus<HTMLInputElement>();
@@ -25,7 +26,9 @@ export function CustomerFormBasicSection() {
 
   return (
     <Box data-section-id="primary">
-      <CustomerFormSectionTitle>Customer details</CustomerFormSectionTitle>
+      <CustomerFormSectionTitle>
+        {tx('Customer details')}
+      </CustomerFormSectionTitle>
 
       {/**-----------Customer type. -----------*/}
       <CustomerTypeRadioField />
@@ -62,8 +65,10 @@ export function CustomerFormBasicSection() {
 
       <FFormGroup
         name={'code'}
-        label={'Customer Code'}
-        helperText="Add a unique account number to identify, reference and search for the contact."
+        label={tx('Customer Code')}
+        helperText={tx(
+          'Add a unique account number to identify, reference and search for the contact.',
+        )}
         inline
       >
         <FInputGroup name={'code'} data-testId={'customer-code-input'} fill />
@@ -83,7 +88,7 @@ export function CustomerFormBasicSection() {
       <FFormGroup
         name={'displayName'}
         label={intl.get('display_name')}
-        helperText="This is the name that appears on invoices and emails."
+        helperText={tx('This is the name that appears on invoices and emails.')}
         inline
       >
         <DisplayNameList

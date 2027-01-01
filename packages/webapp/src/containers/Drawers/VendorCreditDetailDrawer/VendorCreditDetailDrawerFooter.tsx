@@ -7,6 +7,7 @@ import {
   TotalLineBorderStyle,
   TotalLineTextStyle,
 } from '@/components';
+import { tx } from '@/lang/locale';
 
 /**
  * Vendor Credit detail panel footer.
@@ -29,8 +30,8 @@ export function VendorCreditDetailDrawerFooter() {
           <TotalLine
             title={
               vendorCredit.discountPercentageFormatted
-                ? `Discount [${vendorCredit.discountPercentageFormatted}]`
-                : 'Discount'
+                ? `${tx('Discount')} [${vendorCredit.discountPercentageFormatted}]`
+                : tx('Discount')
             }
             value={vendorCredit.discountAmountFormatted}
             textStyle={TotalLineTextStyle.Regular}
@@ -38,7 +39,7 @@ export function VendorCreditDetailDrawerFooter() {
         )}
         {vendorCredit?.adjustmentFormatted && (
           <TotalLine
-            title={'Adjustment'}
+            title={tx('Adjustment')}
             value={vendorCredit.adjustmentFormatted}
             textStyle={TotalLineTextStyle.Regular}
           />

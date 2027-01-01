@@ -5,6 +5,7 @@ import {
   ElementCustomizeContentItemFieldGroup,
   ElementCustomizeFieldsGroup,
 } from '@/containers/ElementCustomize/ElementCustomizeFieldsGroup';
+import { tx } from '@/lang/locale';
 
 export function CreditNoteCustomizeContentFields() {
   return (
@@ -13,10 +14,11 @@ export function CreditNoteCustomizeContentFields() {
       style={{ padding: 20, paddingBottom: 40, flex: '1 1 auto' }}
     >
       <Stack spacing={10}>
-        <h3 style={{ fontWeight: 600 }}>General Branding</h3>
+        <h3 style={{ fontWeight: 600 }}>{tx('General Branding')}</h3>
         <p className={Classes.TEXT_MUTED}>
-          Customize your credit note by editing the items label or hiding some
-          items to match your needs.
+          {tx(
+            'Customize your credit note by editing the items label or hiding some items to match your needs.',
+          )}
         </p>
       </Stack>
 

@@ -4,6 +4,7 @@ import { useImportFileContext } from './ImportFileProvider';
 import { ImportFileUploadStep } from './ImportFileUploadStep';
 import styles from './ImportStepper.module.scss';
 import { Stepper } from '@/components/Stepper';
+import { tx } from '@/lang/locale';
 
 export function ImportStepper() {
   const { step } = useImportFileContext();
@@ -16,15 +17,15 @@ export function ImportStepper() {
         items: styles.items,
       }}
     >
-      <Stepper.Step label={'File Upload'}>
+      <Stepper.Step label={tx('File Upload')}>
         <ImportFileUploadStep />
       </Stepper.Step>
 
-      <Stepper.Step label={'Mapping'}>
+      <Stepper.Step label={tx('Mapping')}>
         <ImportFileMapping />
       </Stepper.Step>
 
-      <Stepper.Step label={'Results'}>
+      <Stepper.Step label={tx('Results')}>
         <ImportFilePreview />
       </Stepper.Step>
     </Stepper>

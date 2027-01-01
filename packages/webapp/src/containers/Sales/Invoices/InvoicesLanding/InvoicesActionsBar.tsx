@@ -42,6 +42,7 @@ import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
 import { useSaveSettings } from '@/hooks/query';
 import { useDownloadExportPdf } from '@/hooks/query/FinancialReports/use-export-pdf';
 import { useRefreshInvoices } from '@/hooks/query/invoices';
+import { tx } from '@/lang/locale';
 
 interface InvoiceActionsBarProps
   extends Pick<WithInvoicesProps, 'invoicesSelectedRows'>,
@@ -202,7 +203,7 @@ function InvoiceActionsBar({
             <Menu>
               <MenuItem
                 onClick={handleCustomizeBtnClick}
-                text={'Customize Templates'}
+                text={tx('Customize Templates')}
               />
             </Menu>
           }

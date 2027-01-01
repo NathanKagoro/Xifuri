@@ -16,6 +16,7 @@ import {
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
 import { useDeleteTaxRate } from '@/hooks/query/tax-rates';
+import { tx } from '@/lang/locale';
 
 interface TaxRateDeleteAlertInnerProps
   extends Pick<WithAlertStoreConnectProps, 'isOpen'>,
@@ -46,14 +47,14 @@ function TaxRateDeleteAlertInner({
     deleteTaxRate(taxRateId)
       .then(() => {
         AppToaster.show({
-          message: 'The tax rate has been deleted successfully.',
+          message: tx('The tax rate has been deleted successfully.'),
           intent: Intent.SUCCESS,
         });
         closeDrawer(DRAWERS.TAX_RATE_DETAILS);
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       })
@@ -74,13 +75,15 @@ function TaxRateDeleteAlertInner({
       loading={isPending}
     >
       <p>
-        Once you delete this tax rate, you won't be able to restore the item
-        later.
+        {tx(
+          "Once you delete this tax rate, you won't be able to restore the item later.",
+        )}
       </p>
 
       <p>
-        Are you sure you want to delete ? If you're not sure, you can inactivate
-        it instead.
+        {tx(
+          "Are you sure you want to delete ? If you're not sure, you can inactivate it instead.",
+        )}
       </p>
     </Alert>
   );

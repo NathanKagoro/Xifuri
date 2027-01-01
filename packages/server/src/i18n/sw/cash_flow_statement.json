@@ -1,0 +1,18 @@
+{
+  "operating_activities": "SHUGHULI ZA UENDESHAJI",
+  "net_income": "Faida halisi",
+  "operating_accounts": "Marekebisho ya faida halisi kwa shughuli za uendeshaji.",
+  "net_cash_operating": "Fedha halisi kutoka shughuli za uendeshaji",
+  "investment_activities": "SHUGHULI ZA UWEKEZAJI",
+  "net_cash_investing": "Fedha halisi kutoka shughuli za uwekezaji",
+  "financial_activities": "SHUGHULI ZA UFADHILI",
+  "net_cash_financing": "Fedha halisi kutoka shughuli za ufadhili",
+  "cash_beginning_period": "Fedha mwanzoni mwa kipindi",
+  "net_cash_increase": "ONGEZEKO HALISI LA FEDHA KWA KIPINDI",
+  "cash_end_period": "FEDHA MWISHONI MWA KIPINDI",
+  "account_name": "Jina la akaunti",
+  "total": "Jumla",
+  "sheet_name": "Taarifa ya Mtiririko wa Fedha",
+  "from_date": "Kuanzia",
+  "to_date": "Hadi"
+}

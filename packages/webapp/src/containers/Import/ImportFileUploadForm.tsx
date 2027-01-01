@@ -8,6 +8,7 @@ import type { ImportFileUploadValues } from './_types';
 import type { ReactNode } from 'react';
 import { AppToaster } from '@/components';
 import { useImportFileUpload } from '@/hooks/query/import';
+import { tx } from '@/lang/locale';
 
 const initialValues: ImportFileUploadValues = {
   file: null,
@@ -68,7 +69,7 @@ export function ImportFileUploadForm({ children }: ImportFileUploadFormProps) {
         ) {
           AppToaster.show({
             intent: Intent.DANGER,
-            message: 'The extenstion of uploaded file is not supported.',
+            message: tx('The extenstion of uploaded file is not supported.'),
           });
         }
         if (data.errors.find((er) => er.type === 'IMPORTED_SHEET_EMPTY')) {

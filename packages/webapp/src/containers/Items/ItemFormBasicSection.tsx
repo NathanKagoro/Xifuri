@@ -15,6 +15,7 @@ import {
   FInputGroup,
   Box,
 } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function ItemFormBasicSection() {
   const { isNewMode, item, itemsCategories } = useItemFormContext();
@@ -51,7 +52,7 @@ export function ItemFormBasicSection() {
 
   return (
     <Box data-section-id="primary">
-      <ItemFormSectionTitle>Basic details</ItemFormSectionTitle>
+      <ItemFormSectionTitle>{tx('Basic details')}</ItemFormSectionTitle>
 
       {/*----------- Item type ----------*/}
       <FFormGroup

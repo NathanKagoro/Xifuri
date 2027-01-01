@@ -19,6 +19,7 @@ import {
   Choose,
 } from '@/components';
 import { getColumnWidth } from '@/utils';
+import { tx } from '@/lang/locale';
 
 /**
  * Retrieve vendor credit readonly details entries table columns.
@@ -69,7 +70,7 @@ export const useVendorCreditReadonlyEntriesTableColumns = () => {
       },
       {
         id: 'discount',
-        Header: 'Discount',
+        Header: tx('Discount'),
         accessor: 'discountFormatted',
         width: getColumnWidth(entries, 'discountFormatted', {
           minWidth: 60,

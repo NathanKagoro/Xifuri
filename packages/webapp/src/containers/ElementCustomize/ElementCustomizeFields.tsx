@@ -11,6 +11,7 @@ import type { WithDrawerActionsProps } from '@/containers/Drawer/withDrawerActio
 import { Box, Group, Stack } from '@/components';
 import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
+import { tx } from '@/lang/locale';
 
 export function ElementCustomizeFields() {
   return (
@@ -38,7 +39,7 @@ export function ElementCustomizeFieldsMain() {
 
   return (
     <Stack spacing={0} className={styles.mainFields}>
-      <ElementCustomizeHeader label={'Customize'} />
+      <ElementCustomizeHeader label={tx('Customize')} />
 
       <Stack spacing={0} flex="1 1 auto" overflow="auto">
         <Box flex={'1 1'} overflow="auto">
@@ -72,9 +73,9 @@ function ElementCustomizeFooterActionsRoot({
         loading={isSubmitting}
         type={'submit'}
       >
-        Save
+        {tx('Save')}
       </Button>
-      <Button onClick={handleCancelBtnClick}>Cancel</Button>
+      <Button onClick={handleCancelBtnClick}>{tx('Cancel')}</Button>
     </Group>
   );
 }

@@ -6,6 +6,7 @@ import { useCategorizeTransactionBoot } from './CategorizeTransactionBoot';
 import type { CategorizeTransactionFormValues } from './_utils';
 import { Box, FFormGroup, FSelect } from '@/components';
 import { getAddMoneyInOptions, getAddMoneyOutOptions } from '@/constants';
+import { tx } from '@/lang/locale';
 
 // Retrieves the add money in button options.
 const MoneyInOptions = getAddMoneyInOptions();
@@ -28,11 +29,11 @@ export function CategorizeTransactionFormContent() {
 
   return (
     <Box style={{ flex: 1, margin: 20 }}>
-      <FormGroup label={'Amount'} inline>
+      <FormGroup label={tx('Amount')} inline>
         <Title>{formattedAmount}</Title>
       </FormGroup>
 
-      <FFormGroup name={'category'} label={'Category'} fastField inline>
+      <FFormGroup name={'category'} label={tx('Category')} fastField inline>
         <FSelect
           name={'transactionType'}
           items={transactionTypes}

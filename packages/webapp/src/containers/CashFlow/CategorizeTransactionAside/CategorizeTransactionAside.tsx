@@ -8,6 +8,7 @@ import { CategorizeTransactionTabsBoot } from './CategorizeTransactionTabsBoot';
 import type { WithBankingProps } from '../withBanking';
 import type { WithBankingActionsProps } from '../withBankingActions';
 import { Aside } from '@/components/Aside/Aside';
+import { tx } from '@/lang/locale';
 
 interface CategorizeTransactionAsideProps
   extends Pick<
@@ -55,7 +56,7 @@ function CategorizeTransactionAsideRoot({
     return null;
   }
   return (
-    <Aside title={'Categorize Bank Transaction'} onClose={handleClose}>
+    <Aside title={tx('Categorize Bank Transaction')} onClose={handleClose}>
       <Aside.Body>
         <CategorizeTransactionTabsBoot
           uncategorizedTransactionIds={transactionsToCategorizeIdsSelected.filter(

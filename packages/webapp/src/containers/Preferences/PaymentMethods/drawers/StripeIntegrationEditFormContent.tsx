@@ -5,6 +5,7 @@ import { AccountsSelect, FFormGroup, Group, Stack } from '@/components';
 import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { ACCOUNT_TYPE } from '@/constants';
 import { useDrawerActions } from '@/hooks/state';
+import { tx } from '@/lang/locale';
 
 export function StripeIntegrationEditFormContent() {
   const { accounts } = useStripeIntegrationEditBoot();
@@ -13,9 +14,11 @@ export function StripeIntegrationEditFormContent() {
     <Stack spacing={0} style={{ padding: 20 }}>
       <FFormGroup
         name={'bankAccountId'}
-        label={'Bank Account'}
+        label={tx('Bank Account')}
         style={{ maxWidth: 300 }}
-        helperText={'The bank account where the Stripe payout is deposited.'}
+        helperText={tx(
+          'The bank account where the Stripe payout is deposited.',
+        )}
       >
         <AccountsSelect
           name={'bankAccountId'}
@@ -29,11 +32,11 @@ export function StripeIntegrationEditFormContent() {
 
       <FFormGroup
         name={'clearingAccountId'}
-        label={'Clearing Account'}
+        label={tx('Clearing Account')}
         subLabel="Liability Account"
-        helperText={
-          'Clearing account tracks all payments collected through Stripe.'
-        }
+        helperText={tx(
+          'Clearing account tracks all payments collected through Stripe.',
+        )}
         style={{ maxWidth: 300 }}
       >
         <AccountsSelect
@@ -69,9 +72,9 @@ export function StripeIntegrationEditFormFooter() {
           loading={isSubmitting}
           onClick={handleSubmitBtnClick}
         >
-          Save
+          {tx('Save')}
         </Button>
-        <Button onClick={handleCancelBtnClick}>Cancel</Button>
+        <Button onClick={handleCancelBtnClick}>{tx('Cancel')}</Button>
       </Group>
     </>
   );

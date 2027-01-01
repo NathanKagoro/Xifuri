@@ -9,6 +9,7 @@ import {
   FTextArea,
 } from '@/components';
 import { useAutofocus } from '@/hooks';
+import { tx } from '@/lang/locale';
 
 /**
  * Role form header.
@@ -50,7 +51,7 @@ export function RoleFormHeader() {
         <FTextArea
           name={'roleDescription'}
           autoResize={true}
-          placeholder="Max. 500 characters"
+          placeholder={tx('Max. 500 characters')}
           fill
           fastField
         />

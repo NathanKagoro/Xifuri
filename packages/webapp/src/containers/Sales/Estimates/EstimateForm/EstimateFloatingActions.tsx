@@ -22,6 +22,7 @@ import {
 } from '@/containers/BrandingTemplates/BrandingTemplatesSelectFields';
 import { useDrawerActions } from '@/hooks/state';
 import { MoreIcon } from '@/icons/More';
+import { tx } from '@/lang/locale';
 
 /**
  * Estimate floating actions bar.
@@ -211,7 +212,7 @@ export function EstimateFloatingActions() {
         {/* ----------- Branding Template Select ----------- */}
         <BrandingThemeFormGroup
           name={'pdfTemplateId'}
-          label={'Branding'}
+          label={tx('Branding')}
           inline
           fastField
           style={{ marginLeft: 20 }}
@@ -230,7 +231,10 @@ export function EstimateFloatingActions() {
               label?: string;
               value?: unknown;
             }) => (
-              <BrandingThemeSelectButton text={text || 'Brand Theme'} minimal />
+              <BrandingThemeSelectButton
+                text={text || tx('Brand Theme')}
+                minimal
+              />
             )}
             filterable={false}
             popoverProps={{ minimal: true }}
@@ -248,7 +252,7 @@ export function EstimateFloatingActions() {
           content={
             <Menu>
               <MenuItem
-                text={'Customize Templates'}
+                text={tx('Customize Templates')}
                 onClick={handleCustomizeBtnClick}
               />
             </Menu>

@@ -1,5 +1,4 @@
-import intl from 'react-intl-universal';
+import { LOCALES } from '@/lang/locale';
 
-export const getLanguages = (): Array<{ name: string; value: string }> => [
-  { name: intl.get('english'), value: 'en' },
-];
+export const getLanguages = (): Array<{ name: string; value: string }> =>
+  LOCALES.filter(({ value }) => value !== 'ar');

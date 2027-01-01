@@ -6,6 +6,7 @@ import { AppToaster } from '@/components';
 import { AbilitySubject, BankRuleAction } from '@/constants/abilityOption';
 import { useBankRules, useReorderBankRules } from '@/hooks/query/banking';
 import { useAbilityContext } from '@/hooks/utils';
+import { tx } from '@/lang/locale';
 
 interface RulesListBootValues {
   searchKeyword: string;
@@ -81,7 +82,7 @@ function RulesListBoot({ ...props }: RulesListBootProps) {
         onSuccess: () => {
           setDraftOrder(null);
           AppToaster.show({
-            message: 'Bank rule order saved.',
+            message: tx('Bank rule order saved.'),
             intent: Intent.SUCCESS,
           });
         },
@@ -93,8 +94,10 @@ function RulesListBoot({ ...props }: RulesListBootProps) {
           }
           AppToaster.show({
             message: isConflict
-              ? 'The bank rules changed. Reorder the updated list and submit again.'
-              : 'Could not save the bank rule order. Try again.',
+              ? tx(
+                  'The bank rules changed. Reorder the updated list and submit again.',
+                )
+              : tx('Could not save the bank rule order. Try again.'),
             intent: Intent.DANGER,
           });
         },

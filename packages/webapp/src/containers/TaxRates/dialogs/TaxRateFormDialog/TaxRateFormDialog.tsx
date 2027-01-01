@@ -5,6 +5,7 @@ import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux, {
   DialogBaseProps,
 } from '@/components/DialogReduxConnect';
+import { tx } from '@/lang/locale';
 
 const TaxRateFormDialogContent = lazy(() =>
   import('./TaxRateFormDialogContent').then((m) => ({
@@ -25,7 +26,7 @@ function TaxRateFormDialogInner({
   return (
     <TaxRateDialog
       name={dialogName}
-      title={payload.id ? 'Edit Tax Rate' : 'Create Tax Rate'}
+      title={payload.id ? tx('Edit Tax Rate') : tx('Create Tax Rate')}
       autoFocus={true}
       canEscapeKeyClose={true}
       isOpen={isOpen}

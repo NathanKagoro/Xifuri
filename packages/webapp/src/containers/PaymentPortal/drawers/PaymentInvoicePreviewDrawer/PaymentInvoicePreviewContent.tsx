@@ -1,13 +1,14 @@
 import { InvoicePaperTemplate } from '@bigcapital/pdf-templates';
 import { usePaymentPortalBoot } from '../../PaymentPortalBoot';
 import { Box, DrawerBody, DrawerHeaderContent } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function PaymentInvoicePreviewContent() {
   const { sharableLinkMeta } = usePaymentPortalBoot();
 
   return (
     <>
-      <DrawerHeaderContent title={'Invoice'} />
+      <DrawerHeaderContent title={tx('Invoice')} />
 
       <DrawerBody>
         <Box style={{ paddingTop: 20, paddingBottom: 20 }}>

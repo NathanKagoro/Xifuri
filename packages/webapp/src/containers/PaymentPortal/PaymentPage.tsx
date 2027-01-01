@@ -5,6 +5,7 @@ import { lighten } from 'polished';
 import styles from './PaymentPortal.module.scss';
 import { Box, Group, Stack } from '@/components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 export interface PaymentPageProps {
   // # Company name
@@ -138,11 +139,11 @@ export function InvoicePaymentPage({
 
           <Stack spacing={6}>
             <h1 className={clsx(styles.bigTitle, classNames?.bigTitle)}>
-              {organizationName} Sent an Invoice for {total}
+              {organizationName} {tx('Sent an Invoice for')} {total}
             </h1>
             <Group spacing={10}>
               <Text className={clsx(Classes.TEXT_MUTED, styles.invoiceDueDate)}>
-                Invoice due {dueDate}{' '}
+                {tx('Invoice due')} {dueDate}{' '}
               </Text>
             </Group>
           </Stack>

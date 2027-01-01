@@ -9,6 +9,7 @@ import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { useSendSaleInvoiceMail } from '@/hooks/query';
 import { useDrawerActions } from '@/hooks/state';
 import { transformToForm } from '@/utils';
+import { tx } from '@/lang/locale';
 
 const initialValues: InvoiceSendMailFormValues = {
   subject: '',
@@ -43,7 +44,7 @@ export function InvoiceSendMailForm({ children }: InvoiceSendMailFormProps) {
     sendInvoiceMail({ id: invoiceId, values: { ...values } })
       .then(() => {
         AppToaster.show({
-          message: 'The invoice mail has been sent to the customer.',
+          message: tx('The invoice mail has been sent to the customer.'),
           intent: Intent.SUCCESS,
         });
         setSubmitting(false);
@@ -52,7 +53,7 @@ export function InvoiceSendMailForm({ children }: InvoiceSendMailFormProps) {
       .catch((error) => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'Something went wrong!',
+          message: tx('Something went wrong!'),
           intent: Intent.SUCCESS,
         });
       });

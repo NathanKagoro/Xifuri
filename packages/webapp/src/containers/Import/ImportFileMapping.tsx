@@ -13,6 +13,7 @@ import type { ImportFileMappingFormValues } from './_types';
 import { Box, FSelect, Group, Hint } from '@/components';
 import { CLASSES } from '@/constants';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 export function ImportFileMapping() {
   const { importId, entityColumns } = useImportFileContext();
@@ -22,8 +23,9 @@ export function ImportFileMapping() {
       <ImportFileMappingForm>
         <ImportFileContainer>
           <p>
-            Review and map the column headers in your csv/xlsx file with the
-            Bigcapital fields.
+            {tx(
+              'Review and map the column headers in your csv/xlsx file with the Bigcapital fields.',
+            )}
           </p>
 
           {entityColumns.map((entityColumn) => (
@@ -59,8 +61,8 @@ function ImportFileMappingGroup({
       <table className={clsx(`${NS}-html-table`, styles.table)}>
         <thead>
           <tr>
-            <th className={styles.label}>Bigcapital Fields</th>
-            <th className={styles.field}>Sheet Column Headers</th>
+            <th className={styles.label}>{tx('Bigcapital Fields')}</th>
+            <th className={styles.field}>{tx('Sheet Column Headers')}</th>
           </tr>
         </thead>
         <tbody>
@@ -125,9 +127,9 @@ function ImportFileMappingFloatingActions() {
   return (
     <div className={clsx(CLASSES.PAGE_FORM_FLOATING_ACTIONS)}>
       <Group spacing={10}>
-        <Button onClick={handleCancelBtnClick}>Back</Button>
+        <Button onClick={handleCancelBtnClick}>{tx('Back')}</Button>
         <Button type="submit" intent={Intent.PRIMARY} loading={isSubmitting}>
-          Next
+          {tx('Next')}
         </Button>
       </Group>
     </div>

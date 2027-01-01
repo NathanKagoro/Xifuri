@@ -7,6 +7,7 @@ import { AppToaster } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { useAssignPdfTemplateAsDefault } from '@/hooks/query/pdf-templates';
+import { tx } from '@/lang/locale';
 
 interface MarkDefaultBrandingTemplateAlertProps extends WithAlertActionsProps {
   name: string;
@@ -35,15 +36,16 @@ function MarkDefaultBrandingTemplateAlertInner({
     assignPdfTemplateAsDefault({ templateId })
       .then(() => {
         AppToaster.show({
-          message:
+          message: tx(
             'The branding template has been marked as a default template.',
+          ),
           intent: Intent.SUCCESS,
         });
         closeAlert(name);
       })
       .catch((error: Error) => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
         closeAlert(name);
@@ -57,15 +59,16 @@ function MarkDefaultBrandingTemplateAlertInner({
   return (
     <Alert
       cancelButtonText={intl.get('cancel')}
-      confirmButtonText={'Mark as Default'}
+      confirmButtonText={tx('Mark as Default')}
       intent={Intent.WARNING}
       isOpen={isOpen}
       onCancel={handleCancel}
       onConfirm={handleConfirmDelete}
     >
       <p>
-        Are you sure want to mark the given branding template as a default
-        template?
+        {tx(
+          'Are you sure want to mark the given branding template as a default template?',
+        )}
       </p>
     </Alert>
   );

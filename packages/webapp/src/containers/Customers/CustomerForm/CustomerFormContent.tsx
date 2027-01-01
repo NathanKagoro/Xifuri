@@ -5,6 +5,7 @@ import { useState } from 'react';
 import { CustomerFloatingActions } from './CustomerFloatingActions';
 import { CustomerFormSections } from './CustomerFormFields';
 import { Card, Group } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function CustomerFormContent() {
   const [selectedTabId, setSelectedTabId] = useState('primary');
@@ -39,11 +40,11 @@ export function CustomerFormContent() {
           `}
           vertical
         >
-          <Tab id={'primary'} title={'Basic'} />
-          <Tab id={'financial'} title={'Financial'} />
-          <Tab id={'billingAddress'} title={'Billing address'} />
-          <Tab id={'shippingAddress'} title={'Shipping address'} />
-          <Tab id={'notes'} title={'Notes'} />
+          <Tab id={'primary'} title={tx('Basic')} />
+          <Tab id={'financial'} title={tx('Financial')} />
+          <Tab id={'billingAddress'} title={tx('Billing address')} />
+          <Tab id={'shippingAddress'} title={tx('Shipping address')} />
+          <Tab id={'notes'} title={tx('Notes')} />
         </Tabs>
 
         <CustomerFormSections />

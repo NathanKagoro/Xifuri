@@ -9,6 +9,7 @@ import { FFormGroup, FRadioGroup, FSelect, Group } from '@/components';
 import { NS } from '@/constants/classes';
 import { DialogsName } from '@/constants/dialogs';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+import { tx } from '@/lang/locale';
 
 interface ExportDialogFormContentValues {
   resource: string;
@@ -29,10 +30,10 @@ function ExportDialogFormContentRoot({
     <Form>
       <x.div p="20px">
         <x.p className={`${NS}-text-muted`} mb="1.2rem">
-          You can export data from Bigcapital in CSV or XLSX format
+          {tx('You can export data from Bigcapital in CSV or XLSX format')}
         </x.p>
 
-        <FFormGroup name={'resource'} label={'Select Resource'}>
+        <FFormGroup name={'resource'} label={tx('Select Resource')}>
           <x.div maxWidth="280px">
             <FSelect
               name={'resource'}
@@ -42,22 +43,22 @@ function ExportDialogFormContentRoot({
           </x.div>
         </FFormGroup>
 
-        <FRadioGroup label={'Export As'} name={'format'}>
-          <Radio value={'xlsx'}>XLSX (Microsoft Excel)</Radio>
-          <Radio value={'csv'}>CSV (Comma Seperated Value)</Radio>
+        <FRadioGroup label={tx('Export As')} name={'format'}>
+          <Radio value={'xlsx'}>{tx('XLSX (Microsoft Excel)')}</Radio>
+          <Radio value={'csv'}>{tx('CSV (Comma Seperated Value)')}</Radio>
         </FRadioGroup>
 
         <x.div mt="1.6rem">
           <Group position={'right'} spacing={10}>
             <Button intent={Intent.NONE} onClick={handleCancelBtnClick}>
-              Cancel
+              {tx('Cancel')}
             </Button>
             <Button
               type={'submit'}
               intent={Intent.PRIMARY}
               loading={isSubmitting}
             >
-              Export
+              {tx('Export')}
             </Button>
           </Group>
         </x.div>

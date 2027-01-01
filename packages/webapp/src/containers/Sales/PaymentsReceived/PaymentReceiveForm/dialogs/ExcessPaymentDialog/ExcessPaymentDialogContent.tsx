@@ -6,6 +6,7 @@ import { usePaymentReceiveFormContext } from '../../PaymentReceiveFormProvider';
 import { usePaymentReceivedTotalExceededAmount } from '../../utils';
 import { FormatNumber } from '@/components';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+import { tx } from '@/lang/locale';
 
 type ExcessPaymentValues = Record<string, never>;
 
@@ -87,7 +88,7 @@ function ExcessPaymentDialogContentForm({
     <>
       <div className={Classes.DIALOG_BODY}>
         <p style={{ marginBottom: 20 }}>
-          Would you like to record the excess amount of{' '}
+          {tx('Would you like to record the excess amount of')}{' '}
           <strong>{exceededAmount}</strong> as credit payment from the customer.
         </p>
       </div>
@@ -100,9 +101,9 @@ function ExcessPaymentDialogContentForm({
             disabled={isSubmitting}
             onClick={() => submitForm()}
           >
-            Save Payment as Credit
+            {tx('Save Payment as Credit')}
           </Button>
-          <Button onClick={handleCloseBtn}>Cancel</Button>
+          <Button onClick={handleCloseBtn}>{tx('Cancel')}</Button>
         </div>
       </div>
     </>

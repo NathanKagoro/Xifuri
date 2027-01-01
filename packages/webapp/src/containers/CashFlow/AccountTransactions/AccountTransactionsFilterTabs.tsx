@@ -2,6 +2,7 @@ import { useMemo } from 'react';
 import styled from 'styled-components';
 import { useAccountTransactionsContext } from './AccountTransactionsProvider';
 import { ContentTabs } from '@/components/ContentTabs/ContentTabs';
+import { tx } from '@/lang/locale';
 
 const AccountContentTabs = styled(ContentTabs)`
   margin: 15px 15px 0 15px;
@@ -28,8 +29,8 @@ export function AccountTransactionsFilterTabs() {
     <AccountContentTabs value={filterTab} onChange={handleChange}>
       <ContentTabs.Tab
         id={'dashboard'}
-        title={'Dashboard'}
-        description={'Account Summary'}
+        title={tx('Dashboard')}
+        description={tx('Account Summary')}
       />
       {hasUncategorizedTransx && (
         <ContentTabs.Tab
@@ -39,16 +40,16 @@ export function AccountTransactionsFilterTabs() {
               <span style={{ color: 'var(--color-danger)' }}>
                 {bankAccountMetaSummary?.totalUncategorizedTransactions ?? 0}
               </span>{' '}
-              Uncategorized Transactions
+              {tx('Uncategorized Transactions')}
             </>
           }
-          description={'For Bank Statement'}
+          description={tx('For Bank Statement')}
         />
       )}
       <ContentTabs.Tab
         id="all"
-        title={'All Transactions'}
-        description={'In Bigcapital'}
+        title={tx('All Transactions')}
+        description={tx('In Bigcapital')}
       />
     </AccountContentTabs>
   );

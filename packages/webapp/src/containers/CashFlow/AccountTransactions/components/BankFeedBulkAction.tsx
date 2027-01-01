@@ -8,6 +8,7 @@ import {
   useUnexcludeUncategorizedTransactions,
 } from '@/hooks/query/banking';
 import { useAlertActions } from '@/hooks/state';
+import { tx } from '@/lang/locale';
 
 const BulkActionsContext = createContext<{
   container: HTMLDivElement | null;
@@ -56,7 +57,7 @@ export function BankFeedBulkAction({ feed, ids }: BankFeedBulkActionProps) {
   return createPortal(
     feed === 'all' ? (
       <Button
-        text="Uncategorize"
+        text={tx('Uncategorize')}
         onClick={handleUncategorize}
         intent={Intent.DANGER}
         minimal
@@ -86,13 +87,13 @@ function BankFeedExclusionButton({
       await mutation.mutateAsync({ ids });
       AppToaster.show({
         message: restoring
-          ? 'The selected excluded transactions have been unexcluded.'
-          : 'The selected transactions have been excluded.',
+          ? tx('The selected excluded transactions have been unexcluded.')
+          : tx('The selected transactions have been excluded.'),
         intent: Intent.SUCCESS,
       });
     } catch {
       AppToaster.show({
-        message: 'Something went wrong',
+        message: tx('Something went wrong'),
         intent: Intent.DANGER,
       });
     }
@@ -101,7 +102,7 @@ function BankFeedExclusionButton({
   return (
     <Button
       icon={<Icon icon="disable" iconSize={16} />}
-      text={restoring ? 'Unexclude' : 'Exclude'}
+      text={restoring ? tx('Unexclude') : tx('Exclude')}
       onClick={handleExcludeChange}
       minimal
       intent={Intent.DANGER}

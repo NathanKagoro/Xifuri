@@ -9,6 +9,7 @@ import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
 import { useDeleteBankRule } from '@/hooks/query/banking';
+import { tx } from '@/lang/locale';
 
 interface BankRuleDeleteAlertPayload {
   id: number;
@@ -58,14 +59,14 @@ function BankRuleDeleteAlert({
     deleteBankRule(id)
       .then(() => {
         AppToaster.show({
-          message: 'The bank rule has deleted successfully.',
+          message: tx('The bank rule has deleted successfully.'),
           intent: Intent.SUCCESS,
         });
         closeAlert(name);
       })
       .catch(({ data: { errors } }) => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });
@@ -74,7 +75,7 @@ function BankRuleDeleteAlert({
   return (
     <Alert
       cancelButtonText={intl.get('cancel')}
-      confirmButtonText={'Delete'}
+      confirmButtonText={tx('Delete')}
       intent={Intent.DANGER}
       isOpen={isOpen}
       onCancel={handleCancelDeleteAlert}
@@ -82,7 +83,7 @@ function BankRuleDeleteAlert({
       loading={isLoading}
     >
       <p data-testId={'bank-rule-delete-alert'}>
-        Are you sure want to delete the bank rule?
+        {tx('Are you sure want to delete the bank rule?')}
       </p>
     </Alert>
   );

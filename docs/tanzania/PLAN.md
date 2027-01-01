@@ -49,7 +49,7 @@ Test: invoice settles in full, ledger balances, report totals.
 
 ## Stage 5: Swahili
 
-One-tap English and Swahili switch, all screens, server messages, accounts and PDFs.
+One-tap English and Swahili switch on all screens and reports. Customer documents stay in English.
 Test: no missing phrases, placeholders intact, switch works in a browser.
 
 ## Stage 6: Offline desktop app

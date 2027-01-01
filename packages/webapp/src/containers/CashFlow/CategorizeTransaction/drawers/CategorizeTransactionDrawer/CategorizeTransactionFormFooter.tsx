@@ -6,6 +6,7 @@ import styled from 'styled-components';
 import type { WithBankingActionsProps } from '@/containers/CashFlow/withBankingActions';
 import { Group } from '@/components';
 import { withBankingActions } from '@/containers/CashFlow/withBankingActions';
+import { tx } from '@/lang/locale';
 
 interface CategorizeTransactionFormFooterRootProps
   extends Pick<WithBankingActionsProps, 'closeMatchingTransactionAside'> {}
@@ -29,7 +30,7 @@ function CategorizeTransactionFormFooterRoot({
           loading={isSubmitting}
           type="submit"
         >
-          Save
+          {tx('Save')}
         </Button>
 
         <Button
@@ -37,7 +38,7 @@ function CategorizeTransactionFormFooterRoot({
           onClick={handleClose}
           style={{ minWidth: '75px' }}
         >
-          Close
+          {tx('Close')}
         </Button>
       </Group>
     </Root>

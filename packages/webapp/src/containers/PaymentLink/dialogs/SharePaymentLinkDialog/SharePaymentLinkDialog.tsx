@@ -3,6 +3,7 @@ import React from 'react';
 import type { DialogBaseProps } from '@/components/DialogReduxConnect';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
+import { tx } from '@/lang/locale';
 
 const SharePaymentLinkContent = React.lazy(() =>
   import('./SharePaymentLinkContent').then((module) => ({
@@ -27,7 +28,7 @@ function SharePaymentLinkDialogRoot({
       name={dialogName}
       isOpen={isOpen}
       payload={payload}
-      title={'Share Link'}
+      title={tx('Share Link')}
       canEscapeJeyClose={true}
       autoFocus={true}
       style={{ width: 570 }}

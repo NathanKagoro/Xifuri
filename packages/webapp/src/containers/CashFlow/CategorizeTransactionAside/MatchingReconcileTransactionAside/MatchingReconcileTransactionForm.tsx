@@ -35,6 +35,7 @@ import { ContentTabs } from '@/components/ContentTabs';
 import { Features } from '@/constants';
 import { useDateInputFormatter } from '@/hooks';
 import { useCreateCashflowTransaction } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 interface ReconcileSubmitSuccessPayload {
   id: number;
@@ -80,7 +81,7 @@ function MatchingReconcileTransactionFormRoot({
         setSubmitting(false);
 
         AppToaster.show({
-          message: 'The transaction has been created.',
+          message: tx('The transaction has been created.'),
           intent: Intent.SUCCESS,
         });
         closeReconcileMatchingTransaction();
@@ -104,7 +105,7 @@ function MatchingReconcileTransactionFormRoot({
             });
           } else {
             AppToaster.show({
-              message: 'Something went wrong.',
+              message: tx('Something went wrong.'),
               intent: Intent.DANGER,
             });
           }
@@ -124,7 +125,7 @@ function MatchingReconcileTransactionFormRoot({
 
   return (
     <Aside
-      title={'Create Reconcile Transactions'}
+      title={tx('Create Reconcile Transactions')}
       className={styles.asideRoot}
       onClose={handleAsideClose}
     >
@@ -171,8 +172,8 @@ function ReconcileMatchingType() {
       onChange={handleChange}
       small
     >
-      <ContentTabs.Tab id={'deposit'} title={'Deposit'} />
-      <ContentTabs.Tab id={'withdrawal'} title={'Withdrawal'} />
+      <ContentTabs.Tab id={'deposit'} title={tx('Deposit')} />
+      <ContentTabs.Tab id={'withdrawal'} title={tx('Withdrawal')} />
     </ContentTabs>
   );
 }
@@ -185,7 +186,7 @@ function CreateReconcileTransactionContent() {
     <Box className={styles.content}>
       <ReconcileMatchingType />
 
-      <FFormGroup label={'Date'} name={'date'} fastField>
+      <FFormGroup label={tx('Date')} name={'date'} fastField>
         <FDateInput
           {...dateInputFormatter}
           name={'date'}
@@ -204,9 +205,9 @@ function CreateReconcileTransactionContent() {
       </FFormGroup>
 
       <FFormGroup
-        label={'Amount'}
+        label={tx('Amount')}
         name={'amount'}
-        labelInfo={<Tag minimal>Required</Tag>}
+        labelInfo={<Tag minimal>{tx('Required')}</Tag>}
         fastField
       >
         <FMoneyInputGroup name={'amount'} fastField />
@@ -215,23 +216,23 @@ function CreateReconcileTransactionContent() {
       <MatchingReconcileCategoryField />
 
       <FFormGroup
-        label={'Memo'}
+        label={tx('Memo')}
         name={'memo'}
-        labelInfo={<Tag minimal>Required</Tag>}
+        labelInfo={<Tag minimal>{tx('Required')}</Tag>}
         fastField
       >
         <FInputGroup name={'memo'} fastField />
       </FFormGroup>
 
-      <FFormGroup label={'Reference No.'} name={'referenceNo'} fastField>
+      <FFormGroup label={tx('Reference No.')} name={'referenceNo'} fastField>
         <FInputGroup name={'referenceNo'} />
       </FFormGroup>
 
       <FeatureCan feature={Features.Branches}>
         <FFormGroup
           name={'branchId'}
-          label={'Branch'}
-          labelInfo={<Tag minimal>Required</Tag>}
+          label={tx('Branch')}
+          labelInfo={<Tag minimal>{tx('Required')}</Tag>}
           fastField
         >
           <BranchSelect
@@ -259,9 +260,9 @@ function MatchingReconcileCategoryField() {
 
   return (
     <FFormGroup
-      label={'Category'}
+      label={tx('Category')}
       name={'category'}
-      labelInfo={<Tag minimal>Required</Tag>}
+      labelInfo={<Tag minimal>{tx('Required')}</Tag>}
       fastField
     >
       <AccountsSelect
@@ -300,7 +301,7 @@ function MatchingReconcileTransactionFooter() {
           intent={Intent.PRIMARY}
           loading={isSubmitting}
         >
-          Submit
+          {tx('Submit')}
         </Button>
       </Group>
     </Box>

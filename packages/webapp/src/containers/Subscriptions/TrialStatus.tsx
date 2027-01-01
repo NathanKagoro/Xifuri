@@ -4,6 +4,7 @@ import { useBillingPageBoot } from './BillingPageBoot';
 import { useUpgradeToGoCheckout } from './useUpgradeToGoCheckout';
 import { Box, Can, Group } from '@/components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 /**
  * Go trial summary with an upgrade CTA.
@@ -32,7 +33,7 @@ export function TrialStatus() {
       <Group position="apart" align="center" noWrap>
         <Box style={{ flex: 1, minWidth: 0 }}>
           <H4 style={{ margin: 0 }}>
-            {isOnTrial ? 'Go trial' : 'Your Go trial has ended'}
+            {isOnTrial ? tx('Go trial') : tx('Your Go trial has ended')}
           </H4>
           <Text
             className={`${NS}-text-muted`}
@@ -52,7 +53,7 @@ export function TrialStatus() {
               loading={isPending}
               disabled={!canUpgrade}
             >
-              {isOnTrial ? 'Upgrade to Go' : 'Subscribe to Go'}
+              {isOnTrial ? tx('Upgrade to Go') : tx('Subscribe to Go')}
             </Button>
           </Can>
         </Box>

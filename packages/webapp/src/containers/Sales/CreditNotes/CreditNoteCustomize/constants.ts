@@ -1,3 +1,4 @@
+import { tx } from '@/lang/locale';
 export const initialValues = {
   templateName: '',
 
@@ -47,52 +48,52 @@ export const initialValues = {
 
 export const fieldsGroups = [
   {
-    label: 'Header',
+    label: tx('Header'),
     fields: [
       {
         labelKey: 'creditNoteDateLabel',
         enableKey: 'showCreditNoteDate',
-        label: 'Issue of Date',
+        label: tx('Issue of Date'),
       },
       {
         labelKey: 'creditNoteNumberLabel',
         enableKey: 'showCreditNoteNumber',
-        label: 'Credit Note #',
+        label: tx('Credit Note #'),
       },
       {
         enableKey: 'showCustomerAddress',
         labelKey: 'billedToLabel',
-        label: 'Bill To',
+        label: tx('Bill To'),
       },
       {
         enableKey: 'showCompanyAddress',
-        label: 'Billed From',
+        label: tx('Billed From'),
       },
     ],
   },
   {
-    label: 'Totals',
+    label: tx('Totals'),
     fields: [
       {
         labelKey: 'subtotalLabel',
         enableKey: 'showSubtotal',
-        label: 'Subtotal',
+        label: tx('Subtotal'),
       },
-      { labelKey: 'totalLabel', enableKey: 'showTotal', label: 'Total' },
+      { labelKey: 'totalLabel', enableKey: 'showTotal', label: tx('Total') },
     ],
   },
   {
-    label: 'Footer',
+    label: tx('Footer'),
     fields: [
       {
         labelKey: 'termsConditionsLabel',
         enableKey: 'showTermsConditions',
-        label: 'Terms & Conditions',
+        label: tx('Terms & Conditions'),
       },
       {
         labelKey: 'customerNoteLabel',
         enableKey: 'showCustomerNote',
-        label: 'Customer Note',
+        label: tx('Customer Note'),
         labelPlaceholder: 'Customer Note',
       },
     ],

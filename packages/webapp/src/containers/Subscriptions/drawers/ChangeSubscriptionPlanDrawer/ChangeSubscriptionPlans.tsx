@@ -11,6 +11,7 @@ import {
   useGetSubscriptionPlans,
 } from '@/hooks/query/subscription';
 import { useDrawerActions } from '@/hooks/state';
+import { tx } from '@/lang/locale';
 
 interface ChangeSubscriptionPlansProps {
   period: SubscriptionPlansPeriod;
@@ -33,13 +34,13 @@ export function ChangeSubscriptionPlans({
       .then(() => {
         closeDrawer(DRAWERS.CHANGE_SUBSCARIPTION_PLAN);
         AppToaster.show({
-          message: 'The subscription plan has been changed.',
+          message: tx('The subscription plan has been changed.'),
           intent: Intent.SUCCESS,
         });
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong while changing the plan.',
+          message: tx('Something went wrong while changing the plan.'),
           intent: Intent.DANGER,
         });
       });

@@ -7,13 +7,14 @@ import type { WithDrawerActionsProps } from '@/containers/Drawer/withDrawerActio
 import { Box, Card, DrawerHeaderContent, Group } from '@/components';
 import { DRAWERS } from '@/constants/drawers';
 import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
+import { tx } from '@/lang/locale';
 
 export function BrandingTemplateContent() {
   return (
     <Box>
       <DrawerHeaderContent
         name={DRAWERS.BRANDING_TEMPLATES}
-        title={'Branding Templates'}
+        title={tx('Branding Templates')}
       />
       <Box className={Classes.DRAWER_BODY}>
         <BrandingTemplatesBoot>
@@ -36,7 +37,7 @@ const BrandingTemplateHeader = FF.pipe(
     return (
       <Group>
         <Button intent={Intent.PRIMARY} onClick={handleCreateBtnClick}>
-          Create Invoice Branding
+          {tx('Create Invoice Branding')}
         </Button>
       </Group>
     );

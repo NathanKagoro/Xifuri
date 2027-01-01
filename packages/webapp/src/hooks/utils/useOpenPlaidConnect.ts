@@ -3,6 +3,7 @@ import { useCallback } from 'react';
 import { useGetPlaidLinkToken } from '../query';
 import { useSetBankingPlaidToken } from '../state/banking';
 import { AppToaster } from '@/components';
+import { tx } from '@/lang/locale';
 
 export const useOpenPlaidConnect = () => {
   const { mutateAsync: getPlaidLinkToken, isPending: isLoading } =
@@ -16,7 +17,7 @@ export const useOpenPlaidConnect = () => {
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });

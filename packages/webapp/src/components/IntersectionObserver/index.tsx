@@ -1,6 +1,7 @@
 // @ts-nocheck
 import React from 'react';
 import { useIntersectionObserver } from '@/hooks/utils';
+import { tx } from '@/lang/locale';
 
 /**
  * Intersection observer.
@@ -21,7 +22,7 @@ export function IntersectionObserver({ onIntersect }) {
       ref={loadMoreButtonRef}
       style={{ opacity: 0, height: 0, width: 0, padding: 0, margin: 0 }}
     >
-      Load Newer
+      {tx('Load Newer')}
     </div>
   );
 }

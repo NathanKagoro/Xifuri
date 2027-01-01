@@ -20,6 +20,7 @@ import {
 } from '@/constants/abilityOption';
 import { CLASSES } from '@/constants/classes';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 export type PaymentReceiveTableRow = NonNullable<
   PaymentsReceivedListResponse['data']
@@ -51,7 +52,7 @@ export function ActionsMenu({
       <Can I={PaymentReceiveAction.Edit} a={AbilitySubject.PaymentReceive}>
         <MenuItem
           icon={<Icon icon={'envelope'} iconSize={16} />}
-          text={'Send Mail'}
+          text={tx('Send Mail')}
           onClick={safeCallback(onSendMail, paymentReceive)}
         />
         <MenuDivider />

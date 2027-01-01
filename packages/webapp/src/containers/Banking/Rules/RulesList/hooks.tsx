@@ -3,6 +3,7 @@ import { createColumnHelper } from '@tanstack/react-table';
 import { useMemo } from 'react';
 import type { BankRuleResponse } from '@bigcapital/sdk-ts';
 import type { BP_TableFeatures } from '@bigcapitalhq/blueprintjs-react-table';
+import { tx } from '@/lang/locale';
 
 export type BankRuleTableRow = BankRuleResponse & {
   // Runtime-only fields injected by the server-side bank rules transformer
@@ -15,11 +16,11 @@ export type BankRuleTableRow = BankRuleResponse & {
 const applyToTypeAccessor = (rule: BankRuleTableRow) => {
   return rule.applyIfTransactionType === 'deposit' ? (
     <Tag round intent={Intent.SUCCESS}>
-      Deposits
+      {tx('Deposits')}
     </Tag>
   ) : (
     <Tag round intent={Intent.DANGER}>
-      Withdrawals
+      {tx('Withdrawals')}
     </Tag>
   );
 };

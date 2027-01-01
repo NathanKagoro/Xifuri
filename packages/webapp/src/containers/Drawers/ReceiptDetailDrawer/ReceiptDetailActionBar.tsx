@@ -31,6 +31,7 @@ import {
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface ReceiptDetailActionBarInnerProps
   extends WithDialogActionsProps,
@@ -90,7 +91,7 @@ function ReceiptDetailActionBarInner({
           <NavbarDivider />
           <Button
             className={Classes.MINIMAL}
-            text={'Send Mail'}
+            text={tx('Send Mail')}
             icon={<Icon icon="envelope" />}
             onClick={handleReceiptMail}
           />

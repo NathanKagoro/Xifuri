@@ -22,6 +22,7 @@ import {
 } from '@/containers/BrandingTemplates/BrandingTemplatesSelectFields';
 import { useDrawerActions } from '@/hooks/state';
 import { MoreIcon } from '@/icons/More';
+import { tx } from '@/lang/locale';
 
 type BrandingSelectInputRenderArgs = {
   activeItem?: { value: string | number; label: string };
@@ -126,7 +127,7 @@ export function PaymentReceiveFormFloatingActions() {
         {/* ----------- Branding Template Select ----------- */}
         <BrandingThemeFormGroup
           name={'pdfTemplateId'}
-          label={'Branding'}
+          label={tx('Branding')}
           inline
           fastField
           style={{ marginLeft: 20 }}
@@ -135,7 +136,10 @@ export function PaymentReceiveFormFloatingActions() {
             name={'pdfTemplateId'}
             items={brandingTemplatesOpts}
             input={({ text }: BrandingSelectInputRenderArgs) => (
-              <BrandingThemeSelectButton text={text || 'Brand Theme'} minimal />
+              <BrandingThemeSelectButton
+                text={text || tx('Brand Theme')}
+                minimal
+              />
             )}
             filterable={false}
             popoverProps={{ minimal: true }}
@@ -153,7 +157,7 @@ export function PaymentReceiveFormFloatingActions() {
           content={
             <Menu>
               <MenuItem
-                text={'Customize Templates'}
+                text={tx('Customize Templates')}
                 onClick={handleCustomizeBtnClick}
               />
             </Menu>

@@ -10,6 +10,7 @@ import {
 } from '@/components';
 import { NS } from '@/constants/classes';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 const borderColorStyle = (isDarkMode: boolean): CSSProperties =>
   ({
@@ -52,8 +53,8 @@ export function DiscountTotalLine({
   );
 
   const discountTypeItems = [
-    { text: currencyCode, value: 'amount', label: 'Fixed Amount' },
-    { text: '%', value: 'percentage', label: 'Percentage' },
+    { text: currencyCode, value: 'amount', label: tx('Fixed Amount') },
+    { text: '%', value: 'percentage', label: tx('Percentage') },
   ];
 
   const isDarkMode = useIsDarkMode();
@@ -69,7 +70,7 @@ export function DiscountTotalLine({
           alignItems={'center'}
           justifyContent={'space-between'}
         >
-          <x.span pr={2}>Discount</x.span>
+          <x.span pr={2}>{tx('Discount')}</x.span>
           <FFormGroup
             name={'discount'}
             className={formGroupCss}

@@ -1,3 +1,4 @@
+import { tx } from '@/lang/locale';
 export const initialValues = {
   templateName: '',
 
@@ -36,38 +37,38 @@ export const initialValues = {
 
 export const fieldsGroups = [
   {
-    label: 'Header',
+    label: tx('Header'),
     fields: [
       {
         labelKey: 'paymentReceivedNumberLabel',
         enableKey: 'showPaymentReceivedNumber',
-        label: 'Payment No.',
+        label: tx('Payment No.'),
       },
       {
         labelKey: 'paymentReceivedDateLabel',
         enableKey: 'showPaymentReceivedDate',
-        label: 'Payment Date',
+        label: tx('Payment Date'),
       },
       {
         enableKey: 'showCustomerAddress',
         labelKey: 'billedToLabel',
-        label: 'Bill To',
+        label: tx('Bill To'),
       },
       {
         enableKey: 'showCompanyAddress',
-        label: 'Billed From',
+        label: tx('Billed From'),
       },
     ],
   },
   {
-    label: 'Totals',
+    label: tx('Totals'),
     fields: [
       {
         labelKey: 'subtotalLabel',
         enableKey: 'showSubtotal',
-        label: 'Subtotal',
+        label: tx('Subtotal'),
       },
-      { labelKey: 'totalLabel', enableKey: 'showTotal', label: 'Total' },
+      { labelKey: 'totalLabel', enableKey: 'showTotal', label: tx('Total') },
     ],
   },
 ];

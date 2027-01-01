@@ -9,6 +9,7 @@ import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { useSendPaymentReceiveMail } from '@/hooks/query';
 import { useDrawerActions } from '@/hooks/state';
 import { transformToForm } from '@/utils';
+import { tx } from '@/lang/locale';
 
 const initialValues: PaymentReceivedSendMailFormValues = {
   subject: '',
@@ -53,7 +54,7 @@ export function PaymentReceivedSendMailForm({
     ])
       .then(() => {
         AppToaster.show({
-          message: 'The invoice mail has been sent to the customer.',
+          message: tx('The invoice mail has been sent to the customer.'),
           intent: Intent.SUCCESS,
         });
         setSubmitting(false);
@@ -62,7 +63,7 @@ export function PaymentReceivedSendMailForm({
       .catch(() => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'Something went wrong!',
+          message: tx('Something went wrong!'),
           intent: Intent.SUCCESS,
         });
       });

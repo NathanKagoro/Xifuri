@@ -17,6 +17,7 @@ import { useIsTemplateNamedFilled } from '@/containers/BrandingTemplates/utils';
 import { BrandingCompanyLogoUploadField } from '@/containers/ElementCustomize/components/BrandingCompanyLogoUploadField';
 import { useDrawerActions } from '@/hooks/state';
 import { CreditCardIcon } from '@/icons/CreditCardIcon';
+import { tx } from '@/lang/locale';
 
 export function InvoiceCustomizeGeneralField() {
   const isTemplateNameFilled = useIsTemplateNamedFilled();
@@ -25,17 +26,18 @@ export function InvoiceCustomizeGeneralField() {
     <Stack style={{ padding: 20, flex: '1 1 auto' }}>
       <Stack spacing={0}>
         <h2 style={{ fontSize: 16, marginBottom: 10, fontWeight: 600 }}>
-          General Branding
+          {tx('General Branding')}
         </h2>
         <p className={Classes.TEXT_MUTED}>
-          Set your company logo and branding colors to be automatically applied
-          to your invoices.
+          {tx(
+            'Set your company logo and branding colors to be automatically applied to your invoices.',
+          )}
         </p>
       </Stack>
 
       <FFormGroup
         name={'templateName'}
-        label={'Template Name'}
+        label={tx('Template Name')}
         labelInfo={<FieldRequiredHint />}
         fastField
         style={{ marginBottom: 10 }}
@@ -47,7 +49,7 @@ export function InvoiceCustomizeGeneralField() {
         <Stack spacing={0}>
           <FFormGroup
             name={'primaryColor'}
-            label={'Primary Color'}
+            label={tx('Primary Color')}
             style={{ justifyContent: 'space-between' }}
             inline
             fastField
@@ -61,7 +63,7 @@ export function InvoiceCustomizeGeneralField() {
 
           <FFormGroup
             name={'secondaryColor'}
-            label={'Secondary Color'}
+            label={tx('Secondary Color')}
             style={{ justifyContent: 'space-between' }}
             inline
             fastField
@@ -76,13 +78,13 @@ export function InvoiceCustomizeGeneralField() {
           <Stack spacing={10}>
             <FFormGroup
               name={'showCompanyLogo'}
-              label={'Logo'}
+              label={tx('Logo')}
               fastField
               style={{ marginBottom: 0 }}
             >
               <FSwitch
                 name={'showCompanyLogo'}
-                label={'Display company logo in the paper'}
+                label={tx('Display company logo in the paper')}
                 style={{ fontSize: 14 }}
                 fastField
               />
@@ -110,7 +112,7 @@ function InvoiceCustomizePaymentManage() {
     <Group className={styles.customizePayment} position={'apart'}>
       <Group spacing={10}>
         <CreditCardIcon fill={'#7D8897'} height={16} width={16} />
-        <Text>Accept payment methods</Text>
+        <Text>{tx('Accept payment methods')}</Text>
       </Group>
 
       <Link
@@ -118,7 +120,7 @@ function InvoiceCustomizePaymentManage() {
         to={MANAGE_LINK_URL}
         onClick={handleLinkClick}
       >
-        Manage
+        {tx('Manage')}
       </Link>
     </Group>
   );

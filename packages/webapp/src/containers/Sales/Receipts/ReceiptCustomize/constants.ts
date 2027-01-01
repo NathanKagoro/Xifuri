@@ -1,3 +1,4 @@
+import { tx } from '@/lang/locale';
 export const initialValues = {
   templateName: '',
 
@@ -49,52 +50,52 @@ export const initialValues = {
 
 export const fieldsGroups = [
   {
-    label: 'Header',
+    label: tx('Header'),
     fields: [
       {
         labelKey: 'receiptNumberLabel',
         enableKey: 'showReceiptNumber',
-        label: 'Receipt Number',
+        label: tx('Receipt Number'),
       },
       {
         labelKey: 'receiptDateLabel',
         enableKey: 'showReceiptDate',
-        label: 'Receipt Date',
+        label: tx('Receipt Date'),
       },
       {
         enableKey: 'showCustomerAddress',
         labelKey: 'billedToLabel',
-        label: 'Bill To',
+        label: tx('Bill To'),
       },
       {
         enableKey: 'showCompanyAddress',
-        label: 'Billed From',
+        label: tx('Billed From'),
       },
     ],
   },
   {
-    label: 'Totals',
+    label: tx('Totals'),
     fields: [
       {
         labelKey: 'subtotalLabel',
         enableKey: 'showSubtotal',
-        label: 'Subtotal',
+        label: tx('Subtotal'),
       },
-      { labelKey: 'totalLabel', enableKey: 'showTotal', label: 'Total' },
+      { labelKey: 'totalLabel', enableKey: 'showTotal', label: tx('Total') },
     ],
   },
   {
-    label: 'Statements',
+    label: tx('Statements'),
     fields: [
       {
         enableKey: 'showCustomerNote',
         labelKey: 'customerNoteLabel',
-        label: 'Customer Note',
+        label: tx('Customer Note'),
       },
       {
         enableKey: 'showTermsConditions',
         labelKey: 'termsConditionsLabel',
-        label: 'Terms & Conditions',
+        label: tx('Terms & Conditions'),
       },
     ],
   },

@@ -10,6 +10,7 @@ import { Money, ExchangeRateInputGroup } from '@/components';
 import { MoneyFieldCell } from '@/components/DataTableCells';
 import { CLASSES } from '@/constants/classes';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 type Row = {
   billId?: string | number;
@@ -121,7 +122,7 @@ export function usePaymentMadeEntriesTableColumns(
   return React.useMemo(
     () => [
       {
-        Header: 'Bill date',
+        Header: tx('Bill date'),
         id: 'billDate',
         accessor: 'billDate',
         Cell: createBillDateCell(onViewBillDetail),

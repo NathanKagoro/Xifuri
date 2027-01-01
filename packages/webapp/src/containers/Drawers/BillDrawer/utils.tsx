@@ -23,6 +23,7 @@ import { Features } from '@/constants/features';
 import { getEntryBatchAllocationsSummary } from '@/ee/batches/components';
 import { useFeatureCan } from '@/hooks/state';
 import { getColumnWidth } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface BillDetailsStatusProps {
   bill: Bill;
@@ -102,7 +103,7 @@ export const useBillReadonlyEntriesTableColumns = () => {
       },
       {
         id: 'discount',
-        Header: 'Discount',
+        Header: tx('Discount'),
         accessor: 'discountFormatted',
         align: 'right',
         disableSortBy: true,

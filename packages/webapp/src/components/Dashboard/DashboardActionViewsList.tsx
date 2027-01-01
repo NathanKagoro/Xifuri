@@ -12,6 +12,7 @@ import classNames from 'classnames';
 import React, { useMemo, useState } from 'react';
 import { FormattedMessage as T } from '@/components';
 import { Icon } from '@/components';
+import { tx } from '@/lang/locale';
 
 export interface DashboardViewItem {
   name?: React.ReactNode;
@@ -52,7 +53,7 @@ export function DashboardActionViewsList({
         <>
           <MenuItem
             onClick={handleAllTabClick}
-            text={allMenuItemText || 'All'}
+            text={allMenuItemText || tx('All')}
           />
           <Divider />
         </>

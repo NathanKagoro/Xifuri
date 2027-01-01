@@ -6,6 +6,7 @@ import { withGlobalErrorsActions } from './withGlobalErrorsActions';
 import type { WithGlobalErrorsProps } from './withGlobalErrors';
 import type { WithGlobalErrorsActionsProps } from './withGlobalErrorsActions';
 import { AppToaster } from '@/components';
+import { tx } from '@/lang/locale';
 
 let toastKeySomethingWrong: string | undefined;
 let toastKeySessionExpired: string | undefined;
@@ -86,7 +87,9 @@ function GlobalErrorsInner({
   }
   if (globalErrors.subscriptionInactive) {
     AppToaster.show({
-      message: `You can't add new data to Bigcapital because your subscription is inactive. Make sure your billing information is up-to-date from Preferences > Billing page.`,
+      message: tx(
+        "You can't add new data to Bigcapital because your subscription is inactive. Make sure your billing information is up-to-date from Preferences > Billing page.",
+      ),
       intent: Intent.DANGER,
       onDismiss: () => {
         globalErrorsSet({ subscriptionInactive: undefined });
@@ -95,11 +98,12 @@ function GlobalErrorsInner({
   }
   if (globalErrors.trialExpired) {
     AppToaster.show({
-      message:
+      message: tx(
         'Your free trial has ended. Subscribe to Go to keep making changes. Your data is still available to view.',
+      ),
       intent: Intent.WARNING,
       action: {
-        text: 'Upgrade',
+        text: tx('Upgrade'),
         onClick: () => window.location.assign('/preferences/billing'),
       },
       onDismiss: () => {

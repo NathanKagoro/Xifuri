@@ -14,6 +14,7 @@ import type { WithDialogActionsProps } from '@/containers/Dialog/withDialogActio
 import { AppToaster } from '@/components';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { transformToForm } from '@/utils';
+import { tx } from '@/lang/locale';
 
 const defaultInitialValues: CurrencyFormValues = {
   currencyName: '',
@@ -84,7 +85,7 @@ function CurrencyFormInner({
       if (errors.find((e) => e.type === 'CURRENCY_CODE_EXISTS')) {
         // FIXME: hardcoded English string — should use intl.
         AppToaster.show({
-          message: 'The given currency code is already exists.',
+          message: tx('The given currency code is already exists.'),
           intent: Intent.DANGER,
         });
       }

@@ -12,6 +12,7 @@ import type { AttachmentFile } from './UploadAttachmentsPopoverContent';
 import type { FieldProps } from 'formik';
 import { FFormGroup } from '@/components';
 import { transformToCamelCase, transfromToSnakeCase } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface AttachmentFormValues {
   attachments?: unknown[];
@@ -44,7 +45,7 @@ export function UploadAttachmentButton({ label }: { label?: string }) {
   return (
     <FFormGroup
       name={'attachments'}
-      label={label ?? 'Attachments'}
+      label={label ?? tx('Attachments')}
       className={styles.attachmentField}
       fastField={true}
     >
@@ -58,9 +59,12 @@ export function UploadAttachmentButton({ label }: { label?: string }) {
       >
         <Button className={styles.attachmentButton}>
           {uploadedFiles > 0 ? (
-            <>Upload attachments ({uploadedFiles})</>
+            <>
+              {tx('Upload attachments (')}
+              {uploadedFiles})
+            </>
           ) : (
-            <>Upload attachments</>
+            <>{tx('Upload attachments')}</>
           )}
         </Button>
       </Popover>

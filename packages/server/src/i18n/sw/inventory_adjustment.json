@@ -1,0 +1,14 @@
+{
+  "decrement": "Punguza",
+  "increment": "Ongeza",
+  "field.date": "Tarehe ya Marekebisho",
+  "field.type": "Aina ya Marekebisho",
+  "field.type.increment": "Ongeza",
+  "field.type.decrement": "Punguza",
+  "field.adjustment_account": "Akaunti ya Marekebisho",
+  "field.reason": "Sababu",
+  "field.reference_no": "Na. ya Rejea",
+  "field.description": "Maelezo",
+  "field.published_at": "Ilichapishwa Tarehe",
+  "field.created_at": "Tarehe ya Kuundwa"
+}

@@ -9,6 +9,7 @@ import { Features } from '@/constants';
 import { EntriesActionsBar } from '@/containers/Entries/EntriesActionBar';
 import { useFeatureCan } from '@/hooks/state';
 import { TaxType } from '@/interfaces/TaxRates';
+import { tx } from '@/lang/locale';
 
 /**
  * Invoice form actions.
@@ -48,7 +49,7 @@ export function InvoiceExclusiveInclusiveSelect(
   return (
     <InclusiveFormGroup
       name={'inclusiveExclusiveTax'}
-      label={'Amounts are'}
+      label={tx('Amounts are')}
       inline={true}
     >
       <FSelect

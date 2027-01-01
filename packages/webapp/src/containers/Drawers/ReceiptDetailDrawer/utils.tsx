@@ -3,6 +3,7 @@ import intl from 'react-intl-universal';
 import { useReceiptDetailDrawerContext } from './ReceiptDetailDrawerProvider';
 import { FormatNumberCell, TextOverviewTooltipCell } from '@/components';
 import { getColumnWidth } from '@/utils';
+import { tx } from '@/lang/locale';
 
 export const useReceiptReadonlyEntriesTableColumns = () => {
   // Receipt details drawer context.
@@ -51,7 +52,7 @@ export const useReceiptReadonlyEntriesTableColumns = () => {
       },
       {
         id: 'discount',
-        Header: 'Discount',
+        Header: tx('Discount'),
         accessor: 'discountFormatted',
         align: 'right',
         disableSortBy: true,

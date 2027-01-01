@@ -21,6 +21,7 @@ import { useCategorizeTransactionTabsBoot } from '@/containers/CashFlow/Categori
 import { withBankingActions } from '@/containers/CashFlow/withBankingActions';
 import { invalidateBankingQueries } from '@/hooks/query/banking/invalidate-banking';
 import { useApiFetcher } from '@/hooks/useRequest';
+import { tx } from '@/lang/locale';
 
 interface CategorizeTransactionFormRootProps
   extends Pick<WithBankingActionsProps, 'closeMatchingTransactionAside'> {}
@@ -65,7 +66,7 @@ function CategorizeTransactionFormRoot({
         setSubmitting(false);
 
         AppToaster.show({
-          message: 'The uncategorized transaction has been categorized.',
+          message: tx('The uncategorized transaction has been categorized.'),
           intent: Intent.SUCCESS,
         });
         closeMatchingTransactionAside();
@@ -86,7 +87,7 @@ function CategorizeTransactionFormRoot({
             });
           } else {
             AppToaster.show({
-              message: 'Something went wrong!',
+              message: tx('Something went wrong!'),
               intent: Intent.DANGER,
             });
           }

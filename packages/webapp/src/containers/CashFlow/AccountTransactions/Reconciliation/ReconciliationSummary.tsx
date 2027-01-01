@@ -4,6 +4,7 @@ import styled from 'styled-components';
 import { getReconciliationDifference } from './utils';
 import type { BankReconciliationResponse } from '@bigcapital/sdk-ts';
 import { Money, MoneyInputGroup } from '@/components';
+import { tx } from '@/lang/locale';
 
 interface ReconciliationSummaryProps {
   reconciliation: BankReconciliationResponse;
@@ -102,7 +103,7 @@ export function ReconciliationSummary({
             ? intl.get('banking.reconciliation.enter_ending_balance')
             : isBalanced
               ? intl.get('banking.reconciliation.ready')
-              : 'Check more transactions or update the ending balance'}
+              : tx('Check more transactions or update the ending balance')}
         </SummaryHint>
       </SummaryColumn>
     </SummaryWrap>

@@ -1,3 +1,4 @@
+import { tx } from '@/lang/locale';
 export const MANAGE_LINK_URL = '/preferences/payment-methods';
 
 export const initialValues = {
@@ -65,73 +66,73 @@ export const initialValues = {
 
 export const fieldsGroups = [
   {
-    label: 'Header',
+    label: tx('Header'),
     fields: [
       {
         labelKey: 'invoiceNumberLabel',
         enableKey: 'showInvoiceNumber',
-        label: 'Invoice No.',
+        label: tx('Invoice No.'),
       },
       {
         labelKey: 'dateIssueLabel',
         enableKey: 'showDateIssue',
-        label: 'Issue Date',
+        label: tx('Issue Date'),
       },
       {
         labelKey: 'dueDateLabel',
         enableKey: 'showDueDate',
-        label: 'Due Date',
+        label: tx('Due Date'),
       },
       {
         enableKey: 'showCustomerAddress',
         labelKey: 'billedToLabel',
-        label: 'Bill To',
+        label: tx('Bill To'),
       },
       {
         enableKey: 'showCompanyAddress',
-        label: 'Billed From',
+        label: tx('Billed From'),
       },
     ],
   },
   {
-    label: 'Totals',
+    label: tx('Totals'),
     fields: [
       {
         labelKey: 'subtotalLabel',
         enableKey: 'showSubtotal',
-        label: 'Subtotal',
+        label: tx('Subtotal'),
       },
       {
         labelKey: 'discountLabel',
         enableKey: 'showDiscount',
-        label: 'Discount',
+        label: tx('Discount'),
       },
-      { enableKey: 'showTaxes', label: 'Taxes' },
-      { labelKey: 'totalLabel', enableKey: 'showTotal', label: 'Total' },
+      { enableKey: 'showTaxes', label: tx('Taxes') },
+      { labelKey: 'totalLabel', enableKey: 'showTotal', label: tx('Total') },
       {
         labelKey: 'paymentMadeLabel',
         enableKey: 'showPaymentMade',
-        label: 'Payment Made',
+        label: tx('Payment Made'),
       },
       {
         labelKey: 'dueAmountLabel',
         enableKey: 'showDueAmount',
-        label: 'Due Amount',
+        label: tx('Due Amount'),
       },
     ],
   },
   {
-    label: 'Footer',
+    label: tx('Footer'),
     fields: [
       {
         labelKey: 'termsConditionsLabel',
         enableKey: 'showTermsConditions',
-        label: 'Terms & Conditions',
+        label: tx('Terms & Conditions'),
       },
       {
         labelKey: 'statementLabel',
         enableKey: 'showStatement',
-        label: 'Statement',
+        label: tx('Statement'),
         labelPlaceholder: 'Statement',
       },
     ],

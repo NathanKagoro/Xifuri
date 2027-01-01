@@ -1,8 +1,8 @@
 import * as A from 'fp-ts/Array';
 import { pipe } from 'fp-ts/function';
 import * as moment from 'moment';
-import { I18nContext } from 'nestjs-i18n';
 import { raw } from 'objection';
+import { getMomentLocale } from '@/utils/moment-locale';
 import type { ExpenseDetailsColumnKey } from '../../common/constants/tableColumnKeys';
 import type { ExpenseEntry } from './ExpenseDetails.types';
 import type { ExpenseDetailsEntryDto } from './ExpenseDetailsResponse.dto';
@@ -37,9 +37,7 @@ export const toExpenseEntry = (
 
 /** Format a report date in the requested language. */
 export const formatExpenseDate = (date: string, format: string) =>
-  moment(date)
-    .locale(I18nContext.current()?.lang === 'ar' ? 'ar-ly' : 'en')
-    .format(format);
+  moment(date).locale(getMomentLocale()).format(format);
 
 /** Align values with the report columns and leave missing cells blank. */
 export const expenseCells = (

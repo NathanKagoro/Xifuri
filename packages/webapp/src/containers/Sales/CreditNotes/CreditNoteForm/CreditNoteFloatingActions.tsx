@@ -29,6 +29,7 @@ import {
 } from '@/containers/BrandingTemplates/BrandingTemplatesSelectFields';
 import { useDrawerActions } from '@/hooks/state';
 import { MoreIcon } from '@/icons/More';
+import { tx } from '@/lang/locale';
 
 /**
  * Credit note floating actions.
@@ -224,7 +225,7 @@ export function CreditNoteFloatingActions() {
         {/* ----------- Branding Template Select ----------- */}
         <BrandingThemeFormGroup
           name={'pdfTemplateId'}
-          label={'Branding'}
+          label={tx('Branding')}
           inline
           fastField
           style={{ marginLeft: 20 }}
@@ -233,7 +234,10 @@ export function CreditNoteFloatingActions() {
             name={'pdfTemplateId'}
             items={brandingTemplatesOptions}
             input={({ text }: { text?: string }) => (
-              <BrandingThemeSelectButton text={text || 'Brand Theme'} minimal />
+              <BrandingThemeSelectButton
+                text={text || tx('Brand Theme')}
+                minimal
+              />
             )}
             filterable={false}
             popoverProps={{ minimal: true }}
@@ -251,7 +255,7 @@ export function CreditNoteFloatingActions() {
           content={
             <Menu>
               <MenuItem
-                text={'Customize Templates'}
+                text={tx('Customize Templates')}
                 onClick={handleCustomizeBtnClick}
               />
             </Menu>

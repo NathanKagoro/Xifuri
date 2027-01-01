@@ -12,6 +12,7 @@ import { NS } from '@/constants/classes';
 import { useDateInputFormatter } from '@/hooks';
 import { useAuditLogFilterOptionsQuery } from '@/hooks/query';
 import { saveInvoke, transformToForm } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface AuditLogHeaderFormValues {
   subject: string[];
@@ -164,7 +165,7 @@ export function AuditLogHeader({
               title={<T id={'general'} />}
               panel={
                 <div style={{ maxWidth: '400px' }}>
-                  <FFormGroup name="subject" label={'Subject'}>
+                  <FFormGroup name="subject" label={tx('Subject')}>
                     <FMultiSelect
                       name="subject"
                       items={subjectSelectItems}
@@ -172,7 +173,7 @@ export function AuditLogHeader({
                       textAccessor="name"
                       tagAccessor="name"
                       itemPredicate={auditLogSelectItemPredicate}
-                      placeholder={'All'}
+                      placeholder={tx('All')}
                       popoverProps={{ minimal: true }}
                       tagInputProps={{
                         inputProps: { disabled: isFilterOptionsLoading },
@@ -182,7 +183,7 @@ export function AuditLogHeader({
                     />
                   </FFormGroup>
 
-                  <FFormGroup name="action" label={'Action'}>
+                  <FFormGroup name="action" label={tx('Action')}>
                     <FMultiSelect
                       name="action"
                       items={actionSelectItems}
@@ -190,7 +191,7 @@ export function AuditLogHeader({
                       textAccessor="name"
                       tagAccessor="name"
                       itemPredicate={auditLogSelectItemPredicate}
-                      placeholder={'All'}
+                      placeholder={tx('All')}
                       popoverProps={{ minimal: true }}
                       tagInputProps={{
                         inputProps: { disabled: isFilterOptionsLoading },
@@ -200,7 +201,7 @@ export function AuditLogHeader({
                     />
                   </FFormGroup>
 
-                  <FFormGroup name="fromDate" label={'From'} fastField>
+                  <FFormGroup name="fromDate" label={tx('From')} fastField>
                     <FDateInput
                       name="fromDate"
                       popoverProps={{
@@ -213,7 +214,7 @@ export function AuditLogHeader({
                     />
                   </FFormGroup>
 
-                  <FFormGroup name="toDate" label={'To'} fastField>
+                  <FFormGroup name="toDate" label={tx('To')} fastField>
                     <FDateInput
                       name="toDate"
                       popoverProps={{

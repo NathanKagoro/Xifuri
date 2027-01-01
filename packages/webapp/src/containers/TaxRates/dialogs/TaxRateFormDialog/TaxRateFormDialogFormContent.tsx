@@ -10,6 +10,7 @@ import {
 } from './utils';
 import { FCheckbox, FFormGroup, FInputGroup, Hint } from '@/components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 /**
  * Tax rate form content.
@@ -20,8 +21,8 @@ export function TaxRateFormDialogContent() {
     <div>
       <FFormGroup
         name={'name'}
-        label={'Name'}
-        labelInfo={<Tag minimal>Required</Tag>}
+        label={tx('Name')}
+        labelInfo={<Tag minimal>{tx('Required')}</Tag>}
         subLabel={
           'The name as you would like it to appear in customers invoices.'
         }
@@ -33,8 +34,8 @@ export function TaxRateFormDialogContent() {
       <TaxRateCodeField />
       <FFormGroup
         name={'rate'}
-        label={'Rate (%)'}
-        labelInfo={<Tag minimal>Required</Tag>}
+        label={tx('Rate (%)')}
+        labelInfo={<Tag minimal>{tx('Required')}</Tag>}
         fastField={true}
       >
         <RateFormGroup
@@ -47,9 +48,13 @@ export function TaxRateFormDialogContent() {
 
       <FFormGroup
         name={'description'}
-        label={'Description'}
+        label={tx('Description')}
         labelInfo={
-          <Hint content="This description is for internal use only and will not be visiable to your customers." />
+          <Hint
+            content={tx(
+              'This description is for internal use only and will not be visiable to your customers.',
+            )}
+          />
         }
         fastField={true}
       >
@@ -57,12 +62,16 @@ export function TaxRateFormDialogContent() {
       </FFormGroup>
 
       <CompoundFormGroup name={'isCompound'} fastField={true}>
-        <FCheckbox label={'Is compound'} name={'isCompound'} fastField={true} />
+        <FCheckbox
+          label={tx('Is compound')}
+          name={'isCompound'}
+          fastField={true}
+        />
       </CompoundFormGroup>
 
       <CompoundFormGroup name={'isNonRecoverable'} fastField={true}>
         <FCheckbox
-          label={'Is non recoverable'}
+          label={tx('Is non recoverable')}
           name={'isNonRecoverable'}
           fastField={true}
         />
@@ -89,8 +98,8 @@ function TaxRateCodeField() {
   return (
     <FFormGroup
       name={'code'}
-      label={'Code'}
-      labelInfo={<Tag minimal>Required</Tag>}
+      label={tx('Code')}
+      labelInfo={<Tag minimal>{tx('Required')}</Tag>}
       fastField={true}
     >
       <FInputGroup name={'code'} fastField={true} onChange={handleChange} />
@@ -107,7 +116,7 @@ function ConfirmEditingTaxRate() {
 
   return (
     <EditWarningWrap>
-      <EditWarningTitle>Please Note:</EditWarningTitle>
+      <EditWarningTitle>{tx('Please Note:')}</EditWarningTitle>
       <ConfirmEditFormGroup name={'confirmEdit'} helperText={''}>
         <FCheckbox
           name={'confirmEdit'}

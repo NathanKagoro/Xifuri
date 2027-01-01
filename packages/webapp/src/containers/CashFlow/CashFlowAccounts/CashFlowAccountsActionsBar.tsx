@@ -28,6 +28,7 @@ import { AccountDialogAction } from '@/containers/Dialogs/AccountDialog/utils';
 import { useRefreshCashflowAccounts } from '@/hooks/query';
 import { useOpenPlaidConnect } from '@/hooks/utils/useOpenPlaidConnect';
 import { CreditCard2Icon } from '@/icons/CreditCard2';
+import { tx } from '@/lang/locale';
 
 interface CashFlowAccountsActionsBarInnerProps
   extends Pick<WithDialogActionsProps, 'openDialog'>,
@@ -115,7 +116,7 @@ function CashFlowAccountsActionsBarInner({
         <FeatureCan feature={Features.BankSyncing}>
           <Button
             className={Classes.MINIMAL}
-            text={'Connect Bank/Credit Card'}
+            text={tx('Connect Bank/Credit Card')}
             icon={<CreditCard2Icon />}
             onClick={handleConnectToBank}
             disabled={isPlaidLoading}

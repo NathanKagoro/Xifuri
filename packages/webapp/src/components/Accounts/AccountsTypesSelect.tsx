@@ -3,6 +3,7 @@ import React from 'react';
 import type { AccountTypesList } from '@bigcapital/sdk-ts';
 import type { ItemRendererProps } from '@blueprintjs/select';
 import { FSelect } from '@/components/Forms';
+import { tx } from '@/lang/locale';
 
 type FSelectProps = React.ComponentProps<typeof FSelect>;
 type AccountType = AccountTypesList[number];
@@ -42,7 +43,7 @@ export function AccountsTypesSelect({
       valueAccessor={'key'}
       labelAccessor={'label'}
       textAccessor={'label'}
-      placeholder={'Select an account...'}
+      placeholder={tx('Select an account...')}
       buttonProps={{ 'data-testId': 'account-type-select' }}
       itemRenderer={AccountTypeItemRenderer}
       {...props}

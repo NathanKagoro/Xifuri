@@ -1,0 +1,15 @@
+{
+  "type.business": "Biashara",
+  "type.individual": "Mtu binafsi",
+  "field.first_name": "Jina la Kwanza",
+  "field.last_name": "Jina la Mwisho",
+  "field.display_name": "Jina la Kuonyesha",
+  "field.email": "Barua pepe",
+  "field.work_phone": "Simu ya Kazini",
+  "field.personal_phone": "Simu Binafsi",
+  "field.company_name": "Jina la Kampuni",
+  "field.website": "Tovuti",
+  "field.opening_balance": "Salio la kuanzia",
+  "field.opening_balance_at": "Salio la kuanzia tarehe",
+  "field.currency": "Sarafu"
+}

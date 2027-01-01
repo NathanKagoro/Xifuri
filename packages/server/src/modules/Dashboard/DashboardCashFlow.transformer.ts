@@ -1,4 +1,4 @@
-import { I18nContext } from 'nestjs-i18n';
+import { getMomentLocale } from '@/utils/moment-locale';
 import { Transformer } from '@/modules/Transformer/Transformer';
 import { Currencies } from '@/utils/currencies';
 import type {
@@ -14,8 +14,7 @@ export type CashFlowTotals = Pick<
 > & { history: CashBalance[] };
 
 class DashboardCashBalancePointTransformer extends Transformer<CashBalance> {
-  private readonly locale =
-    I18nContext.current()?.lang === 'ar' ? 'ar-ly' : 'en';
+  private readonly locale = getMomentLocale();
 
   public includeAttributes = (): string[] => [
     'formattedAxisDate',
@@ -24,7 +23,7 @@ class DashboardCashBalancePointTransformer extends Transformer<CashBalance> {
   ];
 
   protected formattedAxisDate(point: CashBalance): string {
-    const format = this.locale === 'ar-ly' ? 'D MMM' : 'MMM D';
+    const format = this.locale !== 'en' ? 'D MMM' : 'MMM D';
     return this.formatDate(point.date, format, this.locale);
   }
 

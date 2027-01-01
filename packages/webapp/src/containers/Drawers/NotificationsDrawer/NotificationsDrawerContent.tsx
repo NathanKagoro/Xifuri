@@ -17,6 +17,7 @@ import {
   useDeleteNotification,
   Notification,
 } from '@/hooks/query/notifications';
+import { tx } from '@/lang/locale';
 
 /**
  * Notifications drawer content.
@@ -59,8 +60,8 @@ export default function NotificationsDrawerContent() {
     return (
       <NonIdealState
         icon="error"
-        title="Error loading notifications"
-        description={error.message || 'Something went wrong'}
+        title={tx('Error loading notifications')}
+        description={error.message || tx('Something went wrong')}
       />
     );
   }
@@ -72,8 +73,8 @@ export default function NotificationsDrawerContent() {
           selectedTabId={activeTab}
           onChange={(tabId) => setActiveTab(tabId)}
         >
-          <Tab id="all" title={`All (${data?.total || 0})`} />
-          <Tab id="unread" title={`Unread (${unreadCount})`} />
+          <Tab id="all" title={`${tx('All')} (${data?.total || 0})`} />
+          <Tab id="unread" title={`${tx('Unread')} (${unreadCount})`} />
         </Tabs>
         {unreadCount > 0 && (
           <Button
@@ -83,7 +84,7 @@ export default function NotificationsDrawerContent() {
             onClick={handleMarkAllAsRead}
             loading={markAllAsRead.isPending}
           >
-            Mark all as read
+            {tx('Mark all as read')}
           </Button>
         )}
       </div>
@@ -92,11 +93,11 @@ export default function NotificationsDrawerContent() {
         {notifications.length === 0 ? (
           <NonIdealState
             icon="notifications"
-            title="No notifications"
+            title={tx('No notifications')}
             description={
               unreadOnly
-                ? "You don't have any unread notifications."
-                : "You don't have any notifications yet."
+                ? tx("You don't have any unread notifications.")
+                : tx("You don't have any notifications yet.")
             }
           />
         ) : (

@@ -7,17 +7,19 @@ import {
   withDialogActions,
   WithDialogActionsProps,
 } from '@/containers/Dialog/withDialogActions';
+import { tx } from '@/lang/locale';
 
 function TaxRatesLandingEmptyStateRoot({
   openDialog,
 }: Pick<WithDialogActionsProps, 'openDialog'>) {
   return (
     <EmptyStatus
-      title={"The organization doesn't have taxes, yet!"}
+      title={tx("The organization doesn't have taxes, yet!")}
       description={
         <p>
-          Setup the organization taxes to start tracking taxes on sales
-          transactions.
+          {tx(
+            'Setup the organization taxes to start tracking taxes on sales transactions.',
+          )}
         </p>
       }
       action={
@@ -30,7 +32,7 @@ function TaxRatesLandingEmptyStateRoot({
                 openDialog(DialogsName.TaxRateForm);
               }}
             >
-              New tax rate
+              {tx('New tax rate')}
             </Button>
             <Button intent={Intent.NONE} large={true}>
               <T id={'learn_more'} />

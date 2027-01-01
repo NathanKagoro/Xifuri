@@ -5,6 +5,7 @@ import {
   ElementCustomizeContentItemFieldGroup,
   ElementCustomizeFieldsGroup,
 } from '@/containers/ElementCustomize/ElementCustomizeFieldsGroup';
+import { tx } from '@/lang/locale';
 
 export function PaymentReceivedCustomizeContentFields() {
   return (
@@ -13,10 +14,11 @@ export function PaymentReceivedCustomizeContentFields() {
       style={{ padding: 20, paddingBottom: 40, flex: '1 1 auto' }}
     >
       <Stack spacing={10}>
-        <h3 style={{ fontWeight: 500 }}>Payment Content</h3>
+        <h3 style={{ fontWeight: 500 }}>{tx('Payment Content')}</h3>
         <p className={Classes.TEXT_MUTED}>
-          Customize your payment receipt by editing the items label or hiding
-          some items to match your needs.
+          {tx(
+            'Customize your payment receipt by editing the items label or hiding some items to match your needs.',
+          )}
         </p>
       </Stack>
 

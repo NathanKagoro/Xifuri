@@ -2,6 +2,7 @@ import { Button, Classes } from '@blueprintjs/core';
 import styles from './ElementCustomizeHeader.module.scss';
 import { Group, Icon } from '@/components';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 interface ElementCustomizeHeaderProps {
   label?: string;
@@ -26,7 +27,7 @@ export function ElementCustomizeHeader({
       {label && <h1 className={styles.title}>{label}</h1>}
       {closeButton && (
         <Button
-          aria-label="Close"
+          aria-label={tx('Close')}
           className={Classes.DIALOG_CLOSE_BUTTON}
           icon={
             <Icon icon={'smallCross'} color={isDarkmode ? '#fff' : '#000'} />

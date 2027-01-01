@@ -6,6 +6,7 @@ import { EmptyStatus, Can, FormattedMessage as T } from '@/components';
 import { AbilitySubject, BankRuleAction } from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+import { tx } from '@/lang/locale';
 
 function BankRulesLandingEmptyStateRoot({
   // #withDialogAction
@@ -17,11 +18,12 @@ function BankRulesLandingEmptyStateRoot({
 
   return (
     <EmptyStatus
-      title={'Create rules to categorize bank transactions automatically'}
+      title={tx('Create rules to categorize bank transactions automatically')}
       description={
         <p>
-          Bank rules will run automatically to categorize the incoming bank
-          transactions under the conditions you set up.
+          {tx(
+            'Bank rules will run automatically to categorize the incoming bank transactions under the conditions you set up.',
+          )}
         </p>
       }
       action={
@@ -32,7 +34,7 @@ function BankRulesLandingEmptyStateRoot({
               large={true}
               onClick={handleNewBtnClick}
             >
-              New Bank Rule
+              {tx('New Bank Rule')}
             </Button>
 
             <Button intent={Intent.NONE} large={true}>

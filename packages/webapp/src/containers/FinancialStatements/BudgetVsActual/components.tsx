@@ -21,6 +21,7 @@ import {
   useBudgetVsActualCsvExport,
   useBudgetVsActualXlsxExport,
 } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 /**
  * Budget vs actual loading bar.
@@ -49,8 +50,8 @@ export function BudgetVsActualExportMenu() {
       <Stack spacing={8}>
         <Text>
           {done
-            ? 'The report has been exported successfully.'
-            : 'Exporting the report…'}
+            ? tx('The report has been exported successfully.')
+            : tx('Exporting the report…')}
         </Text>
         <ProgressBar
           className={classNames('toast-progress', {
@@ -93,7 +94,7 @@ export function BudgetVsActualExportMenu() {
   return (
     <Menu>
       <MenuItem
-        text={'XLSX (Microsoft Excel)'}
+        text={tx('XLSX (Microsoft Excel)')}
         onClick={handleXlsxExportBtnClick}
       />
       <MenuItem text={'CSV'} onClick={handleCsvExportBtnClick} />

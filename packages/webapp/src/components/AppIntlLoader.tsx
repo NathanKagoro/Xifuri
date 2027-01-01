@@ -1,6 +1,5 @@
 // @ts-nocheck
 import * as FF from 'fp-ts/function';
-import { find } from 'lodash';
 import moment from 'moment';
 import React from 'react';
 import intl from 'react-intl-universal';
@@ -9,27 +8,8 @@ import { setLocale } from 'yup';
 import { useWatchImmediate } from '../hooks';
 import { AppIntlProvider } from './AppIntlProvider';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
+import { getCurrentLocale } from '@/lang/locale';
 import { useSplashLoading } from '@/hooks/state';
-
-const SUPPORTED_LOCALES = [
-  { name: 'English', value: 'en' },
-  { name: 'العربية', value: 'ar' },
-];
-
-/**
- * Retrieve the current local.
- */
-function getCurrentLocal() {
-  let currentLocale = intl.determineLocale({
-    urlLocaleKey: 'lang',
-    cookieLocaleKey: 'locale',
-    localStorageLocaleKey: 'lang',
-  });
-  if (!find(SUPPORTED_LOCALES, { value: currentLocale })) {
-    currentLocale = 'en';
-  }
-  return currentLocale;
-}
 
 /**
  * Loads the localization data of the given locale.
@@ -57,6 +37,9 @@ async function loadMomentLocale(currentLocale) {
     // Use the ES module locale so Vite loads it into the app's Moment instance.
     await import('moment/dist/locale/ar-ly');
   }
+  if (currentLocale === 'sw') {
+    await import('moment/dist/locale/sw');
+  }
 }
 
 /**
@@ -64,10 +47,11 @@ async function loadMomentLocale(currentLocale) {
  */
 function useDocumentDirectionModifier(locale, isRTL) {
   React.useEffect(() => {
+    const htmlDocument = document.querySelector('html');
+    htmlDocument.setAttribute('lang', locale);
+
     if (isRTL) {
-      const htmlDocument = document.querySelector('html');
       htmlDocument.setAttribute('dir', 'rtl');
-      htmlDocument.setAttribute('lang', locale);
     }
   }, [isRTL, locale]);
 }
@@ -142,7 +126,7 @@ function useAppYupLoadLocales(currentLocale) {
  */
 function AppIntlLoader({ children }) {
   // Retrieve the current locale.
-  const currentLocale = getCurrentLocal();
+  const currentLocale = getCurrentLocale();
 
   // Detarmines the document direction based on the given locale.
   const isRTL = rtlDetect.isRtlLang(currentLocale);

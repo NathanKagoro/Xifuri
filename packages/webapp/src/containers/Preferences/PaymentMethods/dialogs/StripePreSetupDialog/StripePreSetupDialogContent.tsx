@@ -9,6 +9,7 @@ import { CreditCard2Icon } from '@/icons/CreditCard2';
 import { DollarIcon } from '@/icons/Dollar';
 import { LayoutAutoIcon } from '@/icons/LayoutAuto';
 import { SwitchIcon } from '@/icons/SwitchIcon';
+import { tx } from '@/lang/locale';
 
 export function StripePreSetupDialogContent() {
   const { name } = useDialogContext();
@@ -35,31 +36,34 @@ export function StripePreSetupDialogContent() {
             <PaymentFeatureIcon>
               <LayoutAutoIcon size={16} />
             </PaymentFeatureIcon>{' '}
-            If you're already using Stripe, you can connect your Stripe account
-            to Bigcapital.
+            {tx(
+              "If you're already using Stripe, you can connect your Stripe account to Bigcapital.",
+            )}
           </PaymentFeatureItem>
 
           <PaymentFeatureItem>
             <PaymentFeatureIcon>
               <DollarIcon size={16} />
             </PaymentFeatureIcon>{' '}
-            Stripe applies a processing fee for each card payment, but we only
-            charge for the application subscription.
+            {tx(
+              'Stripe applies a processing fee for each card payment, but we only charge for the application subscription.',
+            )}
           </PaymentFeatureItem>
 
           <PaymentFeatureItem>
             <PaymentFeatureIcon>
               <CreditCard2Icon size={16} />
             </PaymentFeatureIcon>{' '}
-            Customers can pay invoice using credit card, debit card or digital
-            wallets like Apple Pay or Google Pay.
+            {tx(
+              'Customers can pay invoice using credit card, debit card or digital wallets like Apple Pay or Google Pay.',
+            )}
           </PaymentFeatureItem>
 
           <PaymentFeatureItem>
             <PaymentFeatureIcon>
               <SwitchIcon size={16} />
             </PaymentFeatureIcon>{' '}
-            You can enable or disable card payments for each invoice
+            {tx('You can enable or disable card payments for each invoice')}
           </PaymentFeatureItem>
         </Stack>
       </DialogBody>
@@ -67,13 +71,13 @@ export function StripePreSetupDialogContent() {
       <DialogFooter
         actions={
           <>
-            <Button onClick={handleCancelBtnClick}>Cancel</Button>
+            <Button onClick={handleCancelBtnClick}>{tx('Cancel')}</Button>
             <Button
               intent={Intent.PRIMARY}
               onClick={handleSetUpBtnClick}
               loading={isRedirecting}
             >
-              Set Up Stripe
+              {tx('Set Up Stripe')}
             </Button>
           </>
         }

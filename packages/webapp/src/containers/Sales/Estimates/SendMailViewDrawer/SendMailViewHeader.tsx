@@ -4,6 +4,7 @@ import { Group, Icon } from '@/components';
 import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { useDrawerActions } from '@/hooks/state';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 interface SendMailViewHeaderProps {
   label?: string;
@@ -44,7 +45,7 @@ export function SendMailViewHeader({
       )}
       {closeButton && (
         <Button
-          aria-label="Close"
+          aria-label={tx('Close')}
           className={Classes.DIALOG_CLOSE_BUTTON}
           icon={
             <Icon

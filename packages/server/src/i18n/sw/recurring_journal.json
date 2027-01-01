@@ -1,0 +1,21 @@
+{
+  "field.profile_name": "Jina la Wasifu",
+  "field.reference": "Rejea",
+  "field.frequency": "Marudio",
+  "field.frequency.day": "Siku",
+  "field.frequency.week": "Wiki",
+  "field.frequency.month": "Mwezi",
+  "field.frequency.year": "Mwaka",
+  "field.repeat_interval": "Rudia Kila",
+  "field.start_date": "Tarehe ya Kuanza",
+  "field.end_date": "Tarehe ya Mwisho",
+  "field.max_occurrences": "Idadi ya Juu ya Marudio",
+  "field.next_journal_date": "Jarida Linalofuata",
+  "field.last_journal_date": "Jarida la Mwisho",
+  "field.status": "Hali",
+  "field.status.active": "Inatumika",
+  "field.status.paused": "Imesitishwa",
+  "field.status.completed": "Imekamilika",
+  "field.created_at": "Tarehe ya Kuundwa",
+  "field.amount": "Kiasi"
+}

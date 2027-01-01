@@ -11,6 +11,7 @@ import { InclusiveButtonOptions } from '@/containers/Sales/Invoices/InvoiceForm/
 import { useTaxRates } from '@/hooks/query/tax-rates';
 import { useFeatureCan } from '@/hooks/state';
 import { TaxType } from '@/interfaces/TaxRates';
+import { tx } from '@/lang/locale';
 
 type TaxableEntry = {
   amount?: string | number;
@@ -70,7 +71,7 @@ export function EntriesTaxActions() {
     <EntriesActionsBar>
       <InclusiveFormGroup
         name={'inclusiveExclusiveTax'}
-        label={'Amounts are'}
+        label={tx('Amounts are')}
         inline={true}
       >
         <FSelect

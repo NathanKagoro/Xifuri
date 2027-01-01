@@ -3,6 +3,7 @@ import React from 'react';
 import type { DialogBaseProps } from '@/components/DialogReduxConnect';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
+import { tx } from '@/lang/locale';
 
 const RuleFormContent = React.lazy(() =>
   import('./RuleFormContent').then((m) => ({ default: m.RuleFormContent })),
@@ -29,7 +30,7 @@ function RuleFormDialogRoot({
   return (
     <Dialog
       name={dialogName}
-      title={bankRuleId ? 'Edit Bank Rule' : 'New Bank Rule'}
+      title={bankRuleId ? tx('Edit Bank Rule') : tx('New Bank Rule')}
       isOpen={isOpen}
       canEscapeJeyClose={true}
       autoFocus={true}

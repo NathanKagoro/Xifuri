@@ -9,6 +9,7 @@ import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { useSendCreditNoteMail } from '@/hooks/query';
 import { useDrawerActions } from '@/hooks/state';
 import { transformToForm } from '@/utils';
+import { tx } from '@/lang/locale';
 
 const initialValues: CreditNoteSendMailFormValues = {
   subject: '',
@@ -45,7 +46,7 @@ export function CreditNoteSendMailForm({
     sendCreditNoteMailMutation([creditNoteId, values])
       .then(() => {
         AppToaster.show({
-          message: 'The credit note mail has been sent to the customer.',
+          message: tx('The credit note mail has been sent to the customer.'),
           intent: Intent.SUCCESS,
         });
         setSubmitting(false);
@@ -54,7 +55,7 @@ export function CreditNoteSendMailForm({
       .catch((error) => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'Something went wrong!',
+          message: tx('Something went wrong!'),
           intent: Intent.DANGER,
         });
       });

@@ -5,6 +5,7 @@ import intl from 'react-intl-universal';
 import type { ReconcileCreditNoteFormEntry } from './types';
 import { AppToaster, FormatDateCell, MoneyFieldCell, T } from '@/components';
 import { CLASSES } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 interface ResponseError {
   type: string;
@@ -20,8 +21,9 @@ export const transformErrors = (
 ) => {
   if (errors.some((e) => e.type === 'INVOICES_HAS_NO_REMAINING_AMOUNT')) {
     AppToaster.show({
-      message:
+      message: tx(
         'The amount credit from the given invoice has no remaining amount.',
+      ),
       intent: Intent.DANGER,
     });
   }
@@ -29,7 +31,9 @@ export const transformErrors = (
     errors.find((error) => error.type === 'CREDIT_NOTE_HAS_NO_REMAINING_AMOUNT')
   ) {
     AppToaster.show({
-      message: 'The total amount bigger than from remaining credit note amount',
+      message: tx(
+        'The total amount bigger than from remaining credit note amount',
+      ),
       intent: Intent.DANGER,
     });
   }

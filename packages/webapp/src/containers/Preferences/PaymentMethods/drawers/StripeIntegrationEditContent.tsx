@@ -7,11 +7,12 @@ import {
   StripeIntegrationEditFormFooter,
 } from './StripeIntegrationEditFormContent';
 import { DrawerBody, DrawerHeaderContent } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function StripeIntegrationEditContent() {
   return (
     <>
-      <DrawerHeaderContent title={'Edit Stripe Integration'} />
+      <DrawerHeaderContent title={tx('Edit Stripe Integration')} />
 
       <StripeIntegrationEditBoot>
         <StripeIntegrationEditForm>

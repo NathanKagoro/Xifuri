@@ -3,6 +3,7 @@ import React from 'react';
 import type { ExcludedTransactionRow } from './_utils';
 import { Icon } from '@/components';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface ActionsMenuProps {
   row: { original: ExcludedTransactionRow };
@@ -16,7 +17,7 @@ export function ActionsMenu({
   return (
     <Menu>
       <MenuItem
-        text={'Restore'}
+        text={tx('Restore')}
         icon={<Icon icon="redo" iconSize={16} />}
         onClick={safeCallback(onRestore, original)}
       />

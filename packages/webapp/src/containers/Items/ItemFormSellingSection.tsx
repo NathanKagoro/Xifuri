@@ -26,6 +26,7 @@ import { Features } from '@/constants';
 import { ACCOUNT_PARENT_TYPE } from '@/constants/accountTypes';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
 import { useFeatureCan } from '@/hooks/state';
+import { tx } from '@/lang/locale';
 
 export function ItemFormSellingSection() {
   const { accounts, taxRates } = useItemFormContext();
@@ -37,7 +38,7 @@ export function ItemFormSellingSection() {
 
   return (
     <Box data-section-id="selling">
-      <ItemFormSectionTitle>Selling details</ItemFormSectionTitle>
+      <ItemFormSectionTitle>{tx('Selling details')}</ItemFormSectionTitle>
 
       {/*------------- Sellable checkbox ------------- */}
       <FFormGroup
@@ -97,7 +98,7 @@ export function ItemFormSellingSection() {
 
       {/*------------- Sell Tax Rate ------------- */}
       {isSalesTaxFeatureCan && (
-        <FFormGroup name={'sellTaxRateId'} label={'Tax Rate'} inline={true}>
+        <FFormGroup name={'sellTaxRateId'} label={tx('Tax Rate')} inline={true}>
           <TaxRatesSelect name={'sellTaxRateId'} items={taxRates} allowCreate />
         </FFormGroup>
       )}

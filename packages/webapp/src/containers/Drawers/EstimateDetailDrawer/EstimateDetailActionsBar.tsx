@@ -34,6 +34,7 @@ import {
   withDrawerActions,
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
+import { tx } from '@/lang/locale';
 
 interface EstimateDetailActionsBarInnerProps
   extends WithDialogActionsProps,
@@ -124,7 +125,7 @@ function EstimateDetailActionsBarInner({
           <Button
             className={Classes.MINIMAL}
             icon={<Icon icon="envelope" />}
-            text={'Send Mail'}
+            text={tx('Send Mail')}
             onClick={handleMailEstimate}
           />
         </Can>

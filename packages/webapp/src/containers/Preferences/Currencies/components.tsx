@@ -14,6 +14,7 @@ import styled from 'styled-components';
 import type { Currency } from '@bigcapital/sdk-ts';
 import { Icon } from '@/components';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 export interface ActionMenuListPayload {
   onEditCurrency?: (currency: Currency) => void;
@@ -72,7 +73,8 @@ export const ActionsCell = (props: ActionsCellProps) => {
 export const CurrencyNameAccessor = (value: Currency) => {
   return (
     <CurrencyNameRoot>
-      {value.currencyName} {value.isBaseCurrency && <Tag>Base Currency</Tag>}
+      {value.currencyName}{' '}
+      {value.isBaseCurrency && <Tag>{tx('Base Currency')}</Tag>}
     </CurrencyNameRoot>
   );
 };

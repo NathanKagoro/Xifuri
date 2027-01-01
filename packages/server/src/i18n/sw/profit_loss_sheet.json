@@ -1,0 +1,17 @@
+{
+  "sheet_name": "Ripoti ya Faida na Hasara",
+  "income": "Mapato",
+  "cost_of_sales": "Gharama ya mauzo",
+  "gross_profit": "FAIDA GHAFI",
+  "expenses": "Matumizi",
+  "net_operating_income": "MAPATO HALISI YA UENDESHAJI",
+  "other_income": "Mapato mengine",
+  "other_expenses": "Matumizi mengine",
+  "net_income": "FAIDA HALISI",
+  "account_name": "Jina la akaunti",
+  "total": "Jumla",
+  "percentage_of_income": "% ya Mapato",
+  "percentage_of_expenses": "% ya Matumizi",
+  "percentage_of_column": "% ya Safu",
+  "percentage_of_row": "% ya Mstari"
+}

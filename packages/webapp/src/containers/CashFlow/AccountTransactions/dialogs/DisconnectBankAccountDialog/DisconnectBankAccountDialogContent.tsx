@@ -7,6 +7,7 @@ import { AppToaster, FFormGroup, FInputGroup } from '@/components';
 import { DialogsName } from '@/constants/dialogs';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { useDisconnectBankAccount } from '@/hooks/query/banking';
+import { tx } from '@/lang/locale';
 
 interface DisconnectFormValues {
   label: string;
@@ -42,7 +43,7 @@ function DisconnectBankAccountDialogContentInner({
 
     if (values.label !== 'DISCONNECT ACCOUNT') {
       setErrors({
-        label: 'The entered value is incorrect.',
+        label: tx('The entered value is incorrect.'),
       });
       setSubmitting(false);
       return;
@@ -51,7 +52,7 @@ function DisconnectBankAccountDialogContentInner({
       .then(() => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'The bank account has been disconnected.',
+          message: tx('The bank account has been disconnected.'),
           intent: Intent.SUCCESS,
         });
         closeDialog(DialogsName.DisconnectBankAccountConfirmation);
@@ -59,7 +60,7 @@ function DisconnectBankAccountDialogContentInner({
       .catch(() => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });
@@ -78,7 +79,7 @@ function DisconnectBankAccountDialogContentInner({
       <Form>
         <div className={Classes.DIALOG_BODY}>
           <FFormGroup
-            label={`Type "DISCONNECT ACCOUNT"`}
+            label={tx('Type "DISCONNECT ACCOUNT"')}
             name={'label'}
             fastField
           >
@@ -89,11 +90,11 @@ function DisconnectBankAccountDialogContentInner({
         <div className={Classes.DIALOG_FOOTER}>
           <div className={Classes.DIALOG_FOOTER_ACTIONS}>
             <Button type="submit" intent={Intent.DANGER}>
-              Disconnect Bank Account
+              {tx('Disconnect Bank Account')}
             </Button>
 
             <Button intent={Intent.NONE} onClick={handleCancelBtnClick}>
-              Cancel
+              {tx('Cancel')}
             </Button>
           </div>
         </div>

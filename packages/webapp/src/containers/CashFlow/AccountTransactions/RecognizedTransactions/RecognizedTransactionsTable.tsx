@@ -10,6 +10,7 @@ import type { RecognizedTransactionRow } from './_utils';
 import type { WithBankingActionsProps } from '../../withBankingActions';
 import { AppToaster, Stack } from '@/components';
 import { useExcludeUncategorizedTransaction } from '@/hooks/query/banking';
+import { tx } from '@/lang/locale';
 
 interface RecognizedTransactionsTableProps
   extends Pick<
@@ -49,12 +50,12 @@ function RecognizedTransactionsTableRoot({
       await excludeBankTransaction(transaction.uncategorizedTransactionId);
       AppToaster.show({
         intent: Intent.SUCCESS,
-        message: 'The bank transaction has been excluded.',
+        message: tx('The bank transaction has been excluded.'),
       });
     } catch {
       AppToaster.show({
         intent: Intent.DANGER,
-        message: 'Something went wrong.',
+        message: tx('Something went wrong.'),
       });
     }
   };
@@ -100,19 +101,22 @@ function RecognizedTransactionsTableNoResults() {
   return (
     <Stack spacing={12} className={styles.emptyState}>
       <Text>
-        There are no Recognized transactions due to one of the following
-        reasons:
+        {tx(
+          'There are no Recognized transactions due to one of the following reasons:',
+        )}
       </Text>
 
       <ul>
         <li>
-          Transaction Rules have not yet been created. Transactions are
-          recognized based on the rule criteria.
+          {tx(
+            'Transaction Rules have not yet been created. Transactions are recognized based on the rule criteria.',
+          )}
         </li>
 
         <li>
-          The transactions in your bank do not satisfy the criteria in any of
-          your transaction rule(s).
+          {tx(
+            'The transactions in your bank do not satisfy the criteria in any of your transaction rule(s).',
+          )}
         </li>
       </ul>
     </Stack>

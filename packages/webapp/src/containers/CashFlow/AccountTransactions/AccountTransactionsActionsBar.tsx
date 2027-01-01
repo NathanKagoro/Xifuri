@@ -49,6 +49,7 @@ import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { useRefreshCashflowTransactions, useSaveSettings } from '@/hooks/query';
 import { useUpdateBankAccount } from '@/hooks/query/banking';
 import { useMediaQuery } from '@/hooks/useMediaQuery';
+import { tx } from '@/lang/locale';
 
 interface AccountTransactionsActionsBarInnerProps
   extends Pick<WithDialogActionsProps, 'openDialog'>,
@@ -144,13 +145,13 @@ function AccountTransactionsActionsBarInner({
     updateBankAccount({ bankAccountId: accountId })
       .then(() => {
         AppToaster.show({
-          message: 'The transactions of the bank account has been updated.',
+          message: tx('The transactions of the bank account has been updated.'),
           intent: Intent.SUCCESS,
         });
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });
@@ -244,9 +245,9 @@ function AccountTransactionsActionsBarInner({
             content={
               isFeedsActive
                 ? isFeedsPaused
-                  ? 'The bank syncing is paused'
-                  : 'The bank syncing is active'
-                : 'The bank syncing is disconnected'
+                  ? tx('The bank syncing is paused')
+                  : tx('The bank syncing is active')
+                : tx('The bank syncing is disconnected')
             }
             minimal={true}
             position={Position.BOTTOM}
@@ -305,14 +306,14 @@ function AccountTransactionsActionsBarInner({
       <NavbarGroup align={Alignment.RIGHT}>
         {openMatchingTransactionAside && (
           <Tooltip
-            content={
-              'Enables to categorize or matching multiple bank transactions into one transaction.'
-            }
+            content={tx(
+              'Enables to categorize or matching multiple bank transactions into one transaction.',
+            )}
             position={Position.BOTTOM}
             minimal
           >
             <Switch
-              label={'Multi Select'}
+              label={tx('Multi Select')}
               inline
               onChange={handleMultipleCategorizingSwitch}
             />
@@ -332,7 +333,7 @@ function AccountTransactionsActionsBarInner({
                 <MenuItem
                   icon={<Icon icon="refresh-16" iconSize={16} />}
                   onClick={handleBankUpdateClick}
-                  text={'Update'}
+                  text={tx('Update')}
                 />
                 <MenuDivider />
               </If>
@@ -341,7 +342,7 @@ function AccountTransactionsActionsBarInner({
                 <MenuItem
                   icon={<Icon icon="pause-16" iconSize={16} />}
                   onClick={handlePauseFeedsSyncing}
-                  text={'Pause bank feeds'}
+                  text={tx('Pause bank feeds')}
                 />
                 <MenuDivider />
               </If>
@@ -350,7 +351,7 @@ function AccountTransactionsActionsBarInner({
                 <MenuItem
                   icon={<Icon icon="play-16" iconSize={16} />}
                   onClick={handleResumeFeedsSyncing}
-                  text={'Resume bank feeds'}
+                  text={tx('Resume bank feeds')}
                 />
                 <MenuDivider />
               </If>
@@ -372,7 +373,7 @@ function AccountTransactionsActionsBarInner({
               <MenuItem
                 icon={<Icon icon="flow-branch" iconSize={16} />}
                 onClick={handleBankRulesClick}
-                text={'Bank rules'}
+                text={tx('Bank rules')}
               />
               <MenuDivider />
               <If condition={isSyncingOwner && isFeedsActive}>
@@ -380,14 +381,14 @@ function AccountTransactionsActionsBarInner({
                   icon={<Icon icon="unlink" iconSize={16} />}
                   intent={Intent.DANGER}
                   onClick={handleDisconnectClick}
-                  text={'Disconnect'}
+                  text={tx('Disconnect')}
                 />
               </If>
               <MenuItem
                 icon={<Icon icon="trash-16" iconSize={16} />}
                 intent={Intent.DANGER}
                 onClick={handleDeleteAccountClick}
-                text={'Delete'}
+                text={tx('Delete')}
               />
             </Menu>
           }

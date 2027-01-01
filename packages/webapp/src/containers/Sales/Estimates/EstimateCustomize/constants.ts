@@ -1,3 +1,4 @@
+import { tx } from '@/lang/locale';
 export const initialValues = {
   templateName: '',
 
@@ -50,57 +51,57 @@ export const initialValues = {
 
 export const fieldsGroups = [
   {
-    label: 'Header',
+    label: tx('Header'),
     fields: [
       {
         labelKey: 'estimateNumberLabel',
         enableKey: 'showEstimateNumber',
-        label: 'Estimate No.',
+        label: tx('Estimate No.'),
       },
       {
         labelKey: 'estimateDateLabel',
         enableKey: 'showEstimateDate',
-        label: 'Issue Date',
+        label: tx('Issue Date'),
       },
       {
         labelKey: 'expirationDateLabel',
         enableKey: 'showExpirationDate',
-        label: 'Expiration Date',
+        label: tx('Expiration Date'),
       },
       {
         enableKey: 'showCustomerAddress',
         labelKey: 'billedToLabel',
-        label: 'Bill To',
+        label: tx('Bill To'),
       },
       {
         enableKey: 'showCompanyAddress',
-        label: 'Billed From',
+        label: tx('Billed From'),
       },
     ],
   },
   {
-    label: 'Totals',
+    label: tx('Totals'),
     fields: [
       {
         labelKey: 'subtotalLabel',
         enableKey: 'showSubtotal',
-        label: 'Subtotal',
+        label: tx('Subtotal'),
       },
-      { labelKey: 'totalLabel', enableKey: 'showTotal', label: 'Total' },
+      { labelKey: 'totalLabel', enableKey: 'showTotal', label: tx('Total') },
     ],
   },
   {
-    label: 'Footer',
+    label: tx('Footer'),
     fields: [
       {
         labelKey: 'termsConditionsLabel',
         enableKey: 'showTermsConditions',
-        label: 'Terms & Conditions',
+        label: tx('Terms & Conditions'),
       },
       {
         labelKey: 'customerNoteLabel',
         enableKey: 'showCustomerNote',
-        label: 'Statement',
+        label: tx('Statement'),
         labelPlaceholder: 'Statement',
       },
     ],

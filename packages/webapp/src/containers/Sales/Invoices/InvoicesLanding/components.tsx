@@ -20,6 +20,7 @@ import {
 } from '@/constants/abilityOption';
 import { CLASSES } from '@/constants/classes';
 import { formattedAmount, safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 export type InvoiceTableRow = NonNullable<
   SaleInvoicesListResponse['data']
@@ -116,7 +117,9 @@ export const handleDeleteErrors = (errors: DeleteError[]) => {
   if (errors.find((e) => e.type === 'CANNOT_DELETE_TRANSACTION_MATCHED')) {
     AppToaster.show({
       intent: Intent.DANGER,
-      message: 'Cannot delete a transaction matched with a bank transaction.',
+      message: tx(
+        'Cannot delete a transaction matched with a bank transaction.',
+      ),
     });
   }
 };
@@ -173,7 +176,7 @@ export function ActionsMenu({
       <Can I={SaleInvoiceAction.Edit} a={AbilitySubject.Invoice}>
         <MenuItem
           icon={<Icon icon={'envelope'} iconSize={16} />}
-          text={'Send Mail'}
+          text={tx('Send Mail')}
           onClick={safeCallback(onSendMail, original)}
         />
       </Can>

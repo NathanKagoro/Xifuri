@@ -1,0 +1,14 @@
+{
+  "sheet_name": "Leja Kuu",
+  "date": "Tarehe",
+  "account_name": "Jina la Akaunti",
+  "transaction_type": "Aina ya Muamala",
+  "transaction_number": "Muamala #",
+  "description": "Maelezo",
+  "credit": "Krediti",
+  "debit": "Debiti",
+  "amount": "Kiasi",
+  "running_balance": "Salio Linaloendelea",
+  "opening_balance": "Salio la Kuanzia",
+  "closing_balance_for": "Salio la mwisho la {accountName}"
+}

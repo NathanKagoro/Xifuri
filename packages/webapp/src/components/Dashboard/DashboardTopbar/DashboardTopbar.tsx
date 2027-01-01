@@ -25,6 +25,7 @@ import { FormattedMessage as T, Icon, Hint, If } from '@/components';
 import DashboardBackLink from '@/components/Dashboard/DashboardBackLink';
 import DashboardBreadcrumbs from '@/components/Dashboard/DashboardBreadcrumbs';
 import DashboardTopbarUser from '@/components/Dashboard/TopbarUser';
+import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import {
@@ -38,6 +39,7 @@ import { QuickNewDropdown } from '@/containers/QuickNewDropdown/QuickNewDropdown
 import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
 import { useNotificationsUnreadCount } from '@/hooks/query/notifications';
 import { useDrawerActions } from '@/hooks/state/dashboard';
+import { tx } from '@/lang/locale';
 
 type DashboardTopbarProps = Pick<
   WithDashboardProps,
@@ -131,6 +133,7 @@ function DashboardTopbar({
           <NavbarGroup>
             <DashboardQuickSearchButton onClick={() => openGlobalSearch()} />
             <QuickNewDropdown />
+            <LanguageSwitch />
             <Tooltip
               content={<T id={'notifications'} />}
               position={Position.BOTTOM}
@@ -170,21 +173,21 @@ function DashboardTopbar({
               content={
                 <Menu>
                   <MenuItem
-                    text={'Documents'}
+                    text={tx('Documents')}
                     onClick={() => window.open(DOCS_BIGCAPITAL_LINK)}
                     labelElement={<Icon icon={'share'} iconSize={16} />}
                   />
                   <MenuItem
-                    text={'Community support'}
+                    text={tx('Community support')}
                     onClick={() => window.open(COMMUNITY_BIGCAPITAL_LINK)}
                     labelElement={<Icon icon={'share'} iconSize={16} />}
                   />
                   <MenuItem
-                    text={'Keyboard shortcuts'}
+                    text={tx('Keyboard shortcuts')}
                     onClick={() => openDialog(DialogsName.KeyboardShortcutForm)}
                   />
                   <MenuDivider />
-                  <MenuItem text={'Share feedback'} />
+                  <MenuItem text={tx('Share feedback')} />
                 </Menu>
               }
             >

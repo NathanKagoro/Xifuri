@@ -9,6 +9,7 @@ import { FCheckbox, FFormGroup, FInputGroup, Group, Stack } from '@/components';
 import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { useDrawerActions } from '@/hooks/state';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 /** Renders the invoice email fields with the organization's available senders. */
 export function InvoiceSendMailFields() {
@@ -27,14 +28,14 @@ export function InvoiceSendMailFields() {
           ccMultiSelectProps={{ items }}
           bccMultiSelectProps={{ items }}
         />
-        <FFormGroup label={'Submit'} name={'subject'}>
+        <FFormGroup label={tx('Submit')} name={'subject'}>
           <FInputGroup name={'subject'} large fastField />
         </FFormGroup>
 
         <SendMailViewMessageField argsOptions={argsOptions} />
 
         <Group>
-          <FCheckbox name={'attachPdf'} label={'Attach PDF'} />
+          <FCheckbox name={'attachPdf'} label={tx('Attach PDF')} />
         </Group>
       </Stack>
 
@@ -68,7 +69,7 @@ function InvoiceSendMailFooter() {
           onClick={handleClose}
           style={{ minWidth: '65px' }}
         >
-          Close
+          {tx('Close')}
         </Button>
 
         <Button
@@ -77,7 +78,7 @@ function InvoiceSendMailFooter() {
           style={{ minWidth: '85px' }}
           type="submit"
         >
-          Send Mail
+          {tx('Send Mail')}
         </Button>
       </Group>
     </Group>

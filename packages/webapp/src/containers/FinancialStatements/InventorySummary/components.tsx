@@ -18,6 +18,7 @@ import {
   useInventorySummaryCsvExport,
   useInventorySummaryXlsxExport,
 } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 /**
  * inventory summary progress loading bar.
@@ -43,8 +44,8 @@ export const InventorySummarySheetExportMenu = () => {
       <Stack spacing={8}>
         <Text>
           {done
-            ? 'The report has been exported successfully.'
-            : 'Exporting the report…'}
+            ? tx('The report has been exported successfully.')
+            : tx('Exporting the report…')}
         </Text>
         <ProgressBar
           className={classNames('toast-progress', {
@@ -87,7 +88,7 @@ export const InventorySummarySheetExportMenu = () => {
   return (
     <Menu>
       <MenuItem
-        text={'XLSX (Microsoft Excel)'}
+        text={tx('XLSX (Microsoft Excel)')}
         onClick={handleXlsxExportBtnClick}
       />
       <MenuItem text={'CSV'} onClick={handleCsvExportBtnClick} />

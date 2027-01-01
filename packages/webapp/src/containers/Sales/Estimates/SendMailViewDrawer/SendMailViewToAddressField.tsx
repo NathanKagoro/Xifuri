@@ -7,6 +7,7 @@ import { useMemo, useState } from 'react';
 import { SendMailViewFormValues } from './_types';
 import { FFormGroup, FMultiSelect, Group, Stack } from '@/components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 const fieldsWrapStyle = css`
   > :not(:first-of-type) .${NS}-input {
@@ -41,7 +42,7 @@ const createNewItemRenderer = (
   return (
     <MenuItem
       icon="add"
-      text={'Now contact address'}
+      text={tx('Now contact address')}
       active={active}
       onClick={handleClick}
     />
@@ -134,12 +135,12 @@ export function SendMailViewToAddressField({
   );
 
   return (
-    <FFormGroup label={'To'} name={'to'} {...formGroupProps}>
+    <FFormGroup label={tx('To')} name={'to'} {...formGroupProps}>
       <Stack spacing={0} className={fieldsWrapStyle}>
         <FMultiSelect
           items={[]}
           name={'to'}
-          placeholder={'To'}
+          placeholder={tx('To')}
           popoverProps={{ minimal: true }}
           tagInputProps={{
             tagProps: { round: true, minimal: true, large: true },
@@ -162,7 +163,7 @@ export function SendMailViewToAddressField({
           <FMultiSelect
             items={[]}
             name={'cc'}
-            placeholder={'Cc'}
+            placeholder={tx('Cc')}
             popoverProps={{ minimal: true }}
             tagInputProps={{
               tagProps: { round: true, minimal: true, large: true },
@@ -185,7 +186,7 @@ export function SendMailViewToAddressField({
           <FMultiSelect
             items={[]}
             name={'bcc'}
-            placeholder={'Bcc'}
+            placeholder={tx('Bcc')}
             popoverProps={{ minimal: true }}
             tagInputProps={{
               tagProps: { round: true, minimal: true, large: true },

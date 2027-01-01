@@ -3,6 +3,7 @@ import React from 'react';
 import { CategorizeTransactionContent } from '../CategorizeTransaction/drawers/CategorizeTransactionDrawer/CategorizeTransactionContent';
 import styles from './CategorizeTransactionTabs.module.scss';
 import { MatchingBankTransaction } from './MatchingTransaction';
+import { tx } from '@/lang/locale';
 
 export function CategorizeTransactionTabs() {
   const defaultSelectedTabId = 'categorize';
@@ -16,12 +17,12 @@ export function CategorizeTransactionTabs() {
     >
       <Tab
         id="categorize"
-        title="Categorize Transaction"
+        title={tx('Categorize Transaction')}
         panel={<CategorizeTransactionContent />}
       />
       <Tab
         id="matching"
-        title="Matching Transaction"
+        title={tx('Matching Transaction')}
         panel={<MatchingBankTransaction />}
       />
     </Tabs>

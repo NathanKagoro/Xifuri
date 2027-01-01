@@ -3,6 +3,7 @@ import React, { lazy } from 'react';
 import type { DialogBaseProps } from '@/components/DialogReduxConnect';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
+import { tx } from '@/lang/locale';
 
 const ExportDialogContent = lazy(() =>
   import('./ExportDialogContent').then((m) => ({
@@ -30,7 +31,7 @@ function ExportDialogRoot({
   return (
     <Dialog
       name={dialogName}
-      title={'Export Data'}
+      title={tx('Export Data')}
       autoFocus={true}
       canEscapeKeyClose={true}
       isOpen={isOpen}

@@ -8,6 +8,7 @@ import { AppToaster, Box, Icon, Stack } from '@/components';
 import { Dropzone, DropzoneProps } from '@/components/Dropzone';
 import { MIME_TYPES } from '@/components/Dropzone/mine-types';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
+import { tx } from '@/lang/locale';
 
 const REJECT_MESSAGES: Record<string, string> = {
   [ErrorCode.FileTooLarge]: 'File is too large.',
@@ -64,7 +65,7 @@ export function ImportDropzoneField({
           errors.forEach((error) => {
             AppToaster.show({
               intent: Intent.DANGER,
-              message: REJECT_MESSAGES[error.code] || 'File is invalid.',
+              message: REJECT_MESSAGES[error.code] || tx('File is invalid.'),
             });
           });
         });
@@ -87,7 +88,7 @@ export function ImportDropzoneField({
           <Stack spacing={6} justify="center" align="center">
             <h4 className={styles.title}>{localValue.name}</h4>
             <Button small minimal intent={Intent.DANGER} onClick={handleRemove}>
-              Remove
+              {tx('Remove')}
             </Button>
           </Stack>
         ) : (
@@ -103,7 +104,7 @@ export function ImportDropzoneField({
           minimal
           outlined
         >
-          {localValue ? 'Replace File' : 'Upload File'}
+          {localValue ? tx('Replace File') : tx('Upload File')}
         </Button>
       </Stack>
     </DropzoneWithChildren>

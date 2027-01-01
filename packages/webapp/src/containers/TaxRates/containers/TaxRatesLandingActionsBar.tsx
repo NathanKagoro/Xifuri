@@ -21,6 +21,7 @@ import {
   withDialogActions,
   WithDialogActionsProps,
 } from '@/containers/Dialog/withDialogActions';
+import { tx } from '@/lang/locale';
 
 /**
  * Tax rates actions bar.
@@ -52,7 +53,7 @@ function TaxRatesActionsBar({
           <Button
             className={Classes.MINIMAL}
             icon={<Icon icon="plus" />}
-            text={'New Tax Rate'}
+            text={tx('New Tax Rate')}
             onClick={onClickNewItem}
           />
         </Can>

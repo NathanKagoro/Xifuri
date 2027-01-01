@@ -7,6 +7,7 @@ import { AppToaster } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { useResumeMainSubscription } from '@/hooks/query/subscription';
+import { tx } from '@/lang/locale';
 
 /** Error shape rejected by the SDK fetcher on failed requests. */
 interface SubscriptionAlertError {
@@ -43,7 +44,7 @@ function ResumeMainSubscriptionAlertInner({
     resumeSubscription()
       .then(() => {
         AppToaster.show({
-          message: 'The subscription has been resumed.',
+          message: tx('The subscription has been resumed.'),
           intent: Intent.SUCCESS,
         });
       })
@@ -56,7 +57,7 @@ function ResumeMainSubscriptionAlertInner({
   return (
     <Alert
       cancelButtonText={intl.get('cancel')}
-      confirmButtonText={'Resume Subscription'}
+      confirmButtonText={tx('Resume Subscription')}
       intent={Intent.DANGER}
       isOpen={isOpen}
       onCancel={handleCancel}
@@ -64,10 +65,14 @@ function ResumeMainSubscriptionAlertInner({
       loading={isLoading}
     >
       <p>
-        <strong>The subscription for this organization will resume.</strong>
+        <strong>
+          {tx('The subscription for this organization will resume.')}
+        </strong>
 
         <p>
-          Are you sure want to resume the subscription of this organization?
+          {tx(
+            'Are you sure want to resume the subscription of this organization?',
+          )}
         </p>
       </p>
     </Alert>

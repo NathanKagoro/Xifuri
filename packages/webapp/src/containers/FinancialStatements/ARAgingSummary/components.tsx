@@ -20,6 +20,7 @@ import {
   useARAgingSheetCsvExport,
   useARAgingSheetXlsxExport,
 } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 export const useARAgingSummaryColumns = () => {
   const { ARAgingSummary } = useARAgingSummaryContext();
@@ -52,8 +53,8 @@ export function ARAgingSummaryExportMenu() {
       <Stack spacing={8}>
         <Text>
           {done
-            ? 'The report has been exported successfully.'
-            : 'Exporting the report…'}
+            ? tx('The report has been exported successfully.')
+            : tx('Exporting the report…')}
         </Text>
         <ProgressBar
           className={classNames('toast-progress', {
@@ -96,7 +97,7 @@ export function ARAgingSummaryExportMenu() {
   return (
     <Menu>
       <MenuItem
-        text={'XLSX (Microsoft Excel)'}
+        text={tx('XLSX (Microsoft Excel)')}
         onClick={handleXlsxExportBtnClick}
       />
       <MenuItem text={'CSV'} onClick={handleCsvExportBtnClick} />

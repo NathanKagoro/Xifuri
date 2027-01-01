@@ -2,6 +2,7 @@ import { useMemo, ComponentType } from 'react';
 import type { Item } from '@bigcapital/sdk-ts';
 import type { SelectOptionProps } from '@blueprintjs-formik/select';
 import { BPSelect, FSelect } from '@/components/Forms';
+import { tx } from '@/lang/locale';
 
 export type ItemRestrictType = 'inventory' | 'non-inventory' | 'service';
 
@@ -50,7 +51,7 @@ function withItemsSelectLogic<C extends ComponentType<any>>(
       valueAccessor: 'id' as const,
       textAccessor: 'name' as const,
       labelAccessor: 'code' as const,
-      placeholder: 'Click to select an item.',
+      placeholder: tx('Click to select an item.'),
       popoverProps: { minimal: true },
       ...rest,
     } as ComponentProps<C>;

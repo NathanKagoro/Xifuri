@@ -1,0 +1,10 @@
+{
+  "date": "Tarehe",
+  "transaction_type": "Aina ya Muamala",
+  "transaction_number": "Na.",
+  "description": "Maelezo",
+  "account_code": "Na. ya Akaunti",
+  "account_name": "Akaunti",
+  "debit": "Debiti",
+  "credit": "Krediti"
+}

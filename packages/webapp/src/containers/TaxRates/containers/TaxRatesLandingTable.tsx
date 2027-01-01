@@ -39,6 +39,7 @@ import {
   useActivateTaxRate,
   useInactivateTaxRate,
 } from '@/hooks/query/tax-rates';
+import { tx } from '@/lang/locale';
 
 const EMPTY_ROWS: TaxRate[] = [];
 
@@ -82,13 +83,13 @@ function TaxRatesDataTable({
     activateTaxRateMutate(taxRate.id)
       .then(() => {
         AppToaster.show({
-          message: 'The tax rate has been activated successfully.',
+          message: tx('The tax rate has been activated successfully.'),
           intent: Intent.SUCCESS,
         });
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });
@@ -98,13 +99,13 @@ function TaxRatesDataTable({
     inactivateTaxRateMutate(taxRate.id)
       .then(() => {
         AppToaster.show({
-          message: 'The tax rate has been inactivated successfully.',
+          message: tx('The tax rate has been inactivated successfully.'),
           intent: Intent.SUCCESS,
         });
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });

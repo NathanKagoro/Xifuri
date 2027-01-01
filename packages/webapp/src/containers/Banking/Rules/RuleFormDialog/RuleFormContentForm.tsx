@@ -44,6 +44,7 @@ import {
   transformToForm,
   transfromToSnakeCase,
 } from '@/utils';
+import { tx } from '@/lang/locale';
 
 // Retrieves the add money in button options.
 const MoneyInOptions = getAddMoneyInOptions();
@@ -116,14 +117,14 @@ function RuleFormContentFormRoot({
       closeDialog(DialogsName.BankRuleForm);
       AppToaster.show({
         intent: Intent.SUCCESS,
-        message: 'The bank rule has been created successfully.',
+        message: tx('The bank rule has been created successfully.'),
       });
     };
     const handleError = (error: unknown) => {
       setSubmitting(false);
       AppToaster.show({
         intent: Intent.DANGER,
-        message: 'Something went wrong!',
+        message: tx('Something went wrong!'),
       });
     };
     if (isEditMode) {
@@ -144,8 +145,8 @@ function RuleFormContentFormRoot({
       <Form>
         <FFormGroup
           name={'name'}
-          label={'Rule Name'}
-          labelInfo={<Tag minimal>Required</Tag>}
+          label={tx('Rule Name')}
+          labelInfo={<Tag minimal>{tx('Required')}</Tag>}
           style={{ maxWidth: 300 }}
           fastField
         >
@@ -158,8 +159,8 @@ function RuleFormContentFormRoot({
 
         <FFormGroup
           name={'applyIfAccountId'}
-          label={'Apply the rule to account'}
-          labelInfo={<Tag minimal>Required</Tag>}
+          label={tx('Apply the rule to account')}
+          labelInfo={<Tag minimal>{tx('Required')}</Tag>}
           style={{ maxWidth: 350 }}
           fastField
         >
@@ -175,21 +176,24 @@ function RuleFormContentFormRoot({
 
         <FFormGroup
           name={'conditionsType'}
-          label={'Categorize the transactions when'}
+          label={tx('Categorize the transactions when')}
           fastField
         >
           <FRadioGroup name={'conditionsType'}>
-            <Radio value={'and'} label={'All the following criteria matches'} />
+            <Radio
+              value={'and'}
+              label={tx('All the following criteria matches')}
+            />
             <Radio
               value={'or'}
-              label={'Any one of the following criteria matches'}
+              label={tx('Any one of the following criteria matches')}
             />
           </FRadioGroup>
         </FFormGroup>
 
         <RuleFormConditions />
         <h3 style={{ fontSize: 14, fontWeight: 600, marginBottom: '0.8rem' }}>
-          Then Assign
+          {tx('Then Assign')}
         </h3>
 
         <RuleAssignCategoryField />
@@ -197,7 +201,7 @@ function RuleFormContentFormRoot({
 
         <FFormGroup
           name={'assignRef'}
-          label={'Reference'}
+          label={tx('Reference')}
           style={{ maxWidth: 300 }}
           fastField
         >
@@ -245,7 +249,7 @@ function RuleFormConditions() {
           <Group key={index} style={{ width: 500 }}>
             <FFormGroup
               name={`conditions[${index}].field`}
-              label={'Field'}
+              label={tx('Field')}
               style={{ marginBottom: 0, flex: '1 0' }}
               fastField
             >
@@ -260,7 +264,7 @@ function RuleFormConditions() {
 
             <FFormGroup
               name={`conditions[${index}].comparator`}
-              label={'Condition'}
+              label={tx('Condition')}
               style={{ marginBottom: 0, flex: '1 0' }}
               fastField
             >
@@ -279,7 +283,7 @@ function RuleFormConditions() {
 
             <FFormGroup
               name={`conditions[${index}].value`}
-              label={'Value'}
+              label={tx('Value')}
               style={{ marginBottom: 0, flex: '1 0 ', width: '40%' }}
               fastField
             >
@@ -301,7 +305,7 @@ function RuleFormConditions() {
         onClick={handleAddConditionBtnClick}
         style={{ marginTop: 8 }}
       >
-        Add Condition
+        {tx('Add Condition')}
       </Button>
     </Box>
   );
@@ -327,7 +331,7 @@ function RuleFormActionsRoot({
   return (
     <Box className={Classes.DIALOG_FOOTER}>
       <Box className={Classes.DIALOG_FOOTER_ACTIONS}>
-        <Button onClick={handleCancelBtnClick}>Cancel</Button>
+        <Button onClick={handleCancelBtnClick}>{tx('Cancel')}</Button>
         <Button
           type="submit"
           intent={Intent.PRIMARY}
@@ -335,7 +339,7 @@ function RuleFormActionsRoot({
           onClick={handleSaveBtnClick}
           style={{ minWidth: 100 }}
         >
-          Save
+          {tx('Save')}
         </Button>
       </Box>
     </Box>
@@ -359,7 +363,7 @@ function RuleApplyIfTransactionTypeField() {
   return (
     <FFormGroup
       name={'applyIfTransactionType'}
-      label={'Apply to transactions are'}
+      label={tx('Apply to transactions are')}
       style={{ maxWidth: 350 }}
       fastField
     >
@@ -399,8 +403,8 @@ function RuleAssignCategoryField() {
   return (
     <FFormGroup
       name={'assignCategory'}
-      label={'Transaction type'}
-      labelInfo={<Tag minimal>Required</Tag>}
+      label={tx('Transaction type')}
+      labelInfo={<Tag minimal>{tx('Required')}</Tag>}
       style={{ maxWidth: 300 }}
       fastField
     >
@@ -430,8 +434,8 @@ function RuleAssignCategoryAccountField() {
   return (
     <FFormGroup
       name={'assignAccountId'}
-      label={'Account category'}
-      labelInfo={<Tag minimal>Required</Tag>}
+      label={tx('Account category')}
+      labelInfo={<Tag minimal>{tx('Required')}</Tag>}
       style={{ maxWidth: 300 }}
       fastField
       // @ts-expect-error shouldUpdateDeps is forwarded to FastField at runtime; FormGroupProps type doesn't expose it

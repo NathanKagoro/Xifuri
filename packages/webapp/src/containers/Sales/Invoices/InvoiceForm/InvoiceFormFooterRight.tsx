@@ -24,6 +24,7 @@ import { Features } from '@/constants';
 import { NS } from '@/constants/classes';
 import { useFeatureCan } from '@/hooks/state';
 import { TaxType } from '@/interfaces/TaxRates';
+import { tx } from '@/lang/locale';
 
 export function InvoiceFormFooterRight() {
   const {
@@ -47,8 +48,8 @@ export function InvoiceFormFooterRight() {
         title={
           <>
             {isSalesTaxFeatureCan && inclusiveExclusiveTax === TaxType.Inclusive
-              ? 'Subtotal (Tax Inclusive)'
-              : 'Subtotal'}
+              ? tx('Subtotal (Tax Inclusive)')
+              : tx('Subtotal')}
           </>
         }
         value={subtotalFormatted}
@@ -69,7 +70,7 @@ export function InvoiceFormFooterRight() {
           />
         ))}
       <TotalLine
-        title={`Total (${currencyCode})`}
+        title={`${tx('Total')} (${currencyCode})`}
         value={totalFormatted}
         borderStyle={TotalLineBorderStyle.SingleDark}
         textStyle={TotalLineTextStyle.Bold}

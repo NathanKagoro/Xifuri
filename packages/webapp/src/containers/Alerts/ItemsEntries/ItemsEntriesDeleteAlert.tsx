@@ -7,6 +7,7 @@ import { FormattedMessage as T } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { saveInvoke } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface ItemsEntriesDeleteAlertProps extends WithAlertActionsProps {
   name: string;
@@ -41,8 +42,9 @@ function ItemsEntriesDeleteAlertInner({
       loading={false}
     >
       <p>
-        Clearing the table lines will delete all quantities and rate were
-        applied to the items, Is this okay?
+        {tx(
+          'Clearing the table lines will delete all quantities and rate were applied to the items, Is this okay?',
+        )}
       </p>
     </Alert>
   );

@@ -9,6 +9,7 @@ import type { ComponentType } from 'react';
 import { AppToaster } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
+import { tx } from '@/lang/locale';
 
 interface AlertLazyFallbackMessageProps {
   amount: number;
@@ -19,7 +20,7 @@ function AlertLazyFallbackMessage({
 }: AlertLazyFallbackMessageProps): React.ReactElement {
   return (
     <React.Fragment>
-      <ToastText>Alert content is loading, just a second.</ToastText>
+      <ToastText>{tx('Alert content is loading, just a second.')}</ToastText>
       <ProgressBar
         className={clsx({
           [Classes.PROGRESS_NO_STRIPES]: amount >= 100,

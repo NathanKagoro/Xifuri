@@ -142,6 +142,23 @@ test('marks an invoice as paid with proof and withheld tax, and opens WhatsApp',
   ).toBeVisible();
   await page.screenshot({ path: '/tmp/history.png' });
 
+  // Rent paid on the spot, with 10% withheld for the TRA.
+  const expense = await post('/expenses', {
+    paymentAccountId: 1000,
+    paymentDate: new Date().toISOString().slice(0, 10),
+    publish: false,
+    categories: [{ index: 1, expenseAccountId: 1021, amount: 1000000 }],
+  });
+  await page.goto(`/expenses/${expense.id}/edit`);
+  await page.getByText('Withhold tax from this payment').click();
+  await page.getByLabel('Rate').first().selectOption('10');
+  await expect(page.getByTestId('bank-amount')).toContainText('900,000');
+  await page
+    .locator('input[name="withholdingPayeeName"]')
+    .fill('Kariakoo Properties');
+  await page.getByRole('button', { name: 'Save', exact: true }).click();
+  await expect(page).toHaveURL(/\/expenses$/);
+
   // The report lists the withheld tax.
   await page.goto('/financial-reports/withholding-tax');
   const group = page.getByTestId('withholding-customers');
@@ -149,5 +166,8 @@ test('marks an invoice as paid with proof and withheld tax, and opens WhatsApp',
   await expect(group).toContainText('123-456-789');
   await expect(group).toContainText('50,000');
   await expect(group).toContainText('60,000');
+  await expect(page.getByTestId('withholding-suppliers')).toContainText(
+    /Kariakoo Properties[\s\S]*100,000/,
+  );
   await page.screenshot({ path: '/tmp/wht-report.png' });
 });

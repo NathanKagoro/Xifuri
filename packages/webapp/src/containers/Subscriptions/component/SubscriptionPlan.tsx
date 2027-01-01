@@ -1,6 +1,7 @@
 import { ButtonProps } from '@blueprintjs/core';
 import type { SubscriptionPlansResponse } from '@bigcapital/sdk-ts';
 import { PricingPlan } from '@/components/PricingPlan/PricingPlan';
+import { tx } from '@/lang/locale';
 
 export type SubscriptionPlansPeriod = 'monthly' | 'annually';
 export type SubscriptionPlanGroup = SubscriptionPlansResponse['plans'][number];
@@ -51,7 +52,7 @@ export function SubscriptionPlan({
   return (
     <PricingPlan featured={plan.featured}>
       {plan.featured && (
-        <PricingPlan.Featured>Most Popular</PricingPlan.Featured>
+        <PricingPlan.Featured>{tx('Most Popular')}</PricingPlan.Featured>
       )}
       <PricingPlan.Header label={plan.name} description={plan.description} />
 
@@ -64,7 +65,9 @@ export function SubscriptionPlan({
         disabled={isCurrentPlan || !price}
         {...subscribeButtonProps}
       >
-        {isCurrentPlan ? 'Current plan' : subscribeButtonLabel || 'Subscribe'}
+        {isCurrentPlan
+          ? tx('Current plan')
+          : subscribeButtonLabel || tx('Subscribe')}
       </PricingPlan.BuyButton>
 
       <PricingPlan.Features>

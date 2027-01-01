@@ -21,6 +21,7 @@ import {
   pickPaperTemplateProps,
 } from '@/containers/ElementCustomize/paperTemplatePreview';
 import { useDrawerActions } from '@/hooks/state';
+import { tx } from '@/lang/locale';
 
 export function EstimateCustomizeContent() {
   const { payload, name } = useDrawerContext();
@@ -54,13 +55,13 @@ function EstimateCustomizeFormContent() {
         </Box>
       </ElementCustomize.PaperTemplate>
 
-      <ElementCustomize.FieldsTab id={'general'} label={'General'}>
+      <ElementCustomize.FieldsTab id={'general'} label={tx('General')}>
         <EstimateCustomizeGeneralField />
       </ElementCustomize.FieldsTab>
 
       <ElementCustomize.FieldsTab
         id={'content'}
-        label={'Content'}
+        label={tx('Content')}
         tabProps={{ disabled: !isTemplateNameFilled }}
       >
         <EstimateCustomizeContentFields />

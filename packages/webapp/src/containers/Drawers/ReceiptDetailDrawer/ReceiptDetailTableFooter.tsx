@@ -8,6 +8,7 @@ import {
   TotalLineBorderStyle,
   TotalLineTextStyle,
 } from '@/components';
+import { tx } from '@/lang/locale';
 
 /**
  * Receipts read-only details table footer.
@@ -30,8 +31,8 @@ export function ReceiptDetailTableFooter() {
           <TotalLine
             title={
               receipt.discountPercentageFormatted
-                ? `Discount [${receipt.discountPercentageFormatted}]`
-                : 'Discount'
+                ? `${tx('Discount')} [${receipt.discountPercentageFormatted}]`
+                : tx('Discount')
             }
             value={receipt.discountAmountFormatted}
             textStyle={TotalLineTextStyle.Regular}
@@ -39,7 +40,7 @@ export function ReceiptDetailTableFooter() {
         )}
         {receipt.adjustmentFormatted && (
           <TotalLine
-            title={'Adjustment'}
+            title={tx('Adjustment')}
             value={receipt.adjustmentFormatted}
             textStyle={TotalLineTextStyle.Regular}
           />

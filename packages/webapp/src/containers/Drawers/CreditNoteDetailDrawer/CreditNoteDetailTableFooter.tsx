@@ -7,6 +7,7 @@ import {
   TotalLineBorderStyle,
   TotalLineTextStyle,
 } from '@/components';
+import { tx } from '@/lang/locale';
 
 /**
  * Credit note details panel footer.
@@ -26,15 +27,15 @@ export function CreditNoteDetailTableFooter() {
           <TotalLine
             title={
               creditNote?.discountPercentageFormatted
-                ? `Discount [${creditNote.discountPercentageFormatted}]`
-                : 'Discount'
+                ? `${tx('Discount')} [${creditNote.discountPercentageFormatted}]`
+                : tx('Discount')
             }
             value={creditNote?.discountAmountFormatted}
           />
         )}
         {creditNote?.adjustmentFormatted && (
           <TotalLine
-            title={'Adjustment'}
+            title={tx('Adjustment')}
             value={creditNote.adjustmentFormatted}
           />
         )}

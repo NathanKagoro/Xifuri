@@ -19,6 +19,7 @@ import {
   useAPAgingSheetCsvExport,
   useAPAgingSheetXlsxExport,
 } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 export const useAPAgingSummaryColumns = () => {
   const { APAgingSummary } = useAPAgingSummaryContext();
@@ -48,8 +49,8 @@ export function APAgingSummaryExportMenu() {
       <Stack spacing={8}>
         <Text>
           {done
-            ? 'The report has been exported successfully.'
-            : 'Exporting the report…'}
+            ? tx('The report has been exported successfully.')
+            : tx('Exporting the report…')}
         </Text>
         <ProgressBar
           className={classNames('toast-progress', {
@@ -92,7 +93,7 @@ export function APAgingSummaryExportMenu() {
   return (
     <Menu>
       <MenuItem
-        text={'XLSX (Microsoft Excel)'}
+        text={tx('XLSX (Microsoft Excel)')}
         onClick={handleXlsxExportBtnClick}
       />
       <MenuItem text={'CSV'} onClick={handleCsvExportBtnClick} />

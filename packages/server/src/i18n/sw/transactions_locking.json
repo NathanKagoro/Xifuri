@@ -1,0 +1,9 @@
+{
+  "module.sales.label": "Mauzo",
+  "module.purchases.label": "Manunuzi",
+  "module.financial.label": "Uhasibu",
+  "module.all_transactions": "Miamala yote",
+  "module.sales.desc": "Ankara za mauzo, risiti, hati za krediti, malipo ya wateja na salio la kuanzia la wateja.",
+  "module.purchases.desc": "Ankara za manunuzi, malipo ya wasambazaji, krediti za wasambazaji na salio la kuanzia la wasambazaji.",
+  "module.financial.desc": "Majarida, matumizi na marekebisho ya stoo."
+}

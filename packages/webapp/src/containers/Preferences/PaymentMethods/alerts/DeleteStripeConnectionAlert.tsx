@@ -7,6 +7,7 @@ import { AppToaster, FormattedMessage as T } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { useDeletePaymentMethod } from '@/hooks/query/payment-services';
+import { tx } from '@/lang/locale';
 
 interface DeleteStripeConnectionAlertProps {
   name: string;
@@ -43,7 +44,7 @@ function DeleteStripeAccountAlert({
     deletePaymentMethod({ paymentMethodId: Number(paymentMethodId) })
       .then(() => {
         AppToaster.show({
-          message: 'The Stripe payment account has been deleted.',
+          message: tx('The Stripe payment account has been deleted.'),
           intent: Intent.SUCCESS,
         });
         closeAlert(name);
@@ -51,7 +52,7 @@ function DeleteStripeAccountAlert({
       .catch(() => {
         closeAlert(name);
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           // Preserved latent bug: original code uses SUCCESS for an error toast.
           intent: Intent.SUCCESS,
         });
@@ -63,14 +64,14 @@ function DeleteStripeAccountAlert({
       // @ts-expect-error — BlueprintJS types cancelButtonText as string but
       // rendering a FormattedMessage element works at runtime.
       cancelButtonText={<T id={'cancel'} />}
-      confirmButtonText={'Delete Account'}
+      confirmButtonText={tx('Delete Account')}
       intent={Intent.DANGER}
       isOpen={isOpen}
       onCancel={handleCancelOpenBill}
       onConfirm={handleConfirmBillOpen}
       loading={isPending}
     >
-      <p>Are you sure want to delete your Stripe account connection?</p>
+      <p>{tx('Are you sure want to delete your Stripe account connection?')}</p>
     </Alert>
   );
 }

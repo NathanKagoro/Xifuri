@@ -3,6 +3,7 @@ import React from 'react';
 import type { UncategorizedTransactionRow } from './hooks';
 import { Icon } from '@/components';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface ActionsMenuProps {
   row: { original: UncategorizedTransactionRow };
@@ -20,12 +21,12 @@ export function ActionsMenu({
     <Menu>
       <MenuItem
         icon={<Icon icon="reader-18" />}
-        text={'Categorize'}
+        text={tx('Categorize')}
         onClick={safeCallback(onCategorize, original)}
       />
       <MenuDivider />
       <MenuItem
-        text={'Exclude'}
+        text={tx('Exclude')}
         onClick={safeCallback(onExclude, original)}
         icon={<Icon icon="disable" iconSize={16} />}
       />

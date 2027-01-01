@@ -16,6 +16,7 @@ import {
   withDrawerActions,
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
+import { tx } from '@/lang/locale';
 
 export interface DrawerHeaderContentProps {
   /** Accepted for convenience; the active drawer name is read from context. */
@@ -56,7 +57,7 @@ function DrawerHeaderContentRoot(props: DrawerHeaderContentInnerProps) {
       </H4>
 
       <Button
-        aria-label="Close"
+        aria-label={tx('Close')}
         className={Classes.DIALOG_CLOSE_BUTTON}
         icon={<Icon icon="small-cross" size={IconSize.LARGE} />}
         minimal={true}

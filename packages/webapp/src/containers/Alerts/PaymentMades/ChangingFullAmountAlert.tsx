@@ -6,6 +6,7 @@ import type { WithAlertActionsProps } from '@/containers/Alert/withAlertActions'
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { saveInvoke } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface ChangingFullAmountAlertPayload {
   // Empty payload — alert reads no payload field.
@@ -48,8 +49,9 @@ function ChangingFullAmountAlertInner({
       onConfirm={handleConfirm}
     >
       <p>
-        Changing full amount will change all credit and payment were applied, Is
-        this okay?
+        {tx(
+          'Changing full amount will change all credit and payment were applied, Is this okay?',
+        )}
       </p>
     </Alert>
   );

@@ -9,6 +9,7 @@ import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { useUpdatePaymentMethod } from '@/hooks/query/payment-services';
 import { useDrawerActions } from '@/hooks/state';
 import { transformToForm } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface StripeIntegrationFormValues {
   bankAccountId: string;
@@ -47,7 +48,7 @@ export function StripeIntegrationEditForm({
   ) => {
     if (!paymentMethodId) {
       AppToaster.show({
-        message: 'Payment method ID is missing.',
+        message: tx('Payment method ID is missing.'),
         intent: Intent.DANGER,
       });
       return;
@@ -62,7 +63,7 @@ export function StripeIntegrationEditForm({
     })
       .then(() => {
         AppToaster.show({
-          message: 'The Stripe settings have been updated.',
+          message: tx('The Stripe settings have been updated.'),
           intent: Intent.SUCCESS,
         });
         setSubmitting(false);
@@ -71,7 +72,7 @@ export function StripeIntegrationEditForm({
       .catch(() => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });

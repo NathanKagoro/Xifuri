@@ -15,6 +15,7 @@ import {
   Alert,
   AlertDesc,
 } from '@/components';
+import { tx } from '@/lang/locale';
 
 /**
  * Transactions locking header.
@@ -39,8 +40,8 @@ export function TransactionsLockingHeader() {
       AppToaster.show({
         message: (
           <span>
-            You should unlock <Join items={modulesStrong} sep={', '} /> modules
-            first, than you can lock all transactions at once.
+            {tx('You should unlock')} <Join items={modulesStrong} sep={', '} />{' '}
+            {tx('modules first, than you can lock all transactions at once.')}
           </span>
         ),
         intent: Intent.DANGER,

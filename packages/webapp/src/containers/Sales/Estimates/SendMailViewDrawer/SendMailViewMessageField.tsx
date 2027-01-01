@@ -7,6 +7,7 @@ import { useCallback, useRef } from 'react';
 import { InvoiceSendMailFormValues } from '../../Invoices/InvoiceSendMailDrawer/_types';
 import { FFormGroup, FSelect, FTextArea, Group, Stack } from '@/components';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 interface SendMailViewMessageFieldProps {
   argsOptions?: Array<SelectOptionProps>;
@@ -56,7 +57,7 @@ export function SendMailViewMessageField({
   };
 
   return (
-    <FFormGroup label={'Message'} name={'message'} {...formGroupProps}>
+    <FFormGroup label={tx('Message')} name={'message'} {...formGroupProps}>
       <Stack spacing={0}>
         <Group
           border={`1px solid ${isDarkmode ? 'rgba(255, 255, 255, 0.2)' : '#ced4da'}`}
@@ -81,7 +82,7 @@ export function SendMailViewMessageField({
                 minimal
                 rightIcon={<Icon icon={'caret-down'} color={'#8F99A8'} />}
               >
-                Insert Variable
+                {tx('Insert Variable')}
               </Button>
             )}
             fill={false}

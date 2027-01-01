@@ -7,6 +7,7 @@ import { useSharePaymentLink } from './SharePaymentLinkProvider';
 import { AppToaster } from '@/components';
 import { useDialogContext } from '@/components/Dialog/DialogProvider';
 import { useCreatePaymentLink } from '@/hooks/query/payment-link';
+import { tx } from '@/lang/locale';
 
 interface SharePaymentLinkFormProps {
   children: React.ReactNode;
@@ -54,7 +55,7 @@ export const SharePaymentLinkForm = ({
       .catch(() => {
         setSubmitting(false);
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });

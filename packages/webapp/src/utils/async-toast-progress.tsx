@@ -8,6 +8,7 @@ import {
 import clsx from 'classnames';
 import { isUndefined } from 'lodash';
 import { AppToaster } from '@/components';
+import { tx } from '@/lang/locale';
 
 interface AsyncToastProgress {
   renderProgressProps?: (amount: number) => ToastProps;
@@ -30,7 +31,7 @@ export function asyncToastProgress({
       message: (
         <>
           <Text style={{ fontSize: 12, marginBottom: 6 }}>
-            Preparing the document.
+            {tx('Preparing the document.')}
           </Text>
           <ProgressBar
             className={clsx({

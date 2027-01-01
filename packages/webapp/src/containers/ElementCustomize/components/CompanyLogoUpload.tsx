@@ -7,6 +7,7 @@ import { Icon, Stack } from '@/components';
 import { Dropzone, DropzoneProps } from '@/components/Dropzone';
 import { MIME_TYPES } from '@/components/Dropzone/mine-types';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
+import { tx } from '@/lang/locale';
 
 const DropzoneWithChildren = Dropzone as unknown as ComponentType<
   PropsWithChildren<DropzoneProps> & {
@@ -105,7 +106,7 @@ export function CompanyLogoUpload({
             outlined
             small
           >
-            {'Upload File'}
+            {tx('Upload File')}
           </Button>
         </Stack>
       )}

@@ -6,6 +6,7 @@ import { PaymentReceivedSendMailFields } from './PaymentReceivedMailFields';
 import { PaymentReceivedSendMailForm } from './PaymentReceivedMailForm';
 import { PaymentReceivedSendMailPreview } from './PaymentReceivedMailPreviewTabs';
 import { Stack } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function PaymentReceivedSendMailContent() {
   return (
@@ -13,7 +14,7 @@ export function PaymentReceivedSendMailContent() {
       <PaymentReceivedSendMailBoot>
         <PaymentReceivedSendMailForm>
           <SendMailViewLayout
-            header={<SendMailViewHeader label={'Send Payment Mail'} />}
+            header={<SendMailViewHeader label={tx('Send Payment Mail')} />}
             fields={<PaymentReceivedSendMailFields />}
             preview={<PaymentReceivedSendMailPreview />}
           />

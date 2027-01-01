@@ -79,7 +79,9 @@ export class AccountTransformer extends Transformer {
    * Translates the account type label for the current locale.
    */
   protected accountTypeLabel = (account: Account): string => {
-    return this.context.i18n.t(account.accountTypeLabel);
+    return this.context.i18n.t(`account.type.${account.accountType}`, {
+      defaultValue: account.accountTypeLabel,
+    });
   };
 
   /**

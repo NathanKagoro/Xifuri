@@ -4,6 +4,7 @@ import { openPendingTab, redirectPendingTab } from './_utils';
 import { useBillingPageBoot } from './BillingPageBoot';
 import { AppToaster } from '@/components';
 import { useCreateSubscriptionCheckoutSession } from '@/hooks/query/subscription';
+import { tx } from '@/lang/locale';
 
 /**
  * Starts a Stripe Checkout session for the Go monthly plan.
@@ -31,7 +32,7 @@ export function useUpgradeToGoCheckout() {
       .catch(() => {
         checkoutTab?.close();
         AppToaster.show({
-          message: 'Unable to start the checkout. Please try again.',
+          message: tx('Unable to start the checkout. Please try again.'),
           intent: Intent.DANGER,
         });
       });

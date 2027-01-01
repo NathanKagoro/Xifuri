@@ -12,6 +12,7 @@ import type { GeneralFormValues } from './types';
 import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
 import { AppToaster } from '@/components';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
+import { changeLocale } from '@/lang/locale';
 import { transformToForm } from '@/utils';
 
 const defaultValues: GeneralFormValues = {
@@ -71,7 +72,7 @@ function GeneralFormPageInner({
 
       // Reboot the application if the application's language is mutated.
       if (organization?.metadata?.language !== values.language) {
-        window.location.reload();
+        changeLocale(values.language);
       }
     };
     // Handle request error.

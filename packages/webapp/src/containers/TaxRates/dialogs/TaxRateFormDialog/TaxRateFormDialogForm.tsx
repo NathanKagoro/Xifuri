@@ -28,6 +28,7 @@ import {
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
 import { useCreateTaxRate, useEditTaxRate } from '@/hooks/query/tax-rates';
+import { tx } from '@/lang/locale';
 
 interface TaxRateFormDialogFormProps
   extends Pick<WithDialogActionsProps, 'closeDialog'>,
@@ -82,7 +83,7 @@ function TaxRateFormDialogFormInner({
     const handleSuccess = () => {
       closeDialog(dialogName);
       AppToaster.show({
-        message: 'The tax rate has been created successfully.',
+        message: tx('The tax rate has been created successfully.'),
         intent: Intent.SUCCESS,
       });
     };

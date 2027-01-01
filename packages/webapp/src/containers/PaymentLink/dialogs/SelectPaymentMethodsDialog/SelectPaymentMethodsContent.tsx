@@ -14,6 +14,7 @@ import { NS } from '@/constants/classes';
 import { DialogsName } from '@/constants/dialogs';
 import { useDialogActions } from '@/hooks/state';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
+import { tx } from '@/lang/locale';
 
 export function SelectPaymentMethodsContent() {
   const { closeDialog } = useDialogActions();
@@ -27,22 +28,22 @@ export function SelectPaymentMethodsContent() {
         <DialogBody>
           <Stack spacing={12}>
             <PaymentMethodSelect
-              label={'Card (Including Apple Pay, Google Pay and Link)'}
+              label={tx('Card (Including Apple Pay, Google Pay and Link)')}
             />
             <PaymentMethodSelect
-              label={'Card (Including Apple Pay, Google Pay and Link)'}
+              label={tx('Card (Including Apple Pay, Google Pay and Link)')}
             />
             <PaymentMethodSelect
-              label={'Card (Including Apple Pay, Google Pay and Link)'}
+              label={tx('Card (Including Apple Pay, Google Pay and Link)')}
             />
             <PaymentMethodSelect
-              label={'Card (Including Apple Pay, Google Pay and Link)'}
+              label={tx('Card (Including Apple Pay, Google Pay and Link)')}
             />
             <PaymentMethodSelect
-              label={'Card (Including Apple Pay, Google Pay and Link)'}
+              label={tx('Card (Including Apple Pay, Google Pay and Link)')}
             />
             <PaymentMethodSelect
-              label={'Card (Including Apple Pay, Google Pay and Link)'}
+              label={tx('Card (Including Apple Pay, Google Pay and Link)')}
             />
           </Stack>
         </DialogBody>
@@ -50,8 +51,8 @@ export function SelectPaymentMethodsContent() {
         <DialogFooter
           actions={
             <>
-              <Button onClick={handleCancelBtnClick}>Cancel</Button>
-              <Button intent={Intent.PRIMARY}>Submit</Button>
+              <Button onClick={handleCancelBtnClick}>{tx('Cancel')}</Button>
+              <Button intent={Intent.PRIMARY}>{tx('Submit')}</Button>
             </>
           }
         ></DialogFooter>

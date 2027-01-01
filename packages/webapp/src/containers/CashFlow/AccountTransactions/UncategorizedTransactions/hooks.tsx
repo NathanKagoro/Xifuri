@@ -21,6 +21,7 @@ import {
   useIsTransactionToCategorizeSelected,
   useRemoveTransactionsToCategorizeSelected,
 } from '@/hooks/state/banking';
+import { tx } from '@/lang/locale';
 
 /**
  * `UncategorizedTransactionResponse` SDK type is loosely defined (OpenAPI
@@ -63,7 +64,7 @@ function statusAccessor(transaction: UncategorizedTransactionRow) {
     >
       <Box>
         <Tag intent={Intent.SUCCESS} interactive>
-          Recognized
+          {tx('Recognized')}
         </Tag>
       </Box>
     </Tooltip>

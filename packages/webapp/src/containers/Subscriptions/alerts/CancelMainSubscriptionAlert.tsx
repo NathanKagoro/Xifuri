@@ -7,6 +7,7 @@ import { AppToaster } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { useCancelMainSubscription } from '@/hooks/query/subscription';
+import { tx } from '@/lang/locale';
 
 /** Error shape rejected by the SDK fetcher on failed requests. */
 interface SubscriptionAlertError {
@@ -43,7 +44,7 @@ function CancelMainSubscriptionAlertInner({
     cancelSubscription()
       .then(() => {
         AppToaster.show({
-          message: 'The subscription has been canceled.',
+          message: tx('The subscription has been canceled.'),
           intent: Intent.SUCCESS,
         });
       })
@@ -56,7 +57,7 @@ function CancelMainSubscriptionAlertInner({
   return (
     <Alert
       cancelButtonText={intl.get('cancel')}
-      confirmButtonText={'Cancel Subscription'}
+      confirmButtonText={tx('Cancel Subscription')}
       intent={Intent.DANGER}
       isOpen={isOpen}
       onCancel={handleCancel}
@@ -65,15 +66,16 @@ function CancelMainSubscriptionAlertInner({
     >
       <p>
         <strong>
-          The subscription for this organization will end at the current billing
-          period.
+          {tx(
+            'The subscription for this organization will end at the current billing period.',
+          )}
         </strong>
       </p>
 
       <p>
-        You can resume the subscription at any time before it expires. Once it
-        ends, write access to the organization will be blocked until you
-        subscribe again.
+        {tx(
+          'You can resume the subscription at any time before it expires. Once it ends, write access to the organization will be blocked until you subscribe again.',
+        )}
       </p>
     </Alert>
   );

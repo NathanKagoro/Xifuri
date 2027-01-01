@@ -1,0 +1,22 @@
+{
+  "field.profile_name": "Jina la Wasifu",
+  "field.customer": "Mteja",
+  "field.reference_no": "Na. ya Rejea",
+  "field.frequency": "Marudio",
+  "field.frequency.day": "Siku",
+  "field.frequency.week": "Wiki",
+  "field.frequency.month": "Mwezi",
+  "field.frequency.year": "Mwaka",
+  "field.repeat_interval": "Rudia Kila",
+  "field.start_date": "Tarehe ya Ankara ya Kwanza",
+  "field.end_date": "Tarehe ya Mwisho",
+  "field.max_occurrences": "Idadi ya Juu ya Marudio",
+  "field.next_invoice_date": "Ankara Inayofuata",
+  "field.last_invoice_date": "Ankara ya Mwisho",
+  "field.status": "Hali",
+  "field.status.active": "Inatumika",
+  "field.status.paused": "Imesitishwa",
+  "field.status.completed": "Imekamilika",
+  "field.created_at": "Tarehe ya Kuundwa",
+  "field.amount": "Kiasi"
+}

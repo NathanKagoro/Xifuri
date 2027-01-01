@@ -8,6 +8,7 @@ import { getPaginationRowRange } from './paginationRowRange';
 import { Icon, FormattedMessage as T } from '@/components';
 import { NS } from '@/constants/classes';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 const StyledButtonGroup = styled(ButtonGroup)`
   .${NS}-button {
@@ -297,7 +298,7 @@ export function Pagination({
 
       <x.div display="flex" alignItems="center" ml="auto">
         <x.div display="none">
-          Go to
+          {tx('Go to')}
           <StyledHTMLSelect
             minimal={true}
             options={range(1, state.totalPages + 1)}

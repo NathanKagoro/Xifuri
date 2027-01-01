@@ -24,6 +24,7 @@ import {
 } from '@/containers/BrandingTemplates/BrandingTemplatesSelectFields';
 import { useDrawerActions } from '@/hooks/state';
 import { MoreIcon } from '@/icons/More';
+import { tx } from '@/lang/locale';
 
 type ReactClickHandler = React.MouseEventHandler<HTMLElement>;
 
@@ -217,7 +218,7 @@ export function ReceiptFormFloatingActions() {
         {/* ----------- Branding Template Select ----------- */}
         <BrandingThemeFormGroup
           name={'pdfTemplateId'}
-          label={'Branding'}
+          label={tx('Branding')}
           inline
           fastField
           style={{ marginLeft: 20 }}
@@ -226,7 +227,7 @@ export function ReceiptFormFloatingActions() {
             name={'pdfTemplateId'}
             items={brandingTemplatesOptions}
             input={() => (
-              <BrandingThemeSelectButton text={'Brand Theme'} minimal />
+              <BrandingThemeSelectButton text={tx('Brand Theme')} minimal />
             )}
             filterable={false}
             popoverProps={{ minimal: true }}
@@ -244,7 +245,7 @@ export function ReceiptFormFloatingActions() {
           content={
             <Menu>
               <MenuItem
-                text={'Customize Templates'}
+                text={tx('Customize Templates')}
                 onClick={handleCustomizeBtnClick}
               />
             </Menu>

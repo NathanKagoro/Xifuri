@@ -6,11 +6,12 @@ import { FFormGroup, Group, Stack } from '@/components';
 import { FColorInput } from '@/components/Forms/FColorInput';
 import { CompanyLogoUpload } from '@/containers/ElementCustomize/components/CompanyLogoUpload';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 export function PreferencesBrandingFormContent() {
   return (
     <Stack style={{ flex: '1' }} spacing={10}>
-      <FFormGroup name={'companyLogo'} label={'Company Logo'}>
+      <FFormGroup name={'companyLogo'} label={tx('Company Logo')}>
         <Group spacing={15} align={'left'}>
           <BrandingCompanyLogoUpload />
           <BrandingCompanyLogoDesc />
@@ -19,10 +20,10 @@ export function PreferencesBrandingFormContent() {
 
       <FFormGroup
         name={'primaryColor'}
-        label={'Primary Color'}
-        helperText={
-          'Note: These preferences will be applied across PDF and mail templates, including the customer payment page.'
-        }
+        label={tx('Primary Color')}
+        helperText={tx(
+          'Note: These preferences will be applied across PDF and mail templates, including the customer payment page.',
+        )}
       >
         <FColorInput name={'primaryColor'} />
       </FFormGroup>
@@ -42,7 +43,7 @@ export function PreferencesBrandingFormFooter() {
       }}
     >
       <Button intent={Intent.PRIMARY} type={'submit'} loading={isSubmitting}>
-        Submit
+        {tx('Submit')}
       </Button>
     </Group>
   );
@@ -73,11 +74,14 @@ function BrandingCompanyLogoDesc() {
   return (
     <Stack spacing={10} style={{ fontSize: 12, paddingTop: 12, flex: 1 }}>
       <Text className={Classes.TEXT_MUTED}>
-        This logo will be displayed in transaction PDFs and email notifications.
+        {tx(
+          'This logo will be displayed in transaction PDFs and email notifications.',
+        )}
       </Text>
       <Text className={Classes.TEXT_MUTED}>
-        Preferred Image Dimensions: 240 × 240 pixels @ 72 DPI Maximum File Size:
-        1MB
+        {tx(
+          'Preferred Image Dimensions: 240 × 240 pixels @ 72 DPI Maximum File Size: 1MB',
+        )}
       </Text>
     </Stack>
   );

@@ -1,0 +1,14 @@
+{
+  "customer_name": "Jina la mteja",
+  "vendor_name": "Jina la msambazaji",
+  "account_name": "Jina la Akaunti",
+  "reference_type": "Aina ya Rejea",
+  "transaction_type": "Aina ya Muamala",
+  "credit": "Krediti",
+  "debit": "Debiti",
+  "running_balance": "Salio Linaloendelea",
+  "customers_sheet_name": "Miamala kwa Mteja",
+  "vendors_sheet_name": "Miamala kwa Msambazaji",
+  "opening_balance": "Salio la kuanzia",
+  "closing_balance": "Salio la mwisho"
+}

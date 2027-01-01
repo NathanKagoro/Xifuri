@@ -11,6 +11,7 @@ import {
   Icon,
 } from '@/components';
 import { useDateInputFormatter } from '@/hooks';
+import { tx } from '@/lang/locale';
 
 export function CategorizeTransactionOtherExpense() {
   const { accounts } = useCategorizeTransactionBoot();
@@ -21,7 +22,7 @@ export function CategorizeTransactionOtherExpense() {
   }
   return (
     <>
-      <FFormGroup name={'date'} label={'Date'} fastField inline>
+      <FFormGroup name={'date'} label={tx('Date')} fastField inline>
         <FDateInput
           name={'date'}
           popoverProps={{ position: Position.BOTTOM, minimal: true }}
@@ -32,7 +33,7 @@ export function CategorizeTransactionOtherExpense() {
 
       <FFormGroup
         name={'debitAccountId'}
-        label={'Payment Account'}
+        label={tx('Payment Account')}
         fastField={true}
         inline
       >
@@ -48,7 +49,7 @@ export function CategorizeTransactionOtherExpense() {
 
       <FFormGroup
         name={'creditAccountId'}
-        label={'Expense Account'}
+        label={tx('Expense Account')}
         fastField={true}
         inline
       >
@@ -62,11 +63,21 @@ export function CategorizeTransactionOtherExpense() {
         />
       </FFormGroup>
 
-      <FFormGroup name={'referenceNo'} label={'Reference No.'} fastField inline>
+      <FFormGroup
+        name={'referenceNo'}
+        label={tx('Reference No.')}
+        fastField
+        inline
+      >
         <FInputGroup name={'referenceNo'} fill />
       </FFormGroup>
 
-      <FFormGroup name={'description'} label={'Description'} fastField inline>
+      <FFormGroup
+        name={'description'}
+        label={tx('Description')}
+        fastField
+        inline
+      >
         <FTextArea
           name={'description'}
           autoResize={true}

@@ -3,6 +3,7 @@ import { AbilitySubject, PreferencesAbility } from './abilityOption';
 import type { PreferencesMenuItem } from './types';
 import { FormattedMessage as T } from '@/components';
 import { Features } from '@/constants/features';
+import { tx } from '@/lang/locale';
 
 export const PreferencesMenu: PreferencesMenuItem[] = [
   {
@@ -11,7 +12,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     href: '/preferences/general',
   },
   {
-    text: 'Branding',
+    text: tx('Branding'),
     disabled: false,
     href: '/preferences/branding',
   },
@@ -24,7 +25,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     },
   },
   {
-    text: 'Billing',
+    text: tx('Billing'),
     href: '/preferences/billing',
     cloudOnly: true,
   },
@@ -37,7 +38,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     href: '/preferences/security',
   },
   {
-    text: 'Payment Methods',
+    text: tx('Payment Methods'),
     href: '/preferences/payment-methods',
   },
   {
@@ -94,7 +95,7 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
   //   href: '/preferences/integrations'
   // },
   {
-    text: 'API Keys',
+    text: tx('API Keys'),
     disabled: false,
     href: '/preferences/api-keys',
   },

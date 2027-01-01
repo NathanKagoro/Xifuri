@@ -9,6 +9,7 @@ import {
 import type { WithDashboardActionsProps } from '@/containers/Dashboard/withDashboardActions';
 import { Stack } from '@/components';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
+import { tx } from '@/lang/locale';
 
 type PreferencesBrandingPageRootProps = Pick<
   WithDashboardActionsProps,
@@ -19,7 +20,7 @@ function PreferencesBrandingPageRoot({
   changePreferencesPageTitle,
 }: PreferencesBrandingPageRootProps) {
   useEffect(() => {
-    changePreferencesPageTitle('Branding');
+    changePreferencesPageTitle(tx('Branding'));
   }, [changePreferencesPageTitle]);
 
   return (

@@ -1,0 +1,17 @@
+{
+  "sheet_name": "Maelezo ya Matumizi",
+  "date": "Tarehe",
+  "transactionType": "Aina ya Muamala",
+  "transactionNumber": "Namba ya Muamala",
+  "referenceNumber": "Rejea #",
+  "category": "Kundi",
+  "paidThrough": "Imelipwa Kupitia",
+  "amount": "Kiasi",
+  "total": "Jumla",
+  "all_dates": "Tarehe zote",
+  "date_range": "Kuanzia {fromDate} hadi {toDate}",
+  "from_date": "Kuanzia {fromDate}",
+  "to_date": "Hadi {toDate}",
+  "invalid_range": "Tarehe ya mwisho lazima iwe sawa au baada ya tarehe ya kuanzia.",
+  "filename": "expense-details"
+}

@@ -6,6 +6,7 @@ import {
   withDialogActions,
   WithDialogActionsProps,
 } from '@/containers/Dialog/withDialogActions';
+import { tx } from '@/lang/locale';
 
 function TaxRateFormDialogFormFooterRoot({
   closeDialog,
@@ -24,7 +25,7 @@ function TaxRateFormDialogFormFooterRoot({
           onClick={handleClose}
           style={{ minWidth: '75px' }}
         >
-          Close
+          {tx('Close')}
         </Button>
 
         <Button
@@ -33,7 +34,7 @@ function TaxRateFormDialogFormFooterRoot({
           style={{ minWidth: '95px' }}
           type="submit"
         >
-          Submit
+          {tx('Submit')}
         </Button>
       </div>
     </div>

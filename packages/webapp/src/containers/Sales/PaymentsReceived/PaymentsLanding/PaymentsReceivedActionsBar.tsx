@@ -45,6 +45,7 @@ import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
 import { useSaveSettings } from '@/hooks/query';
 import { useDownloadExportPdf } from '@/hooks/query/FinancialReports/use-export-pdf';
 import { useRefreshPaymentReceive } from '@/hooks/query/payment-receives';
+import { tx } from '@/lang/locale';
 
 interface PaymentsReceivedActionsBarProps
   extends Pick<WithPaymentsReceivedProps, 'paymentReceivesSelectedRows'>,
@@ -206,7 +207,7 @@ function PaymentsReceivedActionsBarInner({
             <Menu>
               <MenuItem
                 onClick={handleCustomizeBtnClick}
-                text={'Customize Templates'}
+                text={tx('Customize Templates')}
               />
             </Menu>
           }

@@ -7,6 +7,7 @@ import { AppToaster, FormattedMessage as T } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { useDeleteUser } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 interface UserDeleteAlertPayload {
   userId: number;
@@ -50,7 +51,7 @@ function UserDeleteAlertInner({
         ({ data: { errors } }: { data: { errors: UserDeleteError[] } }) => {
           if (errors.find((e) => e.type === 'CANNOT_DELETE_LAST_USER')) {
             AppToaster.show({
-              message: 'Cannot delete the last user in the system.',
+              message: tx('Cannot delete the last user in the system.'),
               intent: Intent.DANGER,
             });
           }
@@ -72,8 +73,9 @@ function UserDeleteAlertInner({
       loading={isLoading}
     >
       <p>
-        Once you delete this user, you won't be able to restore it later. Are
-        you sure you want to delete ?
+        {tx(
+          "Once you delete this user, you won't be able to restore it later. Are you sure you want to delete ?",
+        )}
       </p>
     </Alert>
   );

@@ -23,6 +23,7 @@ import {
   VendorCreditAction,
 } from './abilityOption';
 import { Features } from './features';
+import { tx } from '@/lang/locale';
 
 export const ModulePermissionsStyle = {
   Columns: 'columns',
@@ -111,24 +112,24 @@ export const getPermissionsSchema = (): PermissionModule[] => [
         subject: AbilitySubject.InventoryAdjustment,
         permissions: [
           {
-            label: 'View',
+            label: tx('View'),
             key: ItemAction.View,
             relatedColumn: PermissionColumn.View,
           },
           {
-            label: 'Create',
+            label: tx('Create'),
             key: ItemAction.Create,
             relatedColumn: PermissionColumn.Create,
             depend: [{ key: ItemAction.View }],
           },
           {
-            label: 'Edit',
+            label: tx('Edit'),
             key: ItemAction.Edit,
             relatedColumn: PermissionColumn.Edit,
             depend: [{ key: ItemAction.Create }],
           },
           {
-            label: 'Delete',
+            label: tx('Delete'),
             key: ItemAction.Delete,
             relatedColumn: PermissionColumn.Delete,
             depend: [{ key: ItemAction.Edit }],

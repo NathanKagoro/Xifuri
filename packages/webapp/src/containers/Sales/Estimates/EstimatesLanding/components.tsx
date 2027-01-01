@@ -16,6 +16,7 @@ import { MoneyDisplay } from '@/components/Money/MoneyDisplay';
 import { SaleEstimateAction, AbilitySubject } from '@/constants/abilityOption';
 import { CLASSES } from '@/constants/classes';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 export type EstimateTableRow = NonNullable<
   SaleEstimatesListResponse['data']
@@ -139,7 +140,7 @@ export function ActionsMenu({
         </Choose>
         <MenuItem
           icon={<Icon icon={'envelope'} iconSize={16} />}
-          text={'Send Mail'}
+          text={tx('Send Mail')}
           onClick={safeCallback(onSendMail, original)}
         />
       </Can>

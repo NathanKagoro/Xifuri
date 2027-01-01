@@ -9,6 +9,7 @@ import { invalidateBankRecognitionQueries } from '@/hooks/query/banking/invalida
 import { CashflowAccountsQueryKeys } from '@/hooks/query/cashflow-accounts';
 import { notificationsKeys } from '@/hooks/query/notifications';
 import { useAuthOrganizationId, useAuthToken } from '@/hooks/state';
+import { tx } from '@/lang/locale';
 
 /** Keeps dashboard notifications connected to the active workspace. */
 export function DashboardSockets() {
@@ -37,7 +38,7 @@ export function DashboardSockets() {
       });
 
       AppToaster.show({
-        message: 'The Plaid connected accounts have been updated.',
+        message: tx('The Plaid connected accounts have been updated.'),
         intent: Intent.SUCCESS,
       });
     });

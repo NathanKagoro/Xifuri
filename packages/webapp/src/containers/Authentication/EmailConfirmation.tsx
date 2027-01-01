@@ -3,6 +3,7 @@ import { useEffect, useMemo } from 'react';
 import { useLocation, useHistory } from 'react-router-dom';
 import { AppToaster } from '@/components';
 import { useAuthSignUpVerify } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 function useQuery() {
   const { search } = useLocation();
@@ -30,14 +31,14 @@ export function EmailConfirmation() {
     authSignupVerify({ token, email })
       .then(() => {
         AppToaster.show({
-          message: 'Your email has been verified, Congrats!',
+          message: tx('Your email has been verified, Congrats!'),
           intent: Intent.SUCCESS,
         });
         history.push('/');
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong',
+          message: tx('Something went wrong'),
           intent: Intent.DANGER,
         });
         history.push('/');

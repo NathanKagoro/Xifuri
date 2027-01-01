@@ -4,6 +4,7 @@ import React, { lazy } from 'react';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
 import { CLASSES } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 // Lazy loading the content.
 const InventoryItemDetailsPdfDialogContent = lazy(() =>
@@ -29,7 +30,7 @@ function InventoryItemDetailsPdfDialogRoot({
   return (
     <Dialog
       name={dialogName}
-      title={'Inventory Item Details Print Preview'}
+      title={tx('Inventory Item Details Print Preview')}
       className={classNames(CLASSES.DIALOG_PDF_PREVIEW)}
       autoFocus={true}
       canEscapeKeyClose={true}

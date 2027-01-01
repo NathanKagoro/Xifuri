@@ -1,0 +1,19 @@
+{
+  "field.vendor": "Msambazaji",
+  "field.payment_date": "Tarehe ya Malipo",
+  "field.payment_number": "Na. ya Malipo",
+  "field.payment_account": "Akaunti ya Malipo",
+  "field.exchange_rate": "Kiwango cha Ubadilishaji",
+  "field.note": "Maelezo",
+  "field.reference": "Rejea",
+  "field.entries": "Maingizo",
+  "field.entries.bill": "Ankara ya Manunuzi",
+  "field.entries.payment_amount": "Kiasi cha Malipo",
+  "field.amount": "Kiasi",
+  "field.due_amount": "Kiasi Kinachodaiwa",
+  "field.reference_no": "Na. ya Rejea",
+  "field.description": "Maelezo",
+  "field.created_at": "Tarehe ya Kuundwa",
+  "field.payment_number_hint": "Namba ya malipo isirudiwe.",
+  "field.bill_hint": "Inalingana na namba ya ankara ya manunuzi."
+}

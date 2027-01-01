@@ -21,6 +21,7 @@ import { AdjustmentTotalLine } from '@/containers/Sales/Invoices/InvoiceForm/Adj
 import { DiscountTotalLine } from '@/containers/Sales/Invoices/InvoiceForm/DiscountTotalLine';
 import { useFeatureCan } from '@/hooks/state';
 import { TaxType } from '@/interfaces/TaxRates';
+import { tx } from '@/lang/locale';
 
 export function BillFormFooterRight() {
   const {
@@ -44,8 +45,8 @@ export function BillFormFooterRight() {
         title={
           <>
             {isSalesTaxFeatureCan && inclusiveExclusiveTax === TaxType.Inclusive
-              ? 'Subtotal (Tax Inclusive)'
-              : 'Subtotal'}
+              ? tx('Subtotal (Tax Inclusive)')
+              : tx('Subtotal')}
           </>
         }
         value={subtotalFormatted}
@@ -70,18 +71,18 @@ export function BillFormFooterRight() {
           ),
         )}
       <TotalLine
-        title={`TOTAL (${currencyCode})`}
+        title={`${tx('TOTAL')} (${currencyCode})`}
         value={totalFormatted}
         borderStyle={TotalLineBorderStyle.SingleDark}
         textStyle={TotalLineTextStyle.Bold}
       />
       <TotalLine
-        title={'Paid Amount'}
+        title={tx('Paid Amount')}
         value={paidAmountFormatted}
         borderStyle={TotalLineBorderStyle.None}
       />
       <TotalLine
-        title={'Due Amount'}
+        title={tx('Due Amount')}
         value={dueAmountFormatted}
         textStyle={TotalLineTextStyle.Bold}
       />

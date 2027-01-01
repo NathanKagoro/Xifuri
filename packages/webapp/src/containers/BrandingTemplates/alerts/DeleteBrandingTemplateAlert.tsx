@@ -7,6 +7,7 @@ import { AppToaster } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { useDeletePdfTemplate } from '@/hooks/query/pdf-templates';
+import { tx } from '@/lang/locale';
 
 /** Error shape rejected by the SDK fetcher on failed requests. */
 interface DeleteBrandingTemplateError {
@@ -39,7 +40,7 @@ function DeleteBrandingTemplateAlertInner({
     deleteBrandingTemplateMutate({ templateId })
       .then(() => {
         AppToaster.show({
-          message: 'The branding template has been deleted successfully.',
+          message: tx('The branding template has been deleted successfully.'),
           intent: Intent.SUCCESS,
         });
         closeAlert(name);
@@ -51,12 +52,12 @@ function DeleteBrandingTemplateAlertInner({
           )
         ) {
           AppToaster.show({
-            message: 'Cannot delete a predefined branding template.',
+            message: tx('Cannot delete a predefined branding template.'),
             intent: Intent.DANGER,
           });
         } else {
           AppToaster.show({
-            message: 'Something went wrong.',
+            message: tx('Something went wrong.'),
             intent: Intent.DANGER,
           });
         }
@@ -77,7 +78,7 @@ function DeleteBrandingTemplateAlertInner({
       onCancel={handleCancel}
       onConfirm={handleConfirmDelete}
     >
-      <p>Are you sure want to delete branding template?</p>
+      <p>{tx('Are you sure want to delete branding template?')}</p>
     </Alert>
   );
 }

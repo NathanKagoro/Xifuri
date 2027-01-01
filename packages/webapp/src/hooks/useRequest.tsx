@@ -1,10 +1,11 @@
 import { createApiFetcher } from '@bigcapital/sdk-ts';
 import axios from 'axios';
 import React from 'react';
-import { getCookie, normalizeApiPath } from '../utils';
+import { normalizeApiPath } from '../utils';
 import { useAuthOrganizationId, useAuthToken } from './state/authentication';
 import { useApiFetcherOnError } from './useApiFetcherOnError';
 import type { AxiosRequestConfig } from 'axios';
+import { getCurrentLocale } from '@/lang/locale';
 
 /**
  * Returns an ApiFetcher configured with baseUrl and auth headers for use with sdk-ts fetch functions.
@@ -23,7 +24,7 @@ export function useApiFetcher(options?: {
   const token = useAuthToken();
   const activeOrganizationId = useAuthOrganizationId();
   const organizationId = options?.organizationId ?? activeOrganizationId;
-  const currentLocale = options?.locale ?? getCookie('locale');
+  const currentLocale = options?.locale ?? getCurrentLocale();
   const onError = useApiFetcherOnError();
 
   return React.useMemo(() => {

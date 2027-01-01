@@ -2,6 +2,7 @@
 import { MenuItem, Button } from '@blueprintjs/core';
 import { Select } from '@blueprintjs/select';
 import React, { useCallback } from 'react';
+import { tx } from '@/lang/locale';
 
 export function CurrenciesSelectList({ selectProps, onItemSelect, className }) {
   const currencies = [
@@ -50,14 +51,14 @@ export function CurrenciesSelectList({ selectProps, onItemSelect, className }) {
   return (
     <Select
       items={currencies}
-      noResults={<MenuItem disabled={true} text="No results." />}
+      noResults={<MenuItem disabled={true} text={tx('No results.')} />}
       itemRenderer={currencyItem}
       itemPredicate={filterCurrenciesPredicator}
       popoverProps={{ minimal: true }}
       onItemSelect={onCurrencySelect}
       {...selectProps}
     >
-      <Button text={'USD US dollars'} />
+      <Button text={tx('USD US dollars')} />
     </Select>
   );
 }

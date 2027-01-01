@@ -6,6 +6,7 @@ import { useImportFileContext } from './ImportFileProvider';
 import type { ImportFileUploadValues } from './_types';
 import { Group } from '@/components';
 import { CLASSES } from '@/constants';
+import { tx } from '@/lang/locale';
 
 export function ImportFileUploadFooterActions() {
   const { isSubmitting } = useFormikContext<ImportFileUploadValues>();
@@ -18,9 +19,9 @@ export function ImportFileUploadFooterActions() {
   return (
     <div className={clsx(CLASSES.PAGE_FORM_FLOATING_ACTIONS, styles.root)}>
       <Group spacing={10}>
-        <Button onClick={handleCancelBtnClick}>Cancel</Button>
+        <Button onClick={handleCancelBtnClick}>{tx('Cancel')}</Button>
         <Button type="submit" intent={Intent.PRIMARY} loading={isSubmitting}>
-          Next
+          {tx('Next')}
         </Button>
       </Group>
     </div>

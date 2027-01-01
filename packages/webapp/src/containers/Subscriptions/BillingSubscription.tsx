@@ -14,6 +14,7 @@ import { AppToaster, Can, Group, Stack } from '@/components';
 import { NS } from '@/constants/classes';
 import { useCreateStripePortalSession } from '@/hooks/query/subscription';
 import { useAlertActions } from '@/hooks/state';
+import { tx } from '@/lang/locale';
 
 type MainSubscription = SubscriptionsListResponse['subscriptions'][number];
 
@@ -51,7 +52,7 @@ export function Subscription() {
       .catch(() => {
         billingTab?.close();
         AppToaster.show({
-          message: 'Unable to open the billing portal. Please try again.',
+          message: tx('Unable to open the billing portal. Please try again.'),
           intent: Intent.DANGER,
         });
       });
@@ -93,8 +94,9 @@ export function Subscription() {
       </Stack>
 
       <Text className={clsx(styles.description, `${NS}-text-muted`)}>
-        Control your business bookkeeping with automated accounting, to run
-        intelligent reports for faster decision-making.
+        {tx(
+          'Control your business bookkeeping with automated accounting, to run intelligent reports for faster decision-making.',
+        )}
       </Text>
 
       {(hasStripeAccount || showUpgradeToGo) && (
@@ -109,7 +111,7 @@ export function Subscription() {
                     intent={Intent.PRIMARY}
                     onClick={handleResumeSubBtnClick}
                   >
-                    Resume subscription
+                    {tx('Resume subscription')}
                   </Button>
                 )}
 
@@ -120,7 +122,7 @@ export function Subscription() {
                     intent={Intent.PRIMARY}
                     onClick={handleCancelSubBtnClick}
                   >
-                    Cancel subscription
+                    {tx('Cancel subscription')}
                   </Button>
                 )}
               </>
@@ -134,7 +136,7 @@ export function Subscription() {
                 onClick={upgradeToGo}
                 loading={isUpgradeToGoPending}
               >
-                Upgrade to Go
+                {tx('Upgrade to Go')}
               </Button>
             )}
 
@@ -146,7 +148,7 @@ export function Subscription() {
                 onClick={handleUpdatePaymentMethod}
                 loading={isPortalPending}
               >
-                Manage billing
+                {tx('Manage billing')}
               </Button>
             )}
           </Stack>

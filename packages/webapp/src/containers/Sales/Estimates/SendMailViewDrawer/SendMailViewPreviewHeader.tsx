@@ -3,6 +3,7 @@ import { useFormikContext } from 'formik';
 import type { MailAddress, SendMailViewFormValues } from './_types';
 import { Box, Group, Stack } from '@/components';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 interface SendViewPreviewHeaderProps {
   mailState?: {
@@ -75,7 +76,7 @@ export function SendViewPreviewHeader({
             </Group>
 
             <Box fontSize={'sm'} color={addressColor}>
-              Send to: {mailState?.customerName} {formatAddresses(to)}
+              {tx('Send to:')} {mailState?.customerName} {formatAddresses(to)}
             </Box>
           </Stack>
         </Group>

@@ -4,6 +4,7 @@ import React, { lazy } from 'react';
 import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux from '@/components/DialogReduxConnect';
 import { CLASSES } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 const CashflowSheetPdfDialogContent = lazy(() =>
   import('./CashflowSheetPdfDialogContent').then((m) => ({
@@ -24,7 +25,7 @@ function CashflowSheetPdfDialogRoot({
   return (
     <Dialog
       name={dialogName}
-      title={'Cashflow Sheet Print Preview'}
+      title={tx('Cashflow Sheet Print Preview')}
       className={classNames(CLASSES.DIALOG_PDF_PREVIEW)}
       autoFocus={true}
       canEscapeKeyClose={true}

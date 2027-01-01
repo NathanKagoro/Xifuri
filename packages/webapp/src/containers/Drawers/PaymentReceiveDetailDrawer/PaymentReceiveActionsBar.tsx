@@ -36,6 +36,7 @@ import {
 } from '@/containers/Drawer/withDrawerActions';
 import { WhatsAppButton } from '@/containers/WhatsApp/WhatsAppButton';
 import { useCurrentOrganization } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 interface PaymentReceiveActionsBarInnerProps
   extends WithDialogActionsProps,
@@ -103,7 +104,7 @@ function PaymentsReceivedActionsBar({
           <NavbarDivider />
           <Button
             className={Classes.MINIMAL}
-            text={'Send Mail'}
+            text={tx('Send Mail')}
             icon={<Icon icon="envelope" />}
             onClick={handleMailPaymentReceive}
           />

@@ -4,6 +4,7 @@ import { SubscriptionPlansPeriodSwitcher } from '../../components/SubscriptionPl
 import { ChangeSubscriptionPlans } from './ChangeSubscriptionPlans';
 import type { SubscriptionPlansPeriod } from '../../component/SubscriptionPlan';
 import { Box } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function ChangeSubscriptionPlanContent() {
   const [period, setPeriod] = useState<SubscriptionPlansPeriod>('monthly');
@@ -18,9 +19,9 @@ export function ChangeSubscriptionPlanContent() {
         }}
       >
         <Callout style={{ marginBottom: '2rem' }} icon={null}>
-          Simple plans. Simple prices. Only pay for what you really need. All
-          plans come with award-winning 24/7 customer support. Prices do not
-          include applicable taxes.
+          {tx(
+            'Simple plans. Simple prices. Only pay for what you really need. All plans come with award-winning 24/7 customer support. Prices do not include applicable taxes.',
+          )}
         </Callout>
 
         <SubscriptionPlansPeriodSwitcher period={period} onChange={setPeriod} />

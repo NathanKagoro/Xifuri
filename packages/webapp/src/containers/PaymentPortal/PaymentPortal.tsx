@@ -14,6 +14,7 @@ import {
 } from '@/hooks/query/payment-link';
 import { useDrawerActions } from '@/hooks/state';
 import { downloadFile } from '@/hooks/useDownloadFile';
+import { tx } from '@/lang/locale';
 
 export function PaymentPortal() {
   const { openDrawer } = useDrawerActions();
@@ -49,7 +50,7 @@ export function PaymentPortal() {
       .catch(() => {
         AppToaster.show({
           intent: Intent.DANGER,
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
         });
       });
   };
@@ -63,7 +64,7 @@ export function PaymentPortal() {
       .catch((error) => {
         AppToaster.show({
           intent: Intent.DANGER,
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
         });
       });
   };
@@ -86,12 +87,12 @@ export function PaymentPortal() {
 
           <Stack spacing={6}>
             <h1 className={styles.bigTitle}>
-              {sharableLinkMeta?.organization?.name} Sent an Invoice for{' '}
+              {sharableLinkMeta?.organization?.name} {tx('Sent an Invoice for')}{' '}
               {sharableLinkMeta?.totalFormatted}
             </h1>
             <Group spacing={10}>
               <Text className={clsx(Classes.TEXT_MUTED, styles.invoiceDueDate)}>
-                Invoice due {sharableLinkMeta?.dueDateFormatted}{' '}
+                {tx('Invoice due')} {sharableLinkMeta?.dueDateFormatted}{' '}
               </Text>
             </Group>
           </Stack>
@@ -111,7 +112,7 @@ export function PaymentPortal() {
           </Stack>
 
           <h2 className={styles.invoiceNumber}>
-            Invoice {sharableLinkMeta?.invoiceNo}
+            {tx('Invoice')} {sharableLinkMeta?.invoiceNo}
           </h2>
 
           <Stack spacing={0} className={styles.totals}>
@@ -119,12 +120,12 @@ export function PaymentPortal() {
               position={'apart'}
               className={clsx(styles.totalItem, styles.borderBottomGray)}
             >
-              <Text>Sub Total</Text>
+              <Text>{tx('Sub Total')}</Text>
               <Text>{sharableLinkMeta?.subtotalFormatted}</Text>
             </Group>
 
             <Group position={'apart'} className={styles.totalItem}>
-              <Text>Total</Text>
+              <Text>{tx('Total')}</Text>
               <Text style={{ fontWeight: 500 }}>
                 {sharableLinkMeta?.totalFormatted}
               </Text>
@@ -140,7 +141,7 @@ export function PaymentPortal() {
               position={'apart'}
               className={clsx(styles.totalItem, styles.borderBottomGray)}
             >
-              <Text>Paid Amount (-)</Text>
+              <Text>{tx('Paid Amount (-)')}</Text>
               <Text>{sharableLinkMeta?.paymentAmountFormatted}</Text>
             </Group>
 
@@ -148,7 +149,7 @@ export function PaymentPortal() {
               position={'apart'}
               className={clsx(styles.totalItem, styles.borderBottomDark)}
             >
-              <Text>Due Amount</Text>
+              <Text>{tx('Due Amount')}</Text>
               <Text style={{ fontWeight: 500 }}>
                 {sharableLinkMeta?.dueAmountFormatted}
               </Text>
@@ -163,14 +164,14 @@ export function PaymentPortal() {
             onClick={handleInvoiceDownloadBtnClick}
             loading={isInvoiceGenerating}
           >
-            Download Invoice
+            {tx('Download Invoice')}
           </Button>
 
           <Button
             onClick={handleInvoicePreviewBtnClick}
             className={clsx(styles.footerButton, styles.viewInvoiceButton)}
           >
-            View Invoice
+            {tx('View Invoice')}
           </Button>
 
           {sharableLinkMeta?.isReceivable &&
@@ -196,7 +197,7 @@ export function PaymentPortal() {
                 loading={isStripeCheckoutLoading}
                 onClick={handlePayButtonClick}
               >
-                Pay {sharableLinkMeta?.totalFormatted}
+                {tx('Pay')} {sharableLinkMeta?.totalFormatted}
               </Button>
             )}
         </Stack>

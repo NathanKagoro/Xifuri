@@ -3,6 +3,7 @@ import styled from 'styled-components';
 import { useTaxRateDetailsContext } from './TaxRateDetailsContentBoot';
 import { Card, DetailItem, DetailsMenu } from '@/components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 export function TaxRateDetailsContentDetails() {
   const { taxRate } = useTaxRateDetailsContext();
@@ -14,45 +15,45 @@ export function TaxRateDetailsContentDetails() {
           <TaxRateAmount>{taxRate?.rate}%</TaxRateAmount>
           {taxRate?.active ? (
             <TaxRateActiveTag round={false} intent={Intent.SUCCESS} minimal>
-              Active
+              {tx('Active')}
             </TaxRateActiveTag>
           ) : (
             <TaxRateActiveTag round={false} intent={Intent.NONE} minimal>
-              Inactive
+              {tx('Inactive')}
             </TaxRateActiveTag>
           )}
         </TaxRateHeader>
         <DetailsMenu direction={'horizantal'} minLabelSize={200}>
-          <DetailItem label={'Tax Rate Name'} children={taxRate?.name} />
-          <DetailItem label={'Code'} children={taxRate?.code} />
+          <DetailItem label={tx('Tax Rate Name')} children={taxRate?.name} />
+          <DetailItem label={tx('Code')} children={taxRate?.code} />
           <DetailItem
-            label={'Description'}
+            label={tx('Description')}
             children={taxRate?.description || '-'}
           />
           <DetailItem
-            label={'Non Recoverable'}
+            label={tx('Non Recoverable')}
             children={
               taxRate?.isNonRecoverable ? (
                 <Tag round={false} intent={Intent.SUCCESS} minimal>
-                  Enabled
+                  {tx('Enabled')}
                 </Tag>
               ) : (
                 <Tag round={false} intent={Intent.NONE} minimal>
-                  Disabled
+                  {tx('Disabled')}
                 </Tag>
               )
             }
           />
           <DetailItem
-            label={'Compound'}
+            label={tx('Compound')}
             children={
               taxRate?.isCompound ? (
                 <Tag round={false} intent={Intent.SUCCESS} minimal>
-                  Enabled
+                  {tx('Enabled')}
                 </Tag>
               ) : (
                 <Tag round={false} intent={Intent.NONE} minimal>
-                  Disabled
+                  {tx('Disabled')}
                 </Tag>
               )
             }

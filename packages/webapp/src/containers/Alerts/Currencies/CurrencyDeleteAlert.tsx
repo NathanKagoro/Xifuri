@@ -7,6 +7,7 @@ import { AppToaster, FormattedHTMLMessage } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { useDeleteCurrency } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 interface CurrencyDeleteAlertPayload {
   currency_code: string;
@@ -49,7 +50,7 @@ function CurrencyDeleteAlertInner({
           if (errors.find((e) => e.type === 'CANNOT_DELETE_BASE_CURRENCY')) {
             AppToaster.show({
               intent: Intent.DANGER,
-              message: 'Cannot delete the base currency.',
+              message: tx('Cannot delete the base currency.'),
             });
           }
         },

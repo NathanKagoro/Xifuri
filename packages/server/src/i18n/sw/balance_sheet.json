@@ -1,0 +1,22 @@
+{
+  "sheet_name": "Mizania",
+  "assets": "Mali",
+  "current_asset": "Mali ya Muda Mfupi",
+  "cash_and_cash_equivalents": "Fedha taslimu na zinazofanana nazo",
+  "accounts_receivable": "Madeni ya Wateja",
+  "inventory": "Bidhaa za stoo",
+  "other_current_assets": "Mali nyingine za muda mfupi",
+  "fixed_asset": "Mali ya Kudumu",
+  "non_current_assets": "Mali za Muda Mrefu",
+  "liabilities_and_equity": "Madeni na Mtaji",
+  "liabilities": "Madeni",
+  "current_liabilities": "Madeni ya Muda Mfupi",
+  "long_term_liabilities": "Madeni ya Muda Mrefu",
+  "non_current_liabilities": "Madeni Yasiyo ya Muda Mfupi",
+  "equity": "Mtaji",
+  "net_income": "Faida Halisi",
+  "account_name": "Jina la akaunti",
+  "total": "Jumla",
+  "percentage_of_column": "% ya Safu",
+  "percentage_of_row": "% ya Mstari"
+}

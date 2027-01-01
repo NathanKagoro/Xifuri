@@ -1,6 +1,7 @@
 import { Intent } from '@blueprintjs/core';
 import intl from 'react-intl-universal';
 import * as Yup from 'yup';
+import { tx } from '@/lang/locale';
 
 export const LOGIN_ERRORS = {
   INVALID_DETAILS: 'INVALID_DETAILS',
@@ -154,13 +155,14 @@ export const transformRegisterToastMessages = (
 
   if (errors.some((e) => e.type === 'SIGNUP_RESTRICTED_NOT_ALLOWED')) {
     toastErrors.push({
-      message:
+      message: tx(
         'The sign-up is restricted, the given email address is not allowed to sign-up.',
+      ),
       intent: Intent.DANGER,
     });
   } else if (errors.find((e) => e.type === 'SIGNUP_RESTRICTED')) {
     toastErrors.push({
-      message: 'Sign-up is disabled, and no new accounts can be created.',
+      message: tx('Sign-up is disabled, and no new accounts can be created.'),
       intent: Intent.DANGER,
     });
   }

@@ -14,6 +14,7 @@ import styled from 'styled-components';
 import { FMoneyInputGroup, FFormGroup } from '../Forms';
 import { FlagIcon } from '../Tags';
 import { useUncontrolled } from '@/hooks/useUncontrolled';
+import { tx } from '@/lang/locale';
 
 interface ExchangeRateValuesBag {
   oldExchangeRate: string;
@@ -107,7 +108,9 @@ export function ExchangeRateInputGroup({
   const popoverConfirmContent = (
     <PopoverContent>
       <p>
-        Are you want to re-calculate item prices based on this exchange rate.
+        {tx(
+          'Are you want to re-calculate item prices based on this exchange rate.',
+        )}
       </p>
       <div
         style={{
@@ -121,7 +124,7 @@ export function ExchangeRateInputGroup({
           onClick={handleRecalcConfirmBtn}
           small
         >
-          Calculate
+          {tx('Calculate')}
         </Button>
         <Button
           className={Classes.POPOVER_DISMISS}
@@ -130,7 +133,7 @@ export function ExchangeRateInputGroup({
           small
           minimal
         >
-          Cancel
+          {tx('Cancel')}
         </Button>
       </div>
     </PopoverContent>

@@ -1,0 +1,16 @@
+{
+  "sheet_name": "Ripoti ya Maelezo ya Bechi",
+  "item_name": "Jina la Bidhaa",
+  "batch_number": "Namba ya Bechi",
+  "batch_ref": "Rejea ya Bechi",
+  "batch_status": "Hali ya Bechi",
+  "manufactured_date": "Tarehe ya Kutengenezwa",
+  "expiry_date": "Tarehe ya Kuisha Muda",
+  "quantity_in": "Idadi Iliyoingia",
+  "quantity_out": "Idadi Iliyotoka",
+  "quantity_on_hand": "Idadi Iliyopo",
+  "status_active": "Inatumika",
+  "status_expiring_soon": "Inakaribia Kuisha Muda",
+  "status_expired": "Muda umeisha",
+  "status_depleted": "Imeisha"
+}

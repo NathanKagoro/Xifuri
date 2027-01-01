@@ -23,6 +23,7 @@ import { If, Icon, AppToaster } from '@/components';
 import { ErrorMessage } from '@/components/ErrorMessage';
 import { ViewFormContainer } from '@/containers/Views/ViewForm.container';
 import { transfromToSnakeCase } from '@/utils';
+import { tx } from '@/lang/locale';
 
 export interface ViewRole {
   fieldKey: string;
@@ -266,18 +267,18 @@ function ViewFormInner({
   );
 
   const whenConditionalsItems = useMemo(
-    () => [{ value: '', label: 'When' }],
+    () => [{ value: '', label: tx('When') }],
     [],
   );
 
   // Compatotors items.
   const compatatorsItems = useMemo(
     () => [
-      { value: '', label: 'Compatator' },
-      { value: 'equals', label: 'Equals' },
-      { value: 'not_equal', label: 'Not Equal' },
-      { value: 'contain', label: 'Contain' },
-      { value: 'not_contain', label: 'Not Contain' },
+      { value: '', label: tx('Compatator') },
+      { value: 'equals', label: tx('Equals') },
+      { value: 'not_equal', label: tx('Not Equal') },
+      { value: 'contain', label: tx('Contain') },
+      { value: 'not_contain', label: tx('Not Contain') },
     ],
     [],
   );
@@ -285,7 +286,7 @@ function ViewFormInner({
   // Resource fields.
   const resourceFieldsOptions = useMemo(
     () => [
-      { value: '', label: 'Select a field' },
+      { value: '', label: tx('Select a field') },
       ...resourceFields.map((field) => ({
         value: field.key,
         label: field.label_name,
@@ -368,7 +369,7 @@ function ViewFormInner({
           </Row>
         </div>
 
-        <H5 className="mb2">Define the conditionals</H5>
+        <H5 className="mb2">{tx('Define the conditionals')}</H5>
 
         {values.roles.map((role, index) => (
           <Row key={index} className="view-form__role-conditional">
@@ -485,12 +486,14 @@ function ViewFormInner({
           </Row>
         </div>
 
-        <H5 className={'mb2'}>Columns Preferences</H5>
+        <H5 className={'mb2'}>{tx('Columns Preferences')}</H5>
 
         <div className="dragable-columns">
           <Row gutterWidth={14}>
             <Col sm={4} className="dragable-columns__column">
-              <H6 className="dragable-columns__title">Available Columns</H6>
+              <H6 className="dragable-columns__title">
+                {tx('Available Columns')}
+              </H6>
 
               <InputGroup placeholder={intl.get('search')} leftIcon="search" />
 
@@ -529,7 +532,9 @@ function ViewFormInner({
             </Col>
 
             <Col sm={4} className="dragable-columns__column">
-              <H6 className="dragable-columns__title">Selected Columns</H6>
+              <H6 className="dragable-columns__title">
+                {tx('Selected Columns')}
+              </H6>
               <InputGroup placeholder={intl.get('search')} leftIcon="search" />
 
               <div className="dragable-columns__items">

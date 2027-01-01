@@ -11,6 +11,7 @@ import type {
 } from './_types';
 import { AppToaster } from '@/components';
 import { useImportFileMapping } from '@/hooks/query/import';
+import { tx } from '@/lang/locale';
 
 interface ImportErrorResponse {
   errors: Array<{ type: string }>;
@@ -39,7 +40,7 @@ export function ImportFileMappingForm({
       .catch(({ data }: { data: ImportErrorResponse }) => {
         if (data.errors.find((e) => e.type === 'DUPLICATED_FROM_MAP_ATTR')) {
           AppToaster.show({
-            message: 'Selected the same sheet columns to multiple fields.',
+            message: tx('Selected the same sheet columns to multiple fields.'),
             intent: Intent.DANGER,
           });
         }

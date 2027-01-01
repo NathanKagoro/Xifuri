@@ -24,6 +24,7 @@ import {
 import { useIsDarkMode } from '@/hooks/useDarkMode';
 import { MoreIcon } from '@/icons/More';
 import { StripeLogo } from '@/icons/StripeLogo';
+import { tx } from '@/lang/locale';
 
 export function StripePaymentMethod() {
   const { openDialog } = useDialogActions();
@@ -70,20 +71,28 @@ export function StripePaymentMethod() {
           <Group spacing={10}>
             {isStripeEnabled && (
               <Tag minimal intent={Intent.SUCCESS}>
-                Active
+                {tx('Active')}
               </Tag>
             )}
             {!isPaymentEnabled && isAccountCreated && (
-              <Tooltip content="The account cannot accept payments because verification may be incomplete, there may be legal or compliance issues, or required documents haven't been submitted or verified.">
+              <Tooltip
+                content={tx(
+                  "The account cannot accept payments because verification may be incomplete, there may be legal or compliance issues, or required documents haven't been submitted or verified.",
+                )}
+              >
                 <Tag minimal intent={Intent.DANGER}>
-                  Payment Not Enabled
+                  {tx('Payment Not Enabled')}
                 </Tag>
               </Tooltip>
             )}
             {!isPayoutEnabled && isAccountCreated && (
-              <Tooltip content="The account cannot receive payouts due to incomplete or invalid bank details, pending identity verification, or compliance restrictions.">
+              <Tooltip
+                content={tx(
+                  'The account cannot receive payouts due to incomplete or invalid bank details, pending identity verification, or compliance restrictions.',
+                )}
+              >
                 <Tag minimal intent={Intent.DANGER}>
-                  Payout Not Enabled
+                  {tx('Payout Not Enabled')}
                 </Tag>
               </Tooltip>
             )}
@@ -92,12 +101,12 @@ export function StripePaymentMethod() {
         <Group spacing={10}>
           {isAccountCreated && (
             <Button small onClick={handleEditBtnClick}>
-              Edit
+              {tx('Edit')}
             </Button>
           )}
           {!isAccountCreated && (
             <Button intent={Intent.PRIMARY} small onClick={handleSetUpBtnClick}>
-              Set it Up
+              {tx('Set it Up')}
             </Button>
           )}
           {isAccountCreated && (
@@ -106,7 +115,7 @@ export function StripePaymentMethod() {
                 <Menu>
                   <MenuItem
                     intent={Intent.DANGER}
-                    text={'Delete Connection'}
+                    text={tx('Delete Connection')}
                     onClick={handleDeleteConnectionClick}
                   />
                 </Menu>
@@ -122,23 +131,22 @@ export function StripePaymentMethod() {
         className={Classes.TEXT_MUTED}
         style={{ fontSize: 13 }}
       >
-        Stripe is a secure online payment platform that lets you easily accept
-        both one-time and recurring payments. It simplifies managing
-        transactions and streamlines reconciliation. Setup is quick, helping you
-        get paid faster and more efficiently.
+        {tx(
+          'Stripe is a secure online payment platform that lets you easily accept both one-time and recurring payments. It simplifies managing transactions and streamlines reconciliation. Setup is quick, helping you get paid faster and more efficiently.',
+        )}
       </PaymentDescription>
 
       <PaymentFooter>
         <Stack spacing={10}>
           <Text>
             <a target="_blank" rel="noreferrer" href={STRIPE_PRICING_LINK}>
-              View Stripe's Transaction Fees
+              {tx("View Stripe's Transaction Fees")}
             </a>
           </Text>
 
           {!isStripeServerConfigured && (
             <Text style={{ color: '#CD4246' }}>
-              Stripe payment is not configured from the server.{' '}
+              {tx('Stripe payment is not configured from the server.')}{' '}
             </Text>
           )}
         </Stack>

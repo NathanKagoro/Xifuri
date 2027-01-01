@@ -8,6 +8,7 @@ import { AppToaster } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { useResumeFeedsBankAccount } from '@/hooks/query/banking';
+import { tx } from '@/lang/locale';
 
 interface ResumeFeedsBankAccountAlertProps
   extends Pick<WithAlertActionsProps, 'closeAlert'>,
@@ -43,7 +44,7 @@ function ResumeFeedsBankAccountAlert({
     resumeFeedsBankAccount({ bankAccountId })
       .then(() => {
         AppToaster.show({
-          message: 'The bank feeds of the bank account has been resumed.',
+          message: tx('The bank feeds of the bank account has been resumed.'),
           intent: Intent.SUCCESS,
         });
       })
@@ -56,7 +57,7 @@ function ResumeFeedsBankAccountAlert({
   return (
     <Alert
       cancelButtonText={intl.get('cancel')}
-      confirmButtonText={'Resume bank feeds'}
+      confirmButtonText={tx('Resume bank feeds')}
       intent={Intent.SUCCESS}
       isOpen={isOpen}
       onCancel={handleCancelActivateItem}
@@ -64,8 +65,9 @@ function ResumeFeedsBankAccountAlert({
       onConfirm={handleConfirmItemActivate}
     >
       <p>
-        Are you sure want to resume bank feeds syncing of this bank account, you
-        can always pause it again?
+        {tx(
+          'Are you sure want to resume bank feeds syncing of this bank account, you can always pause it again?',
+        )}
       </p>
     </Alert>
   );

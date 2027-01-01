@@ -6,6 +6,7 @@ import type { WithAlertActionsProps } from '@/containers/Alert/withAlertActions'
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { saveInvoke } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface ExpenseDeleteEntriesAlertPayload {
   // The original `payload: {}` shape — this alert is a generic clear-lines confirmation that doesn't read any payload field.
@@ -49,8 +50,9 @@ function ExpenseDeleteEntriesAlertInner({
       loading={false}
     >
       <p>
-        Clearing the table lines will delete all expense amounts were applied,
-        Is this okay?
+        {tx(
+          'Clearing the table lines will delete all expense amounts were applied, Is this okay?',
+        )}
       </p>
     </Alert>
   );

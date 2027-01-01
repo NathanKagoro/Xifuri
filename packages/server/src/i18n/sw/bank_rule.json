@@ -1,0 +1,15 @@
+{
+  "conditions.and": " na ",
+  "conditions.or": " au ",
+  "conditions.field.amount": "Kiasi",
+  "conditions.field.description": "Maelezo",
+  "conditions.field.payee": "Mlipwaji",
+  "conditions.comparator.contains": "ina",
+  "conditions.comparator.equals": "ni sawa na",
+  "conditions.comparator.equal": "sawa na",
+  "conditions.comparator.not_contains": "haina",
+  "conditions.comparator.bigger": "kubwa kuliko",
+  "conditions.comparator.bigger_or_equal": "kubwa au sawa na",
+  "conditions.comparator.smaller": "ndogo kuliko",
+  "conditions.comparator.smaller_or_equal": "ndogo au sawa na"
+}

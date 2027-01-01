@@ -1,4 +1,5 @@
 import type { SubscriptionsListResponse } from '@bigcapital/sdk-ts';
+import { tx } from '@/lang/locale';
 
 type SubscriptionDetails = SubscriptionsListResponse['subscriptions'][number];
 
@@ -32,11 +33,11 @@ export const getSubscriptionStatusText = (
 ): string => {
   if (subscription.status === 'on_trial') {
     return subscription.onTrial
-      ? `Trial ends on ${subscription.trialEndsAtFormatted}`
-      : `Trial ended on ${subscription.trialEndsAtFormatted}`;
+      ? `${tx('Trial ends on')} ${subscription.trialEndsAtFormatted}`
+      : `${tx('Trial ended on')} ${subscription.trialEndsAtFormatted}`;
   }
   if (subscription.status === 'inactive' && subscription.trialEndsAt) {
-    return `Trial ended on ${subscription.trialEndsAtFormatted}`;
+    return `${tx('Trial ended on')} ${subscription.trialEndsAtFormatted}`;
   }
   if (subscription.status === 'past_due') {
     return 'Payment failed. Please update your billing information.';
@@ -44,17 +45,17 @@ export const getSubscriptionStatusText = (
   if (subscription.status === 'active') {
     if (subscription.cancelAtPeriodEnd) {
       return subscription.endsAtFormatted
-        ? `Cancels on ${subscription.endsAtFormatted}`
+        ? `${tx('Cancels on')} ${subscription.endsAtFormatted}`
         : 'Scheduled for cancellation';
     }
     return subscription.endsAtFormatted
-      ? `Renews on ${subscription.endsAtFormatted}`
+      ? `${tx('Renews on')} ${subscription.endsAtFormatted}`
       : 'Lifetime subscription';
   }
   if (subscription.status === 'canceled') {
     return subscription.ended
-      ? `Expired on ${subscription.endsAtFormatted}`
-      : `Expires on ${subscription.endsAtFormatted}`;
+      ? `${tx('Expired on')} ${subscription.endsAtFormatted}`
+      : `${tx('Expires on')} ${subscription.endsAtFormatted}`;
   }
   return '';
 };

@@ -1,0 +1,12 @@
+{
+  "field.date": "Tarehe",
+  "field.journal_number": "Namba ya Jarida",
+  "field.reference": "Na. ya Rejea",
+  "field.journal_type": "Aina ya Jarida",
+  "field.amount": "Kiasi",
+  "field.description": "Maelezo",
+  "field.currency": "Sarafu",
+  "field.exchange_rate": "Kiwango cha Ubadilishaji",
+  "field.status": "Hali",
+  "field.created_at": "Tarehe ya kuundwa"
+}

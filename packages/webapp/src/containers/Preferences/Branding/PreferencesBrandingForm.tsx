@@ -14,6 +14,7 @@ import {
   transformToForm,
   transfromToSnakeCase,
 } from '@/utils';
+import { tx } from '@/lang/locale';
 
 const initialValues = {
   logoKey: '',
@@ -89,7 +90,7 @@ export const PreferencesBrandingForm = ({
     await updateOrganization({ ...__values });
 
     AppToaster.show({
-      message: 'Organization branding has been updated.',
+      message: tx('Organization branding has been updated.'),
       intent: Intent.SUCCESS,
     });
   };

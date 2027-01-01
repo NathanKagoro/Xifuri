@@ -6,6 +6,7 @@ import { EstimateSendMailForm } from './EstimateSendMailForm';
 import { EstimateSendMailPreviewTabs } from './EstimateSendMailPreview';
 import { EstimateSendMailFields } from './EstimateSnedMailFields';
 import { Stack } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function EstimateSendMailContent() {
   return (
@@ -13,7 +14,7 @@ export function EstimateSendMailContent() {
       <EstimateSendMailBoot>
         <EstimateSendMailForm>
           <SendMailViewLayout
-            header={<SendMailViewHeader label={'Send Estimate Mail'} />}
+            header={<SendMailViewHeader label={tx('Send Estimate Mail')} />}
             fields={<EstimateSendMailFields />}
             preview={<EstimateSendMailPreviewTabs />}
           />

@@ -5,6 +5,7 @@ import type { CSSProperties } from 'react';
 import { FFormGroup, FInputGroup, TotalLinePrimitive } from '@/components';
 import { NS } from '@/constants/classes';
 import { useIsDarkMode } from '@/hooks/useDarkMode';
+import { tx } from '@/lang/locale';
 
 const borderColorStyle = (isDarkMode: boolean): CSSProperties =>
   ({
@@ -45,7 +46,7 @@ export function AdjustmentTotalLine({
           alignItems={'center'}
           justifyContent={'space-between'}
         >
-          <x.span>Adjustment</x.span>
+          <x.span>{tx('Adjustment')}</x.span>
           <FFormGroup
             name={'adjustment'}
             label={''}

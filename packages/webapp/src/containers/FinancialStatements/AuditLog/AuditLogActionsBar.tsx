@@ -3,6 +3,7 @@ import classNames from 'classnames';
 import React from 'react';
 import { useAuditLogContext } from './AuditLogProvider';
 import { DashboardActionsBar, Icon } from '@/components';
+import { tx } from '@/lang/locale';
 
 interface AuditLogActionsBarProps {
   isFilterDrawerOpen: boolean;
@@ -30,7 +31,7 @@ export function AuditLogActionsBar({
       <NavbarGroup>
         <Button
           className={classNames(Classes.MINIMAL)}
-          text={'Reload'}
+          text={tx('Reload')}
           onClick={handleRecalcReport}
           icon={<Icon icon="refresh-16" iconSize={16} />}
         />
@@ -38,7 +39,7 @@ export function AuditLogActionsBar({
         <Button
           className={classNames(Classes.MINIMAL)}
           icon={<Icon icon="cog-16" iconSize={16} />}
-          text={'Filter'}
+          text={tx('Filter')}
           onClick={handleCustomizeClick}
           active={isFilterDrawerOpen}
         />

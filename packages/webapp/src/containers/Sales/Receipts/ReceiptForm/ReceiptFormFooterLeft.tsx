@@ -3,6 +3,7 @@ import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import { FFormGroup, FEditableText } from '@/components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 export function ReceiptFormFooterLeft() {
   return (
@@ -11,7 +12,7 @@ export function ReceiptFormFooterLeft() {
       <ReceiptMsgFormGroup
         name={'receiptMessage'}
         label={intl.get('receipt_form.label.receipt_message')}
-        helperText={'Will be displayed on the Receipt'}
+        helperText={tx('Will be displayed on the Receipt')}
       >
         <FEditableText
           name={'receiptMessage'}

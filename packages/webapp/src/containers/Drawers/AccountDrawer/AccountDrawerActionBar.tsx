@@ -32,6 +32,7 @@ import {
 } from '@/containers/Dialog/withDialogActions';
 import { AccountDialogAction } from '@/containers/Dialogs/AccountDialog/utils';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface AccountDrawerActionBarInnerProps
   extends WithDialogActionsProps,
@@ -115,7 +116,7 @@ function AccountDrawerActionBarInner({
             <NavbarDivider />
             <Button
               className={CLASSES.MINIMAL}
-              text={'Activate'}
+              text={tx('Activate')}
               intent={Intent.SUCCESS}
               onClick={handleActivateBtnClick}
             />
@@ -135,7 +136,7 @@ function AccountDrawerActionBarInner({
                 <Menu>
                   <MenuItem
                     onClick={handleInactivateBtnClick}
-                    text={'Inactivate'}
+                    text={tx('Inactivate')}
                   />
                 </Menu>
               }

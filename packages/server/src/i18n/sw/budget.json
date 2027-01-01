@@ -1,0 +1,9 @@
+{
+  "field": {
+    "name": "Jina",
+    "description": "Maelezo",
+    "from_date": "Kuanzia tarehe",
+    "to_date": "Hadi tarehe",
+    "created_at": "Tarehe ya kuundwa"
+  }
+}

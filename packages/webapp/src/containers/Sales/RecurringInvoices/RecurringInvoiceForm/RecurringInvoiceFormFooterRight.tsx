@@ -18,6 +18,7 @@ import { DiscountTotalLine } from '@/containers/Sales/Invoices/InvoiceForm/Disco
 import { useFeatureCan } from '@/hooks/state';
 import { TaxType } from '@/interfaces/TaxRates';
 import { formattedAmount } from '@/utils';
+import { tx } from '@/lang/locale';
 
 /**
  * Recurring invoice form footer right section.
@@ -35,8 +36,8 @@ export function RecurringInvoiceFormFooterRight() {
         title={
           isSalesTaxFeatureCan &&
           values.inclusiveExclusiveTax === TaxType.Inclusive
-            ? 'Subtotal (Tax Inclusive)'
-            : 'Subtotal'
+            ? tx('Subtotal (Tax Inclusive)')
+            : tx('Subtotal')
         }
         value={formattedAmount(totals.subtotal, values.currencyCode)}
       />

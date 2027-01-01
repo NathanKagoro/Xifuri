@@ -1,0 +1,18 @@
+{
+  "field.payment_date": "Tarehe ya Malipo",
+  "field.payment_account": "Akaunti ya Malipo",
+  "field.amount": "Kiasi",
+  "field.currency_code": "Sarafu",
+  "field.exchange_rate": "Kiwango cha Ubadilishaji",
+  "field.reference_no": "Na. ya Rejea",
+  "field.description": "Maelezo",
+  "field.line_description": "Maelezo ya Mstari",
+  "field.published": "Imechapishwa",
+  "field.categories": "Makundi",
+  "field.expense_account": "Akaunti ya Matumizi",
+  "field.publish": "Chapisha",
+  "field.status": "Hali",
+  "field.status.draft": "Rasimu",
+  "field.status.published": "Imechapishwa",
+  "field.created_at": "Tarehe ya kuundwa"
+}

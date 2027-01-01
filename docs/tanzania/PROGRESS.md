@@ -8,15 +8,16 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 | 2. Tax identity | Done and tested |
 | 3. Mark as paid with proof, WhatsApp, larger amounts | Done and tested |
 | 3b. Online payments (optional extra) | Done. Hidden until a provider is set up. Tested against stand-in gateways only |
-| 4. Withholding tax | Done and tested |
-| 5. Swahili | Not started |
+| 4. Withholding tax (payments and expenses) | Done and tested |
+| 5. Swahili | Done and tested. Wording still needs a check by an accountant who works in Swahili |
 | 6. Offline desktop app | Not started. Local file storage is ready |
 | 7. Payroll | Not started |
 | 8. Counter sales | Not started |
 
 ## Next step
 
-Start stage 5: the English and Swahili switch.
+Start stage 6: offline and desktop. First decide how an office runs it: a copy on one office computer that others
+reach over the office network, or a hosted app that queues work while offline.
 
 Stage 3b follow-up, only if a client wants online payments: put each provider's sandbox keys under Preferences, Payment Methods,
 register the callback address shown there, and make one real test payment per network. ClickPesa has no separate
@@ -33,10 +34,12 @@ test address, so its test mode uses the same one as live.
 
 - The reference typed on a supplier payment was never saved.
 - Warehouse transfers of any item with a known cost were refused.
+- A number typed by hand stopped every automatic invoice that reached it, including recurring ones. Used numbers are now skipped.
 
 ## Known limits
 
-- Withholding tax is recorded when a payment is recorded. Expenses paid on the spot have no withholding yet, so use a bill.
+- Swahili covers the app and its reports. Invoices, PDFs and customer emails stay in English (labels can be changed per template).
+- Starting data (account names, the sample tax rates) is created in English. Each office can rename it.
 - The withholding rates offered are in `containers/PaymentProof/constants.ts` (1 July 2026 rates). They only fill in the amount. Check them every July.
 - The list of withheld tax has no PDF, only CSV. Certificates come from the TRA, not from this app.
 - Files kept on the server (`ATTACHMENTS_LOCAL_PATH`) must be backed up together with the database.
@@ -49,6 +52,12 @@ test address, so its test mode uses the same one as live.
 
 - VAT is calculated before a discount given on the whole document. Use line discounts until this is changed.
 - A credit note with a whole-document discount can be applied for more than its total (original behaviour).
+
+## Swahili
+
+- Screens: `packages/webapp/src/lang/sw/index.json`. Words written in the code: `sw/phrases.json`, used through `tx()` in `lang/locale.ts`.
+- Server: `packages/server/src/i18n/sw`. `swahili.spec.ts` fails when a phrase or a placeholder is missing.
+- Files in `ee` folders are left as they are, so a few of their labels stay in English.
 
 ## How to run the tests
 

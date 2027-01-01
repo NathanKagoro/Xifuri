@@ -1,6 +1,7 @@
 import { Intent, Menu, MenuDivider, MenuItem } from '@blueprintjs/core';
 import type { PdfTemplateResponse } from '@bigcapital/sdk-ts';
 import { safeCallback } from '@/utils';
+import { tx } from '@/lang/locale';
 
 /** PDF template row as returned by the templates list endpoint. */
 export interface BrandingTemplateRow extends PdfTemplateResponse {
@@ -31,19 +32,19 @@ export function ActionsMenu({
       {!original.default && (
         <>
           <MenuItem
-            text={'Mark as Default'}
+            text={tx('Mark as Default')}
             onClick={safeCallback(onMarkDefaultTemplate, original)}
           />
           <MenuDivider />
         </>
       )}
       <MenuItem
-        text={'Edit Template'}
+        text={tx('Edit Template')}
         onClick={safeCallback(onEditTemplate, original)}
       />
       <MenuDivider />
       <MenuItem
-        text={'Delete Template'}
+        text={tx('Delete Template')}
         intent={Intent.DANGER}
         onClick={safeCallback(onDeleteTemplate, original)}
       />

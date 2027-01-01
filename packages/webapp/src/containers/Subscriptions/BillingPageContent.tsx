@@ -12,6 +12,7 @@ import {
   subscriptionKeys,
   useSyncStripeCheckoutSession,
 } from '@/hooks/query/subscription';
+import { tx } from '@/lang/locale';
 
 export function BillingPageContent() {
   const { isLoading, mainSubscription } = useBillingPageBoot();
@@ -30,7 +31,7 @@ export function BillingPageContent() {
 
     if (checkout === 'cancel') {
       AppToaster.show({
-        message: 'Checkout was canceled.',
+        message: tx('Checkout was canceled.'),
         intent: Intent.NONE,
       });
       return;
@@ -48,14 +49,15 @@ export function BillingPageContent() {
             queryKey: subscriptionKeys.all(),
           });
           AppToaster.show({
-            message: 'The subscription has been activated.',
+            message: tx('The subscription has been activated.'),
             intent: Intent.SUCCESS,
           });
         })
         .catch(() => {
           AppToaster.show({
-            message:
+            message: tx(
               'Your subscription is still processing. Please refresh in a moment.',
+            ),
             intent: Intent.WARNING,
           });
         });
@@ -75,7 +77,9 @@ export function BillingPageContent() {
   return (
     <Box className={styles.root}>
       <Text className={`${NS}-text-muted`} style={{ marginTop: '1rem' }}>
-        Only pay for what you really need. Go comes with 24/7 customer support.
+        {tx(
+          'Only pay for what you really need. Go comes with 24/7 customer support.',
+        )}
       </Text>
 
       {mainSubscription && (

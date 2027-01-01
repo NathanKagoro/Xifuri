@@ -11,6 +11,7 @@ import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
 import { PaymentGatewaysSettings } from '@/containers/MobilePayments/PaymentGatewaysSettings';
 import { useChangePreferencesPageTitle } from '@/hooks/state';
+import { tx } from '@/lang/locale';
 
 /**
  * Payment methods page.
@@ -19,7 +20,7 @@ export function PreferencesPaymentMethodsPage() {
   const changePageTitle = useChangePreferencesPageTitle();
 
   useEffect(() => {
-    changePageTitle('Payment Methods');
+    changePageTitle(tx('Payment Methods'));
   }, [changePageTitle]);
 
   return (

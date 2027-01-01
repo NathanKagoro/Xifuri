@@ -9,10 +9,11 @@ import { ItemsEntriesTable } from '@/containers/Entries/ItemsEntriesTable';
 import { ITEM_TYPE } from '@/containers/Entries/utils';
 import { useFeatureCan } from '@/hooks/state';
 import { TaxType } from '@/interfaces/TaxRates';
+import { tx } from '@/lang/locale';
 
 const TAX_TYPE_OPTIONS = [
-  { key: TaxType.Inclusive, label: 'Tax inclusive' },
-  { key: TaxType.Exclusive, label: 'Tax exclusive' },
+  { key: TaxType.Inclusive, label: tx('Tax inclusive') },
+  { key: TaxType.Exclusive, label: tx('Tax exclusive') },
 ];
 
 export function RecurringInvoiceItemsField() {

@@ -19,6 +19,7 @@ import {
   Choose,
 } from '@/components';
 import { getColumnWidth } from '@/utils';
+import { tx } from '@/lang/locale';
 
 interface CreditNoteMenuItemPayload {
   onReconcile: () => void;
@@ -80,7 +81,7 @@ export const useCreditNoteReadOnlyEntriesColumns = () => {
       },
       {
         id: 'discount',
-        Header: 'Discount',
+        Header: tx('Discount'),
         accessor: 'discountFormatted',
         align: 'right',
         disableSortBy: true,

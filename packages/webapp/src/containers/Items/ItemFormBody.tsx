@@ -27,6 +27,7 @@ import { FormattedMessage as T } from '@/components';
 import { TaxRatesSelect } from '@/components/TaxRates/TaxRatesSelect';
 import { ACCOUNT_PARENT_TYPE } from '@/constants/accountTypes';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
+import { tx } from '@/lang/locale';
 
 type CheckboxField = {
   name: string;
@@ -112,7 +113,11 @@ function ItemFormBodyInner() {
           </FFormGroup>
 
           {/*------------- Sell Tax Rate ------------- */}
-          <FFormGroup name={'sellTaxRateId'} label={'Tax Rate'} inline={true}>
+          <FFormGroup
+            name={'sellTaxRateId'}
+            label={tx('Tax Rate')}
+            inline={true}
+          >
             <TaxRatesSelect
               name={'sellTaxRateId'}
               items={taxRates}
@@ -205,7 +210,7 @@ function ItemFormBodyInner() {
           {/*------------- Purchase Tax Rate ------------- */}
           <FFormGroup
             name={'purchaseTaxRateId'}
-            label={'Tax Rate'}
+            label={tx('Tax Rate')}
             inline={true}
           >
             <TaxRatesSelect

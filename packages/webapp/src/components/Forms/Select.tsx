@@ -9,11 +9,12 @@ import clsx from 'classnames';
 import React from 'react';
 import styled from 'styled-components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 function selectInput(props) {
   return ({ text }) => (
     <SelectButton
-      text={text || props.placeholder || 'Select an item ...'}
+      text={text || props.placeholder || tx('Select an item ...')}
       disabled={props.disabled || false}
       {...props.buttonProps}
       className={clsx({ 'is-selected': !!text }, props.className)}

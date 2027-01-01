@@ -13,6 +13,7 @@ import {
   FormatNumber,
 } from '@/components';
 import { NS } from '@/constants/classes';
+import { tx } from '@/lang/locale';
 
 export function PaymentReceiveFormFootetRight() {
   const { formattedSubtotal, formattedTotal } = usePaymentReceiveTotals();
@@ -31,7 +32,7 @@ export function PaymentReceiveFormFootetRight() {
         textStyle={TotalLineTextStyle.Bold}
       />
       <TotalLine
-        title={'Exceeded Amount'}
+        title={tx('Exceeded Amount')}
         value={<FormatNumber value={exceededAmount} noZero={false} />}
         textStyle={TotalLineTextStyle.Regular}
       />

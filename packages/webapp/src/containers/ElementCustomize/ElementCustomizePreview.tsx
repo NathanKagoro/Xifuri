@@ -5,6 +5,7 @@ import type { WithDrawerActionsProps } from '@/containers/Drawer/withDrawerActio
 import { Stack } from '@/components';
 import { useDrawerContext } from '@/components/Drawer/DrawerProvider';
 import { withDrawerActions } from '@/containers/Drawer/withDrawerActions';
+import { tx } from '@/lang/locale';
 
 function ElementCustomizePreviewRoot({ closeDrawer }: WithDrawerActionsProps) {
   const { name } = useDrawerContext();
@@ -22,7 +23,7 @@ function ElementCustomizePreviewRoot({ closeDrawer }: WithDrawerActionsProps) {
       }}
     >
       <ElementCustomizeHeader
-        label={'Preview'}
+        label={tx('Preview')}
         closeButton
         onClose={handleCloseBtnClick}
       />

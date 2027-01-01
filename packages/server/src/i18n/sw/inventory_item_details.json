@@ -1,0 +1,15 @@
+{
+  "sheet_name": "Maelezo ya Bidhaa za Stoo",
+  "opening_balance": "Salio la kuanzia",
+  "closing_balance": "Salio la mwisho",
+  "date": "Tarehe",
+  "transaction_type": "Aina ya muamala",
+  "transaction_number": "Muamala #",
+  "quantity": "Idadi",
+  "rate": "Bei",
+  "total": "Jumla",
+  "value": "Thamani",
+  "profit_margin": "Kiwango cha Faida",
+  "running_quantity": "Idadi inayoendelea",
+  "running_value": "Thamani Inayoendelea"
+}

@@ -28,6 +28,7 @@ import {
   useActivateTaxRate,
   useInactivateTaxRate,
 } from '@/hooks/query/tax-rates';
+import { tx } from '@/lang/locale';
 
 interface TaxRateDetailsContentActionsBarInnerProps
   extends Pick<WithDialogActionsProps, 'openDialog'>,
@@ -59,13 +60,13 @@ function TaxRateDetailsContentActionsBarInner({
     activateTaxRateMutate(taxRateId)
       .then(() => {
         AppToaster.show({
-          message: 'The tax rate has been activated successfully.',
+          message: tx('The tax rate has been activated successfully.'),
           intent: Intent.SUCCESS,
         });
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });
@@ -75,13 +76,13 @@ function TaxRateDetailsContentActionsBarInner({
     inactivateTaxRateMutate(taxRateId)
       .then(() => {
         AppToaster.show({
-          message: 'The tax rate has been inactivated successfully.',
+          message: tx('The tax rate has been inactivated successfully.'),
           intent: Intent.SUCCESS,
         });
       })
       .catch(() => {
         AppToaster.show({
-          message: 'Something went wrong.',
+          message: tx('Something went wrong.'),
           intent: Intent.DANGER,
         });
       });
@@ -94,7 +95,7 @@ function TaxRateDetailsContentActionsBarInner({
           <Button
             className={Classes.MINIMAL}
             icon={<Icon icon="pen-18" />}
-            text={'Edit Tax Rate'}
+            text={tx('Edit Tax Rate')}
             onClick={handleEditTaxRate}
           />
         </Can>
@@ -102,7 +103,7 @@ function TaxRateDetailsContentActionsBarInner({
           <NavbarDivider />
           <Button
             className={Classes.MINIMAL}
-            text={'Delete'}
+            text={tx('Delete')}
             icon={<Icon icon={'trash-16'} iconSize={16} />}
             intent={Intent.DANGER}
             onClick={handleDeleteTaxRate}
@@ -122,13 +123,13 @@ function TaxRateDetailsContentActionsBarInner({
               <Menu>
                 {!taxRate?.active && (
                   <MenuItem
-                    text={'Activate Tax Rate'}
+                    text={tx('Activate Tax Rate')}
                     onClick={handleActivateTaxRate}
                   />
                 )}
                 {!!taxRate?.active && (
                   <MenuItem
-                    text={'Inactivate Tax Rate'}
+                    text={tx('Inactivate Tax Rate')}
                     onClick={handleInactivateTaxRate}
                   />
                 )}

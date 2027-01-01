@@ -8,6 +8,7 @@ import { AppToaster } from '@/components';
 import { withAlertActions } from '@/containers/Alert/withAlertActions';
 import { withAlertStoreConnect } from '@/containers/Alert/withAlertStoreConnect';
 import { usePauseFeedsBankAccount } from '@/hooks/query/banking';
+import { tx } from '@/lang/locale';
 
 interface PauseFeedsBankAccountAlertProps
   extends Pick<WithAlertActionsProps, 'closeAlert'>,
@@ -42,7 +43,7 @@ function PauseFeedsBankAccountAlert({
     pauseBankAccountFeeds({ bankAccountId })
       .then(() => {
         AppToaster.show({
-          message: 'The bank feeds of the bank account has been paused.',
+          message: tx('The bank feeds of the bank account has been paused.'),
           intent: Intent.SUCCESS,
         });
       })
@@ -55,7 +56,7 @@ function PauseFeedsBankAccountAlert({
   return (
     <Alert
       cancelButtonText={intl.get('cancel')}
-      confirmButtonText={'Pause bank feeds'}
+      confirmButtonText={tx('Pause bank feeds')}
       intent={Intent.WARNING}
       isOpen={isOpen}
       onCancel={handleCancelActivateItem}
@@ -63,8 +64,9 @@ function PauseFeedsBankAccountAlert({
       onConfirm={handleConfirmItemActivate}
     >
       <p>
-        Are you sure want to pause bank feeds syncing of this bank account, you
-        can always resume it again?
+        {tx(
+          'Are you sure want to pause bank feeds syncing of this bank account, you can always resume it again?',
+        )}
       </p>
     </Alert>
   );

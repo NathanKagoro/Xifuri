@@ -5,6 +5,7 @@ import { Dialog, DialogSuspense } from '@/components';
 import withDialogRedux, {
   type DialogBaseProps,
 } from '@/components/DialogReduxConnect';
+import { tx } from '@/lang/locale';
 
 interface StripePreSetupDialogRootProps {
   dialogName: string;
@@ -26,7 +27,7 @@ function StripePreSetupDialogRoot({
       name={dialogName}
       isOpen={isOpen}
       payload={payload}
-      title={'Connect a Stripe account to accept card payments'}
+      title={tx('Connect a Stripe account to accept card payments')}
       canEscapeJeyClose={true}
       autoFocus={true}
       style={{ width: 500 }}

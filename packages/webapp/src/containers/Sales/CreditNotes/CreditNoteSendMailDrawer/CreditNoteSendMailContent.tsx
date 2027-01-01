@@ -6,6 +6,7 @@ import { CreditNoteSendMailFields } from './CreditNoteSendMailFields';
 import { CreditNoteSendMailForm } from './CreditNoteSendMailForm';
 import { CreditNoteSendMailPreviewTabs } from './CreditNoteSendMailPreview';
 import { Stack } from '@/components';
+import { tx } from '@/lang/locale';
 
 export function CreditNoteSendMailContent() {
   return (
@@ -13,7 +14,7 @@ export function CreditNoteSendMailContent() {
       <CreditNoteSendMailBoot>
         <CreditNoteSendMailForm>
           <SendMailViewLayout
-            header={<SendMailViewHeader label={'Send Credit Note Mail'} />}
+            header={<SendMailViewHeader label={tx('Send Credit Note Mail')} />}
             fields={<CreditNoteSendMailFields />}
             preview={<CreditNoteSendMailPreviewTabs />}
           />

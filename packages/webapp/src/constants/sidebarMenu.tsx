@@ -30,6 +30,7 @@ import {
   ISidebarMenuItemType,
   ISidebarMenuOverlayIds,
 } from '@/containers/Dashboard/Sidebar/interfaces';
+import { tx } from '@/lang/locale';
 
 export interface SidebarMenuItemPermission {
   subject: string;
@@ -465,7 +466,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
                 type: ISidebarMenuItemType.Link,
               },
               {
-                text: 'Tax Rates',
+                text: tx('Tax Rates'),
                 href: '/tax-rates',
                 type: ISidebarMenuItemType.Link,
                 feature: Features.SalesTax,
@@ -526,7 +527,7 @@ export const SidebarMenu: SidebarMenuItem[] = [
             },
           },
           {
-            text: 'Rules',
+            text: tx('Rules'),
             href: '/bank-rules',
             type: ISidebarMenuItemType.Link,
           },
@@ -812,11 +813,11 @@ export const SidebarMenu: SidebarMenuItem[] = [
             ],
           },
           {
-            text: 'Taxes',
+            text: tx('Taxes'),
             type: ISidebarMenuItemType.Group,
             children: [
               {
-                text: 'Sales Tax Liability Summary',
+                text: tx('Sales Tax Liability Summary'),
                 href: '/financial-reports/sales-tax-liability-summary',
                 type: ISidebarMenuItemType.Link,
                 feature: Features.SalesTax,

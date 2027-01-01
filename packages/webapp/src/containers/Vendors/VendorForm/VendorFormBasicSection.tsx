@@ -17,6 +17,7 @@ import {
   Stack,
 } from '@/components';
 import { useAutofocus } from '@/hooks';
+import { tx } from '@/lang/locale';
 
 export function VendorFormBasicSection() {
   const firstNameFieldRef = useAutofocus<HTMLInputElement>();
@@ -24,7 +25,7 @@ export function VendorFormBasicSection() {
 
   return (
     <Box data-section-id="primary">
-      <VendorFormSectionTitle>Vendor details</VendorFormSectionTitle>
+      <VendorFormSectionTitle>{tx('Vendor details')}</VendorFormSectionTitle>
 
       {/**----------- Contact name -----------*/}
       <FFormGroup
@@ -66,8 +67,10 @@ export function VendorFormBasicSection() {
 
       <FFormGroup
         name={'code'}
-        label={'Vendor Code'}
-        helperText="Add a unique account number to identify, reference and search for the contact."
+        label={tx('Vendor Code')}
+        helperText={tx(
+          'Add a unique account number to identify, reference and search for the contact.',
+        )}
         inline
         fastField
       >
@@ -99,7 +102,7 @@ export function VendorFormBasicSection() {
       <FFormGroup
         name={'displayName'}
         label={intl.get('display_name')}
-        helperText="This is the name that appears on invoices and emails."
+        helperText={tx('This is the name that appears on invoices and emails.')}
         inline
         fastField
       >

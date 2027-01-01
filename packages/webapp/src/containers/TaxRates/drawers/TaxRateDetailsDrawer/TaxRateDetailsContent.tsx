@@ -2,6 +2,7 @@ import { TaxRateDetailsContentActionsBar } from './TaxRateDetailsContentActionsB
 import { TaxRateDetailsContentBoot } from './TaxRateDetailsContentBoot';
 import { TaxRateDetailsContentDetails } from './TaxRateDetailsContentDetails';
 import { DrawerBody, DrawerHeaderContent } from '@/components';
+import { tx } from '@/lang/locale';
 
 interface TaxRateDetailsContentProps {
   name: string;
@@ -14,7 +15,7 @@ export function TaxRateDetailsContent({
 }: TaxRateDetailsContentProps) {
   return (
     <TaxRateDetailsContentBoot taxRateId={taxRateId}>
-      <DrawerHeaderContent name={name} title={'Tax Rate Details'} />
+      <DrawerHeaderContent name={name} title={tx('Tax Rate Details')} />
       <TaxRateDetailsContentActionsBar />
 
       <DrawerBody>

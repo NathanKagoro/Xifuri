@@ -13,6 +13,7 @@ import intl from 'react-intl-universal';
 import type { User } from '@bigcapital/sdk-ts';
 import { FormattedMessage as T, Icon, If } from '@/components';
 import { safeCallback, firstLettersArgs } from '@/utils';
+import { tx } from '@/lang/locale';
 
 // The SDK User type is narrower than what the runtime exposes; preserve the
 // legacy property accesses (inviteAcceptedAt, fullName) by widening.
@@ -78,7 +79,7 @@ export function ActionsMenu({
 
       <If condition={!original.inviteAcceptedAt}>
         <MenuItem
-          text={'Resend invitation'}
+          text={tx('Resend invitation')}
           onClick={safeCallback(onResendInvitation, original)}
           icon={<Icon icon="send" iconSize={16} />}
         />

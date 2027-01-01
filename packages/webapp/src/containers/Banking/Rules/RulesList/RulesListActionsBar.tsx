@@ -17,6 +17,7 @@ import {
 import { AbilitySubject, BankRuleAction } from '@/constants/abilityOption';
 import { DialogsName } from '@/constants/dialogs';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
+import { tx } from '@/lang/locale';
 
 function RulesListActionsBarRoot({
   // #withDialogActions
@@ -46,7 +47,7 @@ function RulesListActionsBarRoot({
               minimal
               intent={Intent.PRIMARY}
               icon="floppy-disk"
-              text="Submit Order"
+              text={tx('Submit Order')}
               loading={isSavingOrder}
               disabled={!canReorderBankRules}
               onClick={submitOrder}
@@ -54,7 +55,7 @@ function RulesListActionsBarRoot({
             <Button
               minimal
               icon="undo"
-              text="Revert"
+              text={tx('Revert')}
               disabled={isSavingOrder}
               onClick={revertOrder}
             />
@@ -64,7 +65,7 @@ function RulesListActionsBarRoot({
             <Button
               className={Classes.MINIMAL}
               icon={<Icon icon="plus" />}
-              text={'New Bank Rule'}
+              text={tx('New Bank Rule')}
               onClick={handleCreateBtnClick}
             />
           </Can>

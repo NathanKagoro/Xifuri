@@ -23,6 +23,7 @@ import { useDialogContext } from '@/components/Dialog/DialogProvider';
 import { useDateInputFormatter } from '@/hooks';
 import { useDialogActions } from '@/hooks/state';
 import { useClipboard } from '@/hooks/utils/useClipboard';
+import { tx } from '@/lang/locale';
 
 export function SharePaymentLinkFormContent() {
   const { url } = useSharePaymentLink();
@@ -46,15 +47,15 @@ export function SharePaymentLinkFormContent() {
         <Stack spacing={0}>
           <FFormGroup
             name={'publicity'}
-            label={'Visibility'}
+            label={tx('Visibility')}
             style={{ marginBottom: 10 }}
             inline
           >
             <FSelect
               name={'publicity'}
               items={[
-                { value: 'private', text: 'Private' },
-                { value: 'public', text: 'Public' },
+                { value: 'private', text: tx('Private') },
+                { value: 'public', text: tx('Public') },
               ]}
               input={({
                 activeItem,
@@ -68,7 +69,7 @@ export function SharePaymentLinkFormContent() {
                 value?: unknown;
               }) => (
                 <Button
-                  text={text || 'Select an item ...'}
+                  text={text || tx('Select an item ...')}
                   rightIcon={<Icon icon={'caret-down-16'} iconSize={16} />}
                   minimal
                 />
@@ -79,17 +80,17 @@ export function SharePaymentLinkFormContent() {
           </FFormGroup>
 
           <p className={Classes.TEXT_MUTED} style={{ marginBottom: 20 }}>
-            Select an expiration date and generate the link to share it with
-            your customer. Remember that anyone who has access to this link can
-            view, print or download it.
+            {tx(
+              'Select an expiration date and generate the link to share it with your customer. Remember that anyone who has access to this link can view, print or download it.',
+            )}
           </p>
 
           <FFormGroup
             name={'expiryDate'}
-            label={'Expiration Date'}
-            helperText={
-              'By default, the link is set to expire 90 days from today.'
-            }
+            label={tx('Expiration Date')}
+            helperText={tx(
+              'By default, the link is set to expire 90 days from today.',
+            )}
             fastField
           >
             <FDateInput
@@ -108,13 +109,16 @@ export function SharePaymentLinkFormContent() {
           {url && (
             // `name` is not part of Blueprint's `IFormGroupProps` and was
             // silently ignored; dropped here to satisfy the typings.
-            <FormGroup label={'Payment Link'}>
+            <FormGroup label={tx('Payment Link')}>
               <InputGroup
                 name={'link'}
                 value={url}
                 disabled
                 leftElement={
-                  <Tooltip content="Copy to clipboard" position={Position.TOP}>
+                  <Tooltip
+                    content={tx('Copy to clipboard')}
+                    position={Position.TOP}
+                  >
                     <Button
                       onClick={handleCopyBtnClick}
                       minimal
@@ -132,18 +136,18 @@ export function SharePaymentLinkFormContent() {
         <DialogFooterActions>
           {url ? (
             <Button intent={Intent.PRIMARY} onClick={handleCopyBtnClick}>
-              Copy Link
+              {tx('Copy Link')}
             </Button>
           ) : (
             <>
-              <Button onClick={handleCancelBtnClick}>Cancel</Button>
+              <Button onClick={handleCancelBtnClick}>{tx('Cancel')}</Button>
               <Button
                 type={'submit'}
                 intent={Intent.PRIMARY}
                 loading={isSubmitting}
                 style={{ minWidth: 100 }}
               >
-                Generate
+                {tx('Generate')}
               </Button>
             </>
           )}
