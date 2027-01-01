@@ -40,6 +40,7 @@ test address, so its test mode uses the same one as live.
 
 - The reference typed on a supplier payment was never saved.
 - Warehouse transfers of any item with a known cost were refused.
+- Mark as paid did nothing, without a message, right after making an invoice. It opened before its number had loaded.
 - VAT was charged before a discount on the whole document. Documents made before the fix keep their VAT until they are edited.
 - A printed invoice with taxed and untaxed lines showed VAT on all of them.
 - A discounted credit note could be applied for more than its total.
@@ -75,6 +76,12 @@ nobody sees (packages, storage keys, tokens) keep the old one. The repository is
 - Approving writes it in the books on the last day of the month. Each amount is then marked as paid by itself.
 - Roles do not see payroll until an admin allows it, since it shows what everyone earns.
 - Not included: benefits in kind, leave, PSSSF, the rates of Zanzibar, and sending payslips by email.
+
+## Tutorial mode
+
+`containers/Tutorial`. The homepage offers it once, and it stays under Help. `lessons.ts` holds the steps, the element each
+one points at, and when it is done. Texts are `tutorial.*` in the language files. Lessons follow the role of the user, and
+the office computer has two more steps. Progress is kept on the device. `e2e/tz-tutorial.spec.ts` does every lesson.
 
 ## Offline
 

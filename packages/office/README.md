@@ -12,6 +12,7 @@ office WiFi or cable. It needs no internet.
 3. Damana Accounting opens. Sign up and set up the company. Only this first person can sign up. Everyone else is invited.
 4. Preferences, Office computer shows the address for the other computers, such as `http://192.168.1.20:8080`.
 5. Preferences, Users invites the others. Without an email account, copy each link from the Office computer page.
+6. Start the tutorial on the homepage, or from Help. It goes through the first steps on the real screens.
 
 Ask whoever manages the router to always give this computer the same address. Otherwise the address can change after the
 router restarts.

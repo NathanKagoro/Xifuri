@@ -34,6 +34,7 @@ import { withDashboard } from '@/containers/Dashboard/withDashboard';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
 import { QuickNewDropdown } from '@/containers/QuickNewDropdown/QuickNewDropdown';
+import { useTutorial } from '@/containers/Tutorial/tutorialStore';
 import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUniversalSearchActions';
 import { useNotificationsUnreadCount } from '@/hooks/query/notifications';
 import { useDrawerActions } from '@/hooks/state/dashboard';
@@ -71,6 +72,7 @@ function DashboardTopbar({
 }: DashboardTopbarProps) {
   const history = useHistory();
   const { openDrawer } = useDrawerActions();
+  const { openTutorial } = useTutorial();
   const { data: unreadCount = 0 } = useNotificationsUnreadCount();
 
   const handlerClickEditView = () => {
@@ -172,6 +174,10 @@ function DashboardTopbar({
             <Popover
               content={
                 <Menu>
+                  <MenuItem
+                    text={intl.get('tutorial.title')}
+                    onClick={openTutorial}
+                  />
                   <MenuItem
                     text={tx('Keyboard shortcuts')}
                     onClick={() => openDialog(DialogsName.KeyboardShortcutForm)}

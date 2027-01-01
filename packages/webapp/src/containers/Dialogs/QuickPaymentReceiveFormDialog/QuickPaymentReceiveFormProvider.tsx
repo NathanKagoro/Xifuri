@@ -89,7 +89,12 @@ function QuickPaymentReceiveFormProvider({
 
   return (
     <DialogContent
-      isLoading={isAccountsLoading || isInvoiceLoading || isBranchesLoading}
+      isLoading={
+        isAccountsLoading ||
+        isInvoiceLoading ||
+        isBranchesLoading ||
+        isSettingsLoading
+      }
     >
       <QuickPaymentReceiveContext.Provider value={provider} {...props} />
     </DialogContent>

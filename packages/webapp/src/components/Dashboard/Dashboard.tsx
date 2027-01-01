@@ -12,6 +12,7 @@ import DrawersContainer from '@/components/DrawersContainer';
 import PreferencesPage from '@/components/Preferences/PreferencesPage';
 import { AlertsContainer } from '@/containers/AlertsContainer';
 import { Sidebar } from '@/containers/Dashboard/Sidebar/Sidebar';
+import { Tutorial } from '@/containers/Tutorial/Tutorial';
 import { DashboardUniversalSearch } from '@/containers/UniversalSearch/DashboardUniversalSearch';
 import { OfflineMode } from '@/offline/OfflineMode';
 
@@ -61,6 +62,7 @@ export default function Dashboard() {
       </Switch>
 
       <OfflineMode />
+      <Tutorial />
       <DashboardSockets />
       <DashboardUniversalSearch />
       <GlobalHotkeys />

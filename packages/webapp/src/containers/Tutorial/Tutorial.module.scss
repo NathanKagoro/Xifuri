@@ -1,0 +1,104 @@
+// Above dialogs and drawers, since some steps are in them.
+$above-dialogs: 50;
+
+.frame {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: $above-dialogs;
+  width: 340px;
+  max-width: calc(100vw - 32px);
+
+  &[data-side='left'] {
+    right: auto;
+    left: 24px;
+  }
+}
+
+.card {
+  max-height: calc(100vh - 48px);
+  padding: 16px;
+  overflow-y: auto;
+  border-top: 3px solid #c9baa3;
+
+  p {
+    margin: 0 0 12px;
+  }
+}
+
+.head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 8px;
+
+  h3 {
+    margin: 0;
+    font-size: 16px;
+  }
+}
+
+.text {
+  margin-top: 14px !important;
+  font-size: 14px;
+  line-height: 1.5;
+}
+
+.back {
+  margin-bottom: 12px;
+}
+
+.foot {
+  display: flex;
+  gap: 8px;
+}
+
+.space {
+  flex: 1;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ring {
+  position: fixed;
+  z-index: $above-dialogs - 1;
+  display: none;
+  border-radius: 6px;
+  box-shadow:
+    0 0 0 3px #c9baa3,
+    0 0 16px 4px rgba(201, 186, 163, 0.5);
+  pointer-events: none;
+  animation: glow 1.6s ease-in-out infinite alternate;
+}
+
+@keyframes glow {
+  from {
+    opacity: 1;
+  }
+
+  to {
+    opacity: 0.55;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ring {
+    animation: none;
+  }
+}
+
+.invite {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-bottom: 20px;
+
+  span {
+    flex: 1 1 240px;
+  }
+}
