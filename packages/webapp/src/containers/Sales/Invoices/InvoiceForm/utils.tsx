@@ -24,6 +24,7 @@ import {
 import {
   aggregateItemEntriesTaxRates,
   assignEntriesTaxAmount,
+  getShareAfterDiscount,
   getEntriesTotal,
 } from '@/containers/Entries/utils';
 import { getEntryBatchRequest } from '@/ee/batches/components/utils';
@@ -550,8 +551,11 @@ export const useInvoiceAggregatedTaxRates = (): AggregatedTaxRate[] => {
   );
   // Calculate the total tax amount of invoice entries.
   return React.useMemo(() => {
-    return aggregateTaxRates(values.entries) as AggregatedTaxRate[];
-  }, [aggregateTaxRates, values.entries]);
+    return aggregateTaxRates(
+      values.entries,
+      getShareAfterDiscount(values),
+    ) as AggregatedTaxRate[];
+  }, [aggregateTaxRates, values]);
 };
 
 /**
@@ -563,8 +567,8 @@ export const useInvoiceTotalTaxAmount = () => {
 
   return React.useMemo(() => {
     const filteredEntries = values.entries.filter((entry) => entry.taxAmount);
-    return sumBy(filteredEntries, 'taxAmount');
-  }, [values.entries]);
+    return sumBy(filteredEntries, 'taxAmount') * getShareAfterDiscount(values);
+  }, [values]);
 };
 
 /**

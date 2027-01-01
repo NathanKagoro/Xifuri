@@ -101,6 +101,7 @@ export class GetInvoicePaymentLinkMetaTransformer extends SaleInvoiceTransformer
       new GetInvoicePaymentLinkTaxEntryTransformer(),
       {
         subtotal: invoice.subtotal,
+        entries: invoice.entries,
         isInclusiveTax: invoice.isInclusiveTax,
         currencyCode: invoice.currencyCode,
       },

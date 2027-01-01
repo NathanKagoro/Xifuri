@@ -1,3 +1,4 @@
+import { splitDiscountByTaxRate } from '@/modules/TaxRates/documentDiscount';
 import { defaultTo } from 'lodash';
 import { ILedgerEntry } from '@/modules/Ledger/types/Ledger.types';
 import { Ledger } from '@/modules/Ledger/Ledger';
@@ -197,15 +198,17 @@ export class PaymentReceivedCashGL {
     ratio: number,
   ): ILedgerEntry[] => {
     return invoice.discountAmountLocal
-      ? [
-          {
-            ...this.cashEntriesCommonEntry,
-            debit: invoice.discountAmountLocal * ratio,
-            accountId: this.discountAccountId,
-            accountNormal: AccountNormal.CREDIT,
-            index: 1,
-          },
-        ]
+      ? splitDiscountByTaxRate(
+          invoice.entries,
+          invoice.discountAmountLocal * ratio,
+        ).map(({ amount, ...tax }) => ({
+          ...this.cashEntriesCommonEntry,
+          debit: amount,
+          accountId: this.discountAccountId,
+          accountNormal: AccountNormal.CREDIT,
+          index: 1,
+          ...tax,
+        }))
       : [];
   };
 

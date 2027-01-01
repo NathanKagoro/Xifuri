@@ -1,3 +1,4 @@
+import { splitDiscountByTaxRate } from '@/modules/TaxRates/documentDiscount';
 import * as R from 'ramda';
 import { ILedger } from '@/modules/Ledger/types/Ledger.types';
 import { AccountNormal } from '@/modules/Accounts/Accounts.types';
@@ -149,17 +150,18 @@ export class SaleReceiptGL {
    * Retrieves the discount GL entry.
    * @returns {ILedgerEntry}
    */
-  private getDiscountEntry = (): ILedgerEntry => {
-    const commonEntry = this.getIncomeGLCommonEntry();
-
-    return {
-      ...commonEntry,
-      debit: this.saleReceipt.discountAmountLocal,
+  private getDiscountEntries = (): ILedgerEntry[] =>
+    splitDiscountByTaxRate(
+      this.saleReceipt.entries,
+      this.saleReceipt.discountAmountLocal,
+    ).map(({ amount, ...tax }) => ({
+      ...this.getIncomeGLCommonEntry(),
+      debit: amount,
       accountId: this.discountAccountId,
       index: 1,
       accountNormal: AccountNormal.CREDIT,
-    };
-  };
+      ...tax,
+    }));
 
   /**
    * Retrieves the adjustment GL entry.
@@ -190,14 +192,14 @@ export class SaleReceiptGL {
       getItemEntry(e, index),
     );
     const depositEntry = this.getReceiptDepositEntry();
-    const discountEntry = this.getDiscountEntry();
+    const discountEntries = this.getDiscountEntries();
     const adjustmentEntry = this.getAdjustmentEntry();
 
     return [
       depositEntry,
       ...creditEntries,
       ...this.taxEntries,
-      discountEntry,
+      ...discountEntries,
       adjustmentEntry,
     ];
   };

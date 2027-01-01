@@ -290,6 +290,152 @@ describe('Tanzania VAT (e2e)', () => {
     });
   });
 
+  describe('Discount on the whole document', () => {
+    /** 200,000 taxed and 100,000 exempt, 10% off: VAT on 180,000. */
+    const discounted = (overrides: Record<string, any> = {}) => ({
+      discount: 10,
+      discountType: 'percentage',
+      entries: [
+        line({ rate: 200000, taxRateId: vat18 }),
+        line({ index: 2, rate: 100000 }),
+      ],
+      ...overrides,
+    });
+    const billBody = (overrides: Record<string, any> = {}) => ({
+      vendorId,
+      billDate: '2025-03-04',
+      dueDate: '2025-04-04',
+      billNumber: faker.string.uuid(),
+      open: true,
+      branchId: 1,
+      warehouseId: 1,
+      entries: [line({ taxRateId: vat18 })],
+      ...overrides,
+    });
+    const vatOf = (legs: any[]) =>
+      legs
+        .filter((leg) => leg.accountCode === '20006')
+        .reduce((sum, leg) => sum + leg.credit.amount - leg.debit.amount, 0);
+
+    it.each([
+      ['/sale-invoices', 'SaleInvoice', invoiceBody, 1],
+      ['/sale-receipts', 'SaleReceipt', receiptBody, 1],
+      ['/credit-notes', 'CreditNote', creditNoteBody, -1],
+      ['/vendor-credits', 'VendorCredit', vendorCreditBody, 1],
+      ['/bills', 'Bill', billBody, -1],
+    ] as [string, string, (body: any) => any, number][])(
+      'charges VAT on the price after the discount on %s',
+      async (path, type, body, sign) => {
+        for (const overrides of [
+          discounted(),
+          discounted({ discount: 30000, discountType: 'amount' }),
+        ]) {
+          const { id } = await send('post', path, body(overrides));
+          const legs = await fetchLegs(type, id);
+
+          expectBalanced(legs);
+          expect(vatOf(legs)).toBeCloseTo(sign * 32400, 2);
+          const document = await send('get', `${path}/${id}`);
+          expect(Number(document.total)).toBeCloseTo(302400, 2);
+        }
+      },
+    );
+
+    it('extracts VAT from a discounted price that includes it', async () => {
+      const { id } = await send(
+        'post',
+        '/sale-invoices',
+        invoiceBody(
+          discounted({
+            isInclusiveTax: true,
+            entries: [line({ rate: 236000, taxRateId: vat18 })],
+          }),
+        ),
+      );
+      const legs = await fetchLegs('SaleInvoice', id);
+      expectBalanced(legs);
+      expect(vatOf(legs)).toBeCloseTo(32400, 2);
+    });
+
+    it('charges the full VAT again when the discount is removed', async () => {
+      const body = invoiceBody(discounted());
+      const { id } = await send('post', '/sale-invoices', body);
+      await send('put', `/sale-invoices/${id}`, {
+        ...body,
+        discount: 0,
+      });
+      const legs = await fetchLegs('SaleInvoice', id);
+      expectBalanced(legs);
+      expect(vatOf(legs)).toBeCloseTo(36000, 2);
+    });
+
+    it('prints the VAT of the taxed lines only', async () => {
+      const { id } = await send(
+        'post',
+        '/sale-invoices',
+        invoiceBody(discounted()),
+      );
+      const { taxes } = await send('get', `/sale-invoices/${id}`);
+      expect(taxes).toHaveLength(1);
+      expect(Number(taxes[0].tax_rate_amount)).toBeCloseTo(32400, 2);
+    });
+
+    it('shows the discounted price in the VAT report', async () => {
+      const rate = await createTaxRate(18);
+      const before = await vatReport('2025-07-01', '2025-07-31');
+      await send(
+        'post',
+        '/sale-invoices',
+        invoiceBody(
+          discounted({
+            invoiceDate: '2025-07-01',
+            dueDate: '2025-08-01',
+            entries: [
+              line({ rate: 200000, taxRateId: rate }),
+              line({ index: 2, rate: 100000 }),
+            ],
+          }),
+        ),
+      );
+      const after = await vatReport('2025-07-01', '2025-07-31');
+      const get = (report: any, name: string) =>
+        Number(report.data.total?.[name]?.amount ?? 0);
+
+      expect(
+        get(after, 'taxable_amount') - get(before, 'taxable_amount'),
+      ).toBeCloseTo(180000, 2);
+      expect(get(after, 'tax_amount') - get(before, 'tax_amount')).toBeCloseTo(
+        32400,
+        2,
+      );
+    });
+
+    it('applies no more than the total of a credit note', async () => {
+      const { id: invoiceId } = await send(
+        'post',
+        '/sale-invoices',
+        invoiceBody({ entries: [line({ rate: 900000 })] }),
+      );
+      const { id } = await send(
+        'post',
+        '/credit-notes',
+        creditNoteBody(discounted()),
+      );
+      await send(
+        'post',
+        `/credit-notes/${id}/apply-invoices`,
+        { entries: [{ invoiceId, amount: 302401 }] },
+        400,
+      );
+      await send('post', `/credit-notes/${id}/apply-invoices`, {
+        entries: [{ invoiceId, amount: 302400 }],
+      });
+      const creditNote = await send('get', `/credit-notes/${id}`);
+      expect(Number(creditNote.credits_remaining)).toBeCloseTo(0, 2);
+      expect(creditNote.is_closed).toBe(true);
+    });
+  });
+
   describe('Printed documents', () => {
     it.each([
       ['/sale-receipts', receiptBody],

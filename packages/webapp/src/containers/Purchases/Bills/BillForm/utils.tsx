@@ -22,6 +22,7 @@ import {
   updateItemsEntriesTotal,
   ensureEntriesHaveEmptyLine,
   assignEntriesTaxAmount,
+  getShareAfterDiscount,
   aggregateItemEntriesTaxRates,
   isItemOrDescriptionEntry,
 } from '@/containers/Entries/utils';
@@ -387,8 +388,8 @@ export const useBillAggregatedTaxRates = () => {
   );
   // Calculate the total tax amount of bill entries.
   return React.useMemo(() => {
-    return aggregateTaxRates(values.entries);
-  }, [aggregateTaxRates, values.entries]);
+    return aggregateTaxRates(values.entries, getShareAfterDiscount(values));
+  }, [aggregateTaxRates, values]);
 };
 
 /**
@@ -469,11 +470,13 @@ export const useBillTotalTaxAmount = (): number => {
   const { values } = useFormikContext<BillFormValues>();
 
   return React.useMemo(() => {
-    return chain(values.entries)
-      .filter((entry) => Boolean(entry.taxAmount))
-      .sumBy('taxAmount')
-      .value();
-  }, [values.entries]);
+    return (
+      chain(values.entries)
+        .filter((entry) => Boolean(entry.taxAmount))
+        .sumBy('taxAmount')
+        .value() * getShareAfterDiscount(values)
+    );
+  }, [values]);
 };
 
 /**

@@ -233,6 +233,7 @@ export class SaleInvoiceTransformer extends Transformer {
   protected taxes = (invoice: SaleInvoice) => {
     return this.item(invoice.taxes, new SaleInvoiceTaxEntryTransformer(), {
       subtotal: invoice.subtotal,
+      entries: invoice.entries,
       isInclusiveTax: invoice.isInclusiveTax,
       currencyCode: invoice.currencyCode,
     });

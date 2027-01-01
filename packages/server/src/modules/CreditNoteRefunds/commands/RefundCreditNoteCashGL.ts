@@ -1,3 +1,4 @@
+import { splitDiscountByTaxRate } from '@/modules/TaxRates/documentDiscount';
 import { defaultTo } from 'lodash';
 import { ILedgerEntry } from '@/modules/Ledger/types/Ledger.types';
 import { Ledger } from '@/modules/Ledger/Ledger';
@@ -186,15 +187,17 @@ export class RefundCreditNoteCashGL {
     if (!discountAmountLocal) {
       return [];
     }
-    return [
-      {
-        ...this.cashEntriesCommonEntry,
-        credit: discountAmountLocal * this.refundRatio,
-        accountId: this.discountAccountId,
-        accountNormal: AccountNormal.CREDIT,
-        index: 1,
-      },
-    ];
+    return splitDiscountByTaxRate(
+      this.refundCreditNote.creditNote.entries,
+      discountAmountLocal * this.refundRatio,
+    ).map(({ amount, ...tax }) => ({
+      ...this.cashEntriesCommonEntry,
+      credit: amount,
+      accountId: this.discountAccountId,
+      accountNormal: AccountNormal.CREDIT,
+      index: 1,
+      ...tax,
+    }));
   }
 
   /**

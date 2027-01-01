@@ -1,3 +1,4 @@
+import { splitDiscountByTaxRate } from '@/modules/TaxRates/documentDiscount';
 import { ILedgerEntry } from '@/modules/Ledger/types/Ledger.types';
 import { CreditNote } from '../models/CreditNote';
 import { AccountNormal } from '@/interfaces/Account';
@@ -165,16 +166,18 @@ export class CreditNoteAccrualGL {
    * @param {number} discountAccountId
    * @returns {ILedgerEntry}
    */
-  private get discountEntry(): ILedgerEntry {
-    const commonEntry = this.creditNoteCommonEntry;
-
-    return {
-      ...commonEntry,
-      credit: this.creditNoteModel.discountAmountLocal,
+  private get discountEntries(): ILedgerEntry[] {
+    return splitDiscountByTaxRate(
+      this.creditNoteModel.entries,
+      this.creditNoteModel.discountAmountLocal,
+    ).map(({ amount, ...tax }) => ({
+      ...this.creditNoteCommonEntry,
+      credit: amount,
       accountId: this.discountAccountId,
       accountNormal: AccountNormal.CREDIT,
       index: 1,
-    };
+      ...tax,
+    }));
   }
 
   /**
@@ -209,12 +212,11 @@ export class CreditNoteAccrualGL {
     const itemsEntries = this.creditNoteModel.entries.map((entry, index) =>
       this.getCreditNoteItemEntry(entry, index),
     );
-    const discountEntry = this.discountEntry;
     const adjustmentEntry = this.adjustmentEntry;
 
     return [
       AREntry,
-      discountEntry,
+      ...this.discountEntries,
       adjustmentEntry,
       ...itemsEntries,
       ...this.taxEntries,

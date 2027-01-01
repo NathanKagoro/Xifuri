@@ -3,6 +3,7 @@ import moment from 'moment';
 import type { CreateRecurringInvoiceBody } from '@bigcapital/sdk-ts';
 import {
   assignEntriesTaxAmount,
+  getShareAfterDiscount,
   isItemOrDescriptionEntry,
 } from '@/containers/Entries/utils';
 import { TaxType } from '@/interfaces/TaxRates';
@@ -251,7 +252,8 @@ export function getRecurringInvoiceTotals(values: RecurringInvoiceFormValues) {
     (entry) =>
       toSafeNumber(entry.amount) || Number(entry.quantity) * Number(entry.rate),
   );
-  const taxAmount = sumBy(entries, 'taxAmount');
+  const taxAmount =
+    sumBy(entries, 'taxAmount') * getShareAfterDiscount({ ...values, entries });
   const discount =
     values.discountType === 'percentage'
       ? (subtotal * toSafeNumber(values.discount)) / 100

@@ -1,3 +1,4 @@
+import { sumBy } from 'lodash';
 import { Transformer } from '@/modules/Transformer/Transformer';
 import {
   getExlusiveTaxAmount,
@@ -61,6 +62,15 @@ export class SaleInvoiceTaxEntryTransformer extends Transformer {
    * @param taxEntry
    */
   protected taxRateAmount = (taxEntry) => {
+    // Only the lines of this rate have the tax, after their discounts.
+    if (this.options.entries) {
+      return sumBy(
+        this.options.entries.filter(
+          (entry) => entry.taxRateId === taxEntry.taxRateId,
+        ),
+        'taxAmount',
+      );
+    }
     const taxRate = this.taxRate(taxEntry);
 
     return this.options.isInclusiveTax

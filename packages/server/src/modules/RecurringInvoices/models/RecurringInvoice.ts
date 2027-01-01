@@ -1,3 +1,4 @@
+import { getDocumentDiscountShare } from '@/modules/TaxRates/documentDiscount';
 import { Model } from 'objection';
 import { sumBy } from 'lodash';
 import { DiscountType } from '@/common/types/Discount';
@@ -125,7 +126,9 @@ export class RecurringInvoice extends TenantBaseModel {
   }
 
   get taxAmount(): number {
-    return sumBy(this.entries || [], (entry) => entry.taxAmount);
+    const share = getDocumentDiscountShare(this, this.subtotal);
+
+    return sumBy(this.entries || [], (entry) => entry.taxAmount) * (1 - share);
   }
 
   get discountAmount(): number {

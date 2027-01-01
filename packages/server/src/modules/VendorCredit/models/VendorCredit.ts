@@ -19,6 +19,11 @@ import { InjectAttachable } from '@/modules/Attachments/decorators/InjectAttacha
  */
 const CREDIT_AMOUNT_SQL = `(
   COALESCE(AMOUNT, 0)
+  - CASE
+      WHEN DISCOUNT_TYPE = 'amount' THEN COALESCE(DISCOUNT, 0)
+      ELSE COALESCE(AMOUNT, 0) * (COALESCE(DISCOUNT, 0) / 100)
+    END
+  + COALESCE(ADJUSTMENT, 0)
   + CASE WHEN IS_INCLUSIVE_TAX THEN 0 ELSE COALESCE(TAX_AMOUNT_WITHHELD, 0) END
 )`;
 
@@ -155,11 +160,16 @@ export class VendorCredit extends TenantBaseModel {
   }
 
   /**
-   * Credit amount that can be applied or refunded, with its tax.
+   * Credit amount that can be applied or refunded, which is the total.
    * @returns {number}
    */
   get creditAmount(): number {
-    return this.amount + this.exclusiveTaxAmount;
+    return (
+      this.amount -
+      (this.discountAmount || 0) +
+      (this.adjustment || 0) +
+      this.exclusiveTaxAmount
+    );
   }
 
   /**

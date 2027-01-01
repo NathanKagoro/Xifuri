@@ -1,6 +1,7 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { keyBy, omit, sumBy } from 'lodash';
 import { ItemEntry } from '@/modules/TransactionItemEntry/models/ItemEntry';
+import { getDocumentDiscountShare } from './documentDiscount';
 import { TaxRateModel } from './models/TaxRate.model';
 import { TenantModelProxy } from '../System/models/TenantBaseModel';
 import { FeaturesManager } from '../Features/FeaturesManager';
@@ -24,10 +25,18 @@ export class ItemEntriesTaxTransactions {
    * @returns
    */
   public assocTaxAmountWithheldFromEntries = (model: any) => {
-    const entries = model.entries.map((entry) =>
-      this.itemEntryModel().fromJson(entry),
+    const toModels = (entries: any[]): ItemEntry[] =>
+      entries.map((entry) => this.itemEntryModel().fromJson(entry));
+
+    const documentDiscountShare = getDocumentDiscountShare(
+      model,
+      sumBy(toModels(model.entries), 'taxableAmount'),
     );
-    const taxAmountWithheld = sumBy(entries, 'taxAmount');
+    model.entries = model.entries.map((entry) => ({
+      ...entry,
+      documentDiscountShare,
+    }));
+    const taxAmountWithheld = sumBy(toModels(model.entries), 'taxAmount');
 
     // Always set the amount, so removing the tax on edit clears the old value.
     model.taxAmountWithheld = taxAmountWithheld || 0;

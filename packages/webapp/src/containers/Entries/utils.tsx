@@ -417,6 +417,29 @@ export const useComposeRowsOnRemoveTableRow = () => {
   );
 };
 
+interface DiscountedDocument {
+  entries: Array<{ amount?: string | number }>;
+  discount?: string | number | null;
+  discountType?: string;
+}
+
+/**
+ * The part of the VAT that stays after the discount of the whole document, from
+ * 0 to 1. The server calculates the same (documentDiscount.ts).
+ */
+export const getShareAfterDiscount = ({
+  entries,
+  discount,
+  discountType,
+}: DiscountedDocument): number => {
+  const subtotal = sumBy(entries, (entry) => Number(entry.amount) || 0);
+  const value = Number(discount) || 0;
+  if (value <= 0 || subtotal <= 0) return 1;
+
+  const share = discountType === 'percentage' ? value / 100 : value / subtotal;
+  return Math.max(1 - share, 0);
+};
+
 export interface AggregatedItemEntryTaxRate {
   taxRateId: string;
   taxRate: number;
@@ -430,11 +453,13 @@ export interface AggregatedItemEntryTaxRate {
  * @param {string} currencyCode -
  * @param {any} taxRates -
  * @param {any} entries -
+ * @param {number} share - The part that stays after the document discount.
  */
 export const aggregateItemEntriesTaxRates =
   (currencyCode: string, taxRates?: TaxRate[]) =>
   (
     entries: Array<{ taxRateId?: string | number }>,
+    share = 1,
   ): AggregatedItemEntryTaxRate[] => {
     const taxRatesById = keyBy(taxRates, 'id');
 
@@ -445,7 +470,7 @@ export const aggregateItemEntriesTaxRates =
     return Object.keys(groupedTaxRates).map((taxRateId) => {
       const taxRate = taxRatesById[taxRateId];
       const groupedEntries = groupedTaxRates[taxRateId];
-      const totalTaxAmount = sumBy(groupedEntries, 'taxAmount');
+      const totalTaxAmount = sumBy(groupedEntries, 'taxAmount') * share;
       const taxAmountFormatted = formattedAmount(totalTaxAmount, currencyCode);
 
       return {

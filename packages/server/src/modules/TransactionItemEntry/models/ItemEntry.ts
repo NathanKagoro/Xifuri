@@ -32,6 +32,9 @@ export class ItemEntry extends BaseModel {
 
   public adjustment: number;
 
+  /** Part that the discount of the whole document takes off, 0 to 1. */
+  public documentDiscountShare: number;
+
   public taxRateId: number;
 
   public warehouseId: number;
@@ -146,8 +149,8 @@ export class ItemEntry extends BaseModel {
   }
 
   /**
-   * Amount that the tax is calculated on, which is the amount after the line
-   * discount. It still includes the tax when the entry is tax inclusive.
+   * Amount after the line discount, and before the discount of the whole
+   * document. It still includes the tax when the entry is tax inclusive.
    * @returns {number}
    */
   get taxableAmount() {
@@ -163,15 +166,18 @@ export class ItemEntry extends BaseModel {
   }
 
   /**
-   * Tax amount withheld. Entries without a tax rate have no tax.
+   * Tax amount withheld, on the price after every discount. Entries without a
+   * tax rate have no tax.
    * @returns {number}
    */
   get taxAmount() {
     const taxRate = this.taxRate || 0;
+    const amount =
+      this.taxableAmount * (1 - (Number(this.documentDiscountShare) || 0));
 
     return this.isInclusiveTax
-      ? getInclusiveTaxAmount(this.taxableAmount, taxRate)
-      : getExlusiveTaxAmount(this.taxableAmount, taxRate);
+      ? getInclusiveTaxAmount(amount, taxRate)
+      : getExlusiveTaxAmount(amount, taxRate);
   }
 
   /**

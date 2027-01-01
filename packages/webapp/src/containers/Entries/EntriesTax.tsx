@@ -3,7 +3,11 @@ import { sumBy } from 'lodash';
 import React from 'react';
 import styled from 'styled-components';
 import { EntriesActionsBar } from './EntriesActionBar';
-import { aggregateItemEntriesTaxRates, assignEntriesTaxAmount } from './utils';
+import {
+  aggregateItemEntriesTaxRates,
+  assignEntriesTaxAmount,
+  getShareAfterDiscount,
+} from './utils';
 import type { TaxRate } from '@bigcapital/sdk-ts';
 import { FFormGroup, FSelect, TotalLine } from '@/components';
 import { Features } from '@/constants';
@@ -23,6 +27,8 @@ type TaxableEntry = {
 type TaxableFormValues = {
   currencyCode: string;
   inclusiveExclusiveTax: TaxType;
+  discount?: string | number;
+  discountType?: string;
   entries: TaxableEntry[];
 };
 
@@ -41,9 +47,10 @@ export function useEntriesExclusiveTaxAmount(): number {
   return React.useMemo(
     () =>
       values.inclusiveExclusiveTax === TaxType.Exclusive
-        ? sumBy(values.entries, (entry) => Number(entry.taxAmount) || 0)
+        ? sumBy(values.entries, (entry) => Number(entry.taxAmount) || 0) *
+          getShareAfterDiscount(values)
         : 0,
-    [values.entries, values.inclusiveExclusiveTax],
+    [values],
   );
 }
 
@@ -98,12 +105,12 @@ export function EntriesTaxTotalLines() {
   const taxEntries = React.useMemo(
     () =>
       taxRates
-        ? aggregateItemEntriesTaxRates(
-            values.currencyCode,
-            taxRates,
-          )(values.entries)
+        ? aggregateItemEntriesTaxRates(values.currencyCode, taxRates)(
+            values.entries,
+            getShareAfterDiscount(values),
+          )
         : [],
-    [taxRates, values.currencyCode, values.entries],
+    [taxRates, values],
   );
   return (
     <>

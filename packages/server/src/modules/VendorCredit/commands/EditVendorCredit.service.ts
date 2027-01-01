@@ -141,10 +141,9 @@ export class EditVendorCreditService {
     // and applied-to-bills amounts against the locked row.
     this.vendorCreditDTOTransform.validateCreditAmountNotBelowUsed(
       oldVendorCredit,
-      vendorCreditModel.amount +
-        (vendorCreditModel.isInclusiveTax
-          ? 0
-          : vendorCreditModel.taxAmountWithheld || 0),
+      this.vendorCreditModel().fromJson(vendorCreditModel as any, {
+        skipValidation: true,
+      }).creditAmount,
     );
     return { oldVendorCredit, vendorCreditModel };
   };
