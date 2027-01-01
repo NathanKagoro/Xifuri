@@ -11,7 +11,7 @@ export default registerAs('twoFactor', () => ({
   /**
    * Issuer name shown in authenticator apps.
    */
-  issuer: process.env.TWO_FACTOR_ISSUER || 'Bigcapital',
+  issuer: process.env.TWO_FACTOR_ISSUER || 'Damana Accounting',
 
   /**
    * WebAuthn Relying Party ID (domain without protocol or port).
@@ -25,7 +25,7 @@ export default registerAs('twoFactor', () => ({
   webauthnRpName:
     process.env.WEBAUTHN_RP_NAME ||
     process.env.TWO_FACTOR_ISSUER ||
-    'Bigcapital',
+    'Damana Accounting',
 
   /**
    * Comma-separated list of allowed WebAuthn origins (e.g. https://app.example.com).

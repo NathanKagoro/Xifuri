@@ -24,7 +24,7 @@ export function ImportFileMapping() {
         <ImportFileContainer>
           <p>
             {tx(
-              'Review and map the column headers in your csv/xlsx file with the Bigcapital fields.',
+              'Review and map the column headers in your csv/xlsx file with the Damana Accounting fields.',
             )}
           </p>
 
@@ -61,7 +61,7 @@ function ImportFileMappingGroup({
       <table className={clsx(`${NS}-html-table`, styles.table)}>
         <thead>
           <tr>
-            <th className={styles.label}>{tx('Bigcapital Fields')}</th>
+            <th className={styles.label}>{tx('Damana Accounting Fields')}</th>
             <th className={styles.field}>{tx('Sheet Column Headers')}</th>
           </tr>
         </thead>

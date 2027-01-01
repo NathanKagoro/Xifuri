@@ -33,9 +33,9 @@ export const loadConfig = async () => {
     return JSON.parse(readFileSync(inData(CONFIG), 'utf8'));
   }
   const config = {
-    port: Number(process.env.XIFURI_PORT) || 8080,
-    databasePort: Number(process.env.XIFURI_DATABASE_PORT) || 33806,
-    redisPort: Number(process.env.XIFURI_REDIS_PORT) || 33679,
+    port: Number(process.env.OFFICE_PORT) || 8080,
+    databasePort: Number(process.env.OFFICE_DATABASE_PORT) || 33806,
+    redisPort: Number(process.env.OFFICE_REDIS_PORT) || 33679,
     databasePassword: secret(),
     redisPassword: secret(),
     jwtSecret: secret(),

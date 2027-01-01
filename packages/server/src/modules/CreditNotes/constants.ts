@@ -93,7 +93,7 @@ export const defaultCreditNoteBrandingAttributes = {
   companyLogoUri: '',
 
   // # Company name
-  companyName: 'Bigcapital Technology, Inc.',
+  companyName: 'Karibu Consulting Ltd',
 
   // # Customer address
   showCustomerAddress: true,

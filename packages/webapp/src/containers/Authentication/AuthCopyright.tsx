@@ -1,5 +1,11 @@
-import { Icon } from '@/components/Icon';
+import intl from 'react-intl-universal';
+import { SOURCE_LINK } from '@/constants/source';
 
+/** Offers the source code, as the licence asks. */
 export function AuthCopyright() {
-  return <Icon width={122} height={22} icon={'bigcapital'} />;
+  return (
+    <a href={SOURCE_LINK} target="_blank" rel="noreferrer">
+      {intl.get('about.source')}
+    </a>
+  );
 }

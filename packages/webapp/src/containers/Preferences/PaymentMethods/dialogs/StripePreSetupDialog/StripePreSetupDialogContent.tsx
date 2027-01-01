@@ -37,7 +37,7 @@ export function StripePreSetupDialogContent() {
               <LayoutAutoIcon size={16} />
             </PaymentFeatureIcon>{' '}
             {tx(
-              "If you're already using Stripe, you can connect your Stripe account to Bigcapital.",
+              "If you're already using Stripe, you can connect your Stripe account to Damana Accounting.",
             )}
           </PaymentFeatureItem>
 

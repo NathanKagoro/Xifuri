@@ -14,22 +14,22 @@ import { after, before, test } from 'node:test';
 import { setTimeout as wait } from 'node:timers/promises';
 
 /**
- * Runs the whole app the way an office does. XIFURI_APP_DIR is the folder that
+ * Runs the whole app the way an office does. OFFICE_APP_DIR is the folder that
  * build.js made. On Windows the workflow runs it on the installed app, which
  * is already running as a service.
  */
-const appDir = process.env.XIFURI_APP_DIR;
-const isInstalled = process.env.XIFURI_IS_INSTALLED === 'true';
+const appDir = process.env.OFFICE_APP_DIR;
+const isInstalled = process.env.OFFICE_IS_INSTALLED === 'true';
 const dataDir =
-  process.env.XIFURI_DATA_DIR ?? mkdtempSync(join(tmpdir(), 'xifuri-'));
-const port = Number(process.env.XIFURI_PORT ?? 18080);
-const node = process.env.XIFURI_NODE ?? process.execPath;
+  process.env.OFFICE_DATA_DIR ?? mkdtempSync(join(tmpdir(), 'damana-'));
+const port = Number(process.env.OFFICE_PORT ?? 18080);
+const node = process.env.OFFICE_NODE ?? process.execPath;
 const api = `http://127.0.0.1:${port}/api`;
 const env = {
   ...process.env,
-  XIFURI_APP_DIR: appDir,
-  XIFURI_DATA_DIR: dataDir,
-  XIFURI_PORT: String(port),
+  OFFICE_APP_DIR: appDir,
+  OFFICE_DATA_DIR: dataDir,
+  OFFICE_PORT: String(port),
 };
 const user = { email: 'owner@example.co.tz', password: 'first-password' };
 const headers = { 'Content-Type': 'application/json' };
@@ -321,13 +321,13 @@ test('downloads a backup for the owner only', async () => {
 
 test('sets a new password from the office computer', async () => {
   const short = await runCli(['reset-password', user.email], {
-    XIFURI_NEW_PASSWORD: 'short',
+    OFFICE_NEW_PASSWORD: 'short',
   });
   assert.equal(short.code, 1);
 
   user.password = 'second-password';
   const { code, output } = await runCli(['reset-password', user.email], {
-    XIFURI_NEW_PASSWORD: user.password,
+    OFFICE_NEW_PASSWORD: user.password,
   });
   assert.equal(code, 0, output);
   await signIn();

@@ -5,7 +5,7 @@ import { basename, join } from 'path';
 import { Injectable, NotFoundException } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 
-const BACKUP_PATTERN = /^xifuri-backup-[\d-]+\.tar\.gz$/;
+const BACKUP_PATTERN = /^damana-backup-[\d-]+\.tar\.gz$/;
 
 export interface OfficeBackup {
   name: string;

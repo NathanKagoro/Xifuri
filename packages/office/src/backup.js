@@ -16,7 +16,7 @@ import { dumpDatabases, loadDatabases } from './database.js';
 import { inData, programs } from './paths.js';
 import { log, run } from './processes.js';
 
-const PATTERN = /^xifuri-backup-[\d-]+\.tar\.gz$/;
+const PATTERN = /^damana-backup-[\d-]+\.tar\.gz$/;
 const KEEP = 30;
 const DAY = 24 * 60 * 60 * 1000;
 
@@ -30,7 +30,7 @@ const getName = (date = new Date()) => {
   const day = [date.getFullYear(), date.getMonth() + 1, date.getDate()];
   const time = [date.getHours(), date.getMinutes(), date.getSeconds()];
 
-  return `xifuri-backup-${day.map(pad).join('-')}-${time.map(pad).join('')}.tar.gz`;
+  return `damana-backup-${day.map(pad).join('-')}-${time.map(pad).join('')}.tar.gz`;
 };
 
 const withFolder = async (work) => {
@@ -95,7 +95,7 @@ const openBackup = async (file, folder) => {
     .map((name) => name.replace(/^\.\//, ''));
 
   if (!names.includes('books.sql') || !names.includes('keys.json')) {
-    throw new Error('This file is not a Xifuri backup.');
+    throw new Error('This file is not a Damana Accounting backup.');
   }
   if (names.some((name) => /(^|[\\/])\.\.([\\/]|$)|^[\\/]|^\w:/.test(name))) {
     throw new Error('This backup holds unsafe file names.');

@@ -19,7 +19,7 @@ concurrency:
   cancel-in-progress: true
 
 env:
-  XIFURI_VERSION: 1.0.${{ github.run_number }}
+  OFFICE_VERSION: 1.0.${{ github.run_number }}
 
 jobs:
   build:
@@ -38,6 +38,7 @@ jobs:
         run: npx lerna run build --scope "@bigcapital/server" --scope "@bigcapital/webapp" --include-dependencies
         env:
           NODE_OPTIONS: --max-old-space-size=6000
+          REACT_APP_SOURCE_LINK: ${{ github.server_url }}/${{ github.repository }}/tree/${{ github.sha }}
       - uses: actions/upload-artifact@v4
         with:
           name: built
@@ -66,31 +67,31 @@ jobs:
       - name: Make the installer
         run: |
           if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
-          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp "/DApp=$pwd\app" "/DVersion=$env:XIFURI_VERSION" "/O$pwd\out" packages\office\windows\Xifuri.iss
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" /Qp "/DApp=$pwd\app" "/DVersion=$env:OFFICE_VERSION" "/O$pwd\out" packages\office\windows\Installer.iss
           if ($LASTEXITCODE -ne 0) { exit 1 }
       - name: Install it
         run: |
           $setup = Get-ChildItem out\*.exe
           $run = Start-Process $setup.FullName '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /LOG=install.log' -Wait -PassThru
           if ($run.ExitCode -ne 0) { throw "The installer ended with $($run.ExitCode)" }
-          (Get-Service Xifuri).Status
+          (Get-Service DamanaAccounting).Status
       - name: Use it like an office
         run: node --test packages/office/test/office.test.js
         env:
-          XIFURI_IS_INSTALLED: 'true'
-          XIFURI_APP_DIR: C:\Program Files\Xifuri
-          XIFURI_DATA_DIR: C:\ProgramData\Xifuri
-          XIFURI_NODE: C:\Program Files\Xifuri\node\node.exe
-          XIFURI_PORT: '8080'
+          OFFICE_IS_INSTALLED: 'true'
+          OFFICE_APP_DIR: C:\Program Files\Damana Accounting
+          OFFICE_DATA_DIR: C:\ProgramData\DamanaAccounting
+          OFFICE_NODE: C:\Program Files\Damana Accounting\node\node.exe
+          OFFICE_PORT: '8080'
       - name: Recover from a crash, update and uninstall
         run: packages/office/test/windows.ps1
       - name: Show what went wrong
         if: failure()
         run: |
           Get-Content install.log -Tail 60 -ErrorAction SilentlyContinue
-          Get-ChildItem C:\ProgramData\Xifuri\logs -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.Name)"; Get-Content $_.FullName -Tail 60 }
+          Get-ChildItem C:\ProgramData\DamanaAccounting\logs -ErrorAction SilentlyContinue | ForEach-Object { "== $($_.Name)"; Get-Content $_.FullName -Tail 60 }
       - uses: actions/upload-artifact@v4
         with:
-          name: Xifuri-Setup
+          name: Damana-Accounting-Setup
           path: out/*.exe
           compression-level: 0

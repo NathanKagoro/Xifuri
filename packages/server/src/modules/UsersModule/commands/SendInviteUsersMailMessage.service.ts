@@ -26,18 +26,20 @@ export class SendInviteUsersMailMessage {
     invite: ModelObject<UserInvite>,
   ) {
     const tenant = await this.tenancyContext.getTenant(true);
-    const root = path.join(global.__images_dirname, '/bigcapital.png');
+    const root = path.join(global.__images_dirname, '/damana-accounting.png');
     const baseURL = this.configService.get('app.baseUrl');
 
     const mail = new Mail()
-      .setSubject(`${fromUser.firstName} has invited you to join a Bigcapital`)
+      .setSubject(
+        `${fromUser.firstName} has invited you to join Damana Accounting`,
+      )
       .setView('mail/UserInvite.html')
       .setTo(invite.email)
       .setAttachments([
         {
-          filename: 'bigcapital.png',
+          filename: 'damana-accounting.png',
           path: root,
-          cid: 'bigcapital_logo',
+          cid: 'app_logo',
         },
       ])
       .setData({

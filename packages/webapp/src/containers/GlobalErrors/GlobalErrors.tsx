@@ -88,7 +88,7 @@ function GlobalErrorsInner({
   if (globalErrors.subscriptionInactive) {
     AppToaster.show({
       message: tx(
-        "You can't add new data to Bigcapital because your subscription is inactive. Make sure your billing information is up-to-date from Preferences > Billing page.",
+        "You can't add new data to Damana Accounting because your subscription is inactive. Make sure your billing information is up-to-date from Preferences > Billing page.",
       ),
       intent: Intent.DANGER,
       onDismiss: () => {

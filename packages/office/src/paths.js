@@ -7,15 +7,15 @@ const exe = isWindows ? '.exe' : '';
 
 /** The folder of the program. An update replaces everything in it. */
 export const appDir =
-  process.env.XIFURI_APP_DIR ??
+  process.env.OFFICE_APP_DIR ??
   resolve(dirname(fileURLToPath(import.meta.url)), '../..');
 
 /** The folder of the books. An update or uninstall never touches it. */
 export const dataDir =
-  process.env.XIFURI_DATA_DIR ??
+  process.env.OFFICE_DATA_DIR ??
   (isWindows
-    ? join(process.env.ProgramData ?? 'C:\\ProgramData', 'Xifuri')
-    : '/var/lib/xifuri');
+    ? join(process.env.ProgramData ?? 'C:\\ProgramData', 'DamanaAccounting')
+    : '/var/lib/damana-accounting');
 
 export const inData = (...parts) => join(dataDir, ...parts);
 
@@ -29,7 +29,8 @@ const findProgram = (folder, name) => {
     join(appDir, folder, name + exe),
     ...(isWindows ? [] : [`/usr/bin/${name}`, `/usr/sbin/${name}`]),
   ]);
-  if (!found) throw new Error(`${name} is missing. Install Xifuri again.`);
+  if (!found)
+    throw new Error(`${name} is missing. Install Damana Accounting again.`);
   return found;
 };
 
@@ -54,7 +55,7 @@ export const findBrowser = () => {
   ].filter(Boolean);
 
   return findFirst([
-    process.env.XIFURI_BROWSER,
+    process.env.OFFICE_BROWSER,
     ...windowsFolders.flatMap((folder) => [
       join(folder, 'Microsoft/Edge/Application/msedge.exe'),
       join(folder, 'Google/Chrome/Application/chrome.exe'),

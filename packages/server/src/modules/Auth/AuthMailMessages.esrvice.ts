@@ -23,14 +23,17 @@ export class AuthenticationMailMesssages {
     const baseURL = this.configService.get('app.baseUrl');
 
     return new Mail()
-      .setSubject('Bigcapital - Password Reset')
+      .setSubject('Damana Accounting - Password Reset')
       .setView('mail/ResetPassword.html')
       .setTo(user.email)
       .setAttachments([
         {
-          filename: 'bigcapital.png',
-          path: path.join(global.__static_dirname, `/images/bigcapital.png`),
-          cid: 'bigcapital_logo',
+          filename: 'damana-accounting.png',
+          path: path.join(
+            global.__static_dirname,
+            `/images/damana-accounting.png`,
+          ),
+          cid: 'app_logo',
         },
       ])
       .setData({
@@ -58,14 +61,17 @@ export class AuthenticationMailMesssages {
     const verifyUrl = `${baseURL}/auth/email_confirmation?token=${token}&email=${email}`;
 
     return new Mail()
-      .setSubject('Bigcapital - Verify your email')
+      .setSubject('Damana Accounting - Verify your email')
       .setView('mail/SignupVerifyEmail.html')
       .setTo(email)
       .setAttachments([
         {
-          filename: 'bigcapital.png',
-          path: path.join(global.__static_dirname, `/images/bigcapital.png`),
-          cid: 'bigcapital_logo',
+          filename: 'damana-accounting.png',
+          path: path.join(
+            global.__static_dirname,
+            `/images/damana-accounting.png`,
+          ),
+          cid: 'app_logo',
         },
       ])
       .setData({ verifyUrl, fullName });

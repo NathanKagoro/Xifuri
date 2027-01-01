@@ -12,6 +12,7 @@ import {
   Popover,
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import {
   DashboardHamburgerButton,
@@ -28,10 +29,7 @@ import DashboardTopbarUser from '@/components/Dashboard/TopbarUser';
 import { LanguageSwitch } from '@/components/LanguageSwitch';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
-import {
-  COMMUNITY_BIGCAPITAL_LINK,
-  DOCS_BIGCAPITAL_LINK,
-} from '@/constants/routes';
+import { SOURCE_LINK } from '@/constants/source';
 import { withDashboard } from '@/containers/Dashboard/withDashboard';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { withDialogActions } from '@/containers/Dialog/withDialogActions';
@@ -175,21 +173,15 @@ function DashboardTopbar({
               content={
                 <Menu>
                   <MenuItem
-                    text={tx('Documents')}
-                    onClick={() => window.open(DOCS_BIGCAPITAL_LINK)}
-                    labelElement={<Icon icon={'share'} iconSize={16} />}
-                  />
-                  <MenuItem
-                    text={tx('Community support')}
-                    onClick={() => window.open(COMMUNITY_BIGCAPITAL_LINK)}
-                    labelElement={<Icon icon={'share'} iconSize={16} />}
-                  />
-                  <MenuItem
                     text={tx('Keyboard shortcuts')}
                     onClick={() => openDialog(DialogsName.KeyboardShortcutForm)}
                   />
                   <MenuDivider />
-                  <MenuItem text={tx('Share feedback')} />
+                  <MenuItem
+                    text={intl.get('about.source')}
+                    onClick={() => window.open(SOURCE_LINK)}
+                    labelElement={<Icon icon={'share'} iconSize={16} />}
+                  />
                 </Menu>
               }
             >

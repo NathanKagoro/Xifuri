@@ -30,7 +30,7 @@ function ExportDialogFormContentRoot({
     <Form>
       <x.div p="20px">
         <x.p className={`${NS}-text-muted`} mb="1.2rem">
-          {tx('You can export data from Bigcapital in CSV or XLSX format')}
+          {tx('You can export data from Damana Accounting in CSV or XLSX format')}
         </x.p>
 
         <FFormGroup name={'resource'} label={tx('Select Resource')}>

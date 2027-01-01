@@ -1,11 +1,11 @@
-; Makes the installer: iscc /DApp=<folder of build.js> /DVersion=1.0.0 Xifuri.iss
+; Makes the installer: iscc /DApp=<folder of build.js> /DVersion=1.0.0 Installer.iss
 
 [Setup]
 AppId={{6E0B1B0C-6C0D-4B5E-9B7B-5B8B0B2D9A51}
-AppName=Xifuri
+AppName=Damana Accounting
 AppVersion={#Version}
-AppPublisher=Xifuri
-DefaultDirName={autopf}\Xifuri
+AppPublisher=Damana Accounting
+DefaultDirName={autopf}\Damana Accounting
 DisableProgramGroupPage=yes
 DisableDirPage=yes
 PrivilegesRequired=admin
@@ -13,9 +13,9 @@ ArchitecturesAllowed=x64compatible
 ArchitecturesInstallIn64BitMode=x64compatible
 MinVersion=10.0
 LicenseFile={#App}\LICENSE.txt
-OutputBaseFilename=Xifuri-Setup-{#Version}
+OutputBaseFilename=Damana-Accounting-Setup-{#Version}
 SetupIconFile=..\..\webapp\public\favicons\favicon-32.ico
-UninstallDisplayIcon={app}\service\Xifuri.exe
+UninstallDisplayIcon={app}\service\DamanaAccounting.exe
 Compression=lzma2/max
 SolidCompression=yes
 WizardStyle=modern
@@ -33,13 +33,13 @@ Type: filesandordirs; Name: "{app}\redis"
 Source: "{#App}\*"; DestDir: "{app}"; Flags: recursesubdirs createallsubdirs ignoreversion
 
 [Icons]
-Name: "{autodesktop}\Xifuri"; Filename: "{code:GetEdge}"; Parameters: "--app=http://localhost:8080"; IconFilename: "{app}\app.ico"
-Name: "{autoprograms}\Xifuri\Xifuri"; Filename: "{code:GetEdge}"; Parameters: "--app=http://localhost:8080"; IconFilename: "{app}\app.ico"
-Name: "{autoprograms}\Xifuri\Restore a backup"; Filename: "{app}\service\restore.cmd"
-Name: "{autoprograms}\Xifuri\Set a new password"; Filename: "{app}\service\reset-password.cmd"
+Name: "{autodesktop}\Damana Accounting"; Filename: "{code:GetEdge}"; Parameters: "--app=http://localhost:8080"; IconFilename: "{app}\app.ico"
+Name: "{autoprograms}\Damana Accounting\Damana Accounting"; Filename: "{code:GetEdge}"; Parameters: "--app=http://localhost:8080"; IconFilename: "{app}\app.ico"
+Name: "{autoprograms}\Damana Accounting\Restore a backup"; Filename: "{app}\service\restore.cmd"
+Name: "{autoprograms}\Damana Accounting\Set a new password"; Filename: "{app}\service\reset-password.cmd"
 
 [Run]
-Filename: "{code:GetEdge}"; Parameters: "--app=http://localhost:8080"; Description: "Open Xifuri"; Flags: postinstall nowait skipifsilent runasoriginaluser
+Filename: "{code:GetEdge}"; Parameters: "--app=http://localhost:8080"; Description: "Open Damana Accounting"; Flags: postinstall nowait skipifsilent runasoriginaluser
 
 [Code]
 function GetEdge(Param: String): String;
@@ -65,7 +65,7 @@ var
   Service: String;
 begin
   Result := '';
-  Service := ExpandConstant('{app}\service\Xifuri.exe');
+  Service := ExpandConstant('{app}\service\DamanaAccounting.exe');
   if FileExists(Service) then
   begin
     Exec(Service, 'stopwait', '', SW_HIDE, ewWaitUntilTerminated, Code);
@@ -77,9 +77,9 @@ begin
   if (CurStep = ssPostInstall) and not RunService('install') then
   begin
     Log('The service could not start.');
-    SuppressibleMsgBox('Xifuri is installed but could not start. ' +
+    SuppressibleMsgBox('Damana Accounting is installed but could not start. ' +
       'Restart the computer. If that does not help, see the logs in ' +
-      ExpandConstant('{commonappdata}\Xifuri\logs'), mbError, MB_OK, IDOK);
+      ExpandConstant('{commonappdata}\DamanaAccounting\logs'), mbError, MB_OK, IDOK);
   end;
 end;
 
@@ -89,5 +89,5 @@ begin
     RunService('uninstall');
   if CurUninstallStep = usPostUninstall then
     SuppressibleMsgBox('The books and backups are still in ' +
-      ExpandConstant('{commonappdata}\Xifuri'), mbInformation, MB_OK, IDOK);
+      ExpandConstant('{commonappdata}\DamanaAccounting'), mbInformation, MB_OK, IDOK);
 end;

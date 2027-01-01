@@ -42,7 +42,7 @@ export class SendMailSenderCodeService {
     }
     const mail = new Mail()
       .setTo(sender.email)
-      .setSubject('Verify your sender address for Bigcapital')
+      .setSubject('Verify your sender address for Damana Accounting')
       .setView('mail/VerifyMailSender.html')
       .setData({ code });
     try {

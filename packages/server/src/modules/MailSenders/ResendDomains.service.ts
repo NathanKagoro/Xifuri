@@ -104,7 +104,7 @@ export class ResendDomains {
           Authorization:
             'Bearer ' + this.config.get<string>('mail.resendApiKey'),
           'Content-Type': 'application/json',
-          'User-Agent': 'Bigcapital',
+          'User-Agent': 'DamanaAccounting',
         },
         body: body && JSON.stringify(body),
         signal: AbortSignal.timeout(8000),

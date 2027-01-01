@@ -1,6 +1,6 @@
 <service>
-  <id>Xifuri</id>
-  <name>Xifuri</name>
+  <id>DamanaAccounting</id>
+  <name>Damana Accounting</name>
   <description>Accounting for the computers of this office.</description>
   <executable>%BASE%\..\node\node.exe</executable>
   <arguments>"%BASE%\..\launcher\src\cli.js" start</arguments>
@@ -10,7 +10,7 @@
   <stoptimeout>120 sec</stoptimeout>
   <onfailure action="restart" delay="5 sec" />
   <resetfailure>1 hour</resetfailure>
-  <logpath>%ProgramData%\Xifuri\logs</logpath>
+  <logpath>%ProgramData%\DamanaAccounting\logs</logpath>
   <log mode="roll-by-size">
     <sizeThreshold>10240</sizeThreshold>
     <keepFiles>2</keepFiles>

@@ -34,7 +34,7 @@ async function bootstrap() {
   app.use(new ClsMiddleware({}).use);
 
   const config = new DocumentBuilder()
-    .setTitle('Bigcapital')
+    .setTitle('Damana Accounting')
     .setDescription('Financial accounting software')
     .setVersion('1.0')
     .build();

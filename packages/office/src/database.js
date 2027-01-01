@@ -13,9 +13,9 @@ import {
   waitUntil,
 } from './processes.js';
 
-const USER = 'xifuri';
-export const SYSTEM_DATABASE = 'xifuri_system';
-export const COMPANY_PREFIX = 'xifuri_company_';
+const USER = 'damana';
+export const SYSTEM_DATABASE = 'damana_system';
+export const COMPANY_PREFIX = 'damana_company_';
 
 const files = {
   data: () => inData('database'),

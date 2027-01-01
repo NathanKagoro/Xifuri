@@ -20,7 +20,8 @@ const isRunning = async () => {
 
 /** Asks the running app to do something, and waits until it did. */
 const ask = async (request, content = '') => {
-  if (!(await isRunning())) throw new Error('Xifuri is not running.');
+  if (!(await isRunning()))
+    throw new Error('Damana Accounting is not running.');
   const path = inData('requests', request);
 
   await writeFile(path, content);
@@ -76,7 +77,7 @@ const commands = {
   'reset-password': async (given) => {
     const email = given || (await question('Email of the user: '));
     const password =
-      process.env.XIFURI_NEW_PASSWORD ||
+      process.env.OFFICE_NEW_PASSWORD ||
       (await question('New password (8 letters or more): '));
 
     console.log(

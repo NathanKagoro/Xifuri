@@ -25,13 +25,13 @@ Wait-App
 Assert-Books
 
 'The launcher and everything else crash'
-Get-Process | Where-Object Path -Like 'C:\Program Files\Xifuri\*' | Stop-Process -Force
+Get-Process | Where-Object Path -Like 'C:\Program Files\Damana Accounting\*' | Stop-Process -Force
 Start-Sleep 5
 Wait-App
 Assert-Books
 
 'Other users of the computer cannot read the books'
-$rules = (Get-Acl C:\ProgramData\Xifuri\config.json).Access.IdentityReference.Value
+$rules = (Get-Acl C:\ProgramData\DamanaAccounting\config.json).Access.IdentityReference.Value
 if ($rules -match 'Users|Everyone') { throw "Too many can read: $rules" }
 
 'An update keeps the books'
@@ -42,10 +42,10 @@ Wait-App
 Assert-Books
 
 'An uninstall keeps the books too'
-Start-Process 'C:\Program Files\Xifuri\unins000.exe' '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
+Start-Process 'C:\Program Files\Damana Accounting\unins000.exe' '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait
 Start-Sleep 5
-if (Get-Service Xifuri -ErrorAction SilentlyContinue) { throw 'The service is still there.' }
-if (-not (Test-Path C:\ProgramData\Xifuri\database)) { throw 'The books are gone.' }
+if (Get-Service DamanaAccounting -ErrorAction SilentlyContinue) { throw 'The service is still there.' }
+if (-not (Test-Path C:\ProgramData\DamanaAccounting\database)) { throw 'The books are gone.' }
 
 'Installing again finds them'
 $run = Start-Process $setup '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART' -Wait -PassThru

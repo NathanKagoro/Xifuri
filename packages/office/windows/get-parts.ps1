@@ -39,8 +39,8 @@ Expand-Part (Get-Part `
 $service = New-Item -ItemType Directory (Join-Path $App 'service')
 Copy-Item (Get-Part `
   'https://github.com/winsw/winsw/releases/download/v2.12.0/WinSW-x64.exe' `
-  '05b82d46ad331cc16bdc00de5c6332c1ef818df8ceefcd49c726553209b3a0da') (Join-Path $service 'Xifuri.exe')
-foreach ($file in 'Xifuri.xml', 'service.ps1', 'restore.cmd', 'reset-password.cmd') {
+  '05b82d46ad331cc16bdc00de5c6332c1ef818df8ceefcd49c726553209b3a0da') (Join-Path $service 'DamanaAccounting.exe')
+foreach ($file in 'DamanaAccounting.xml', 'service.ps1', 'restore.cmd', 'reset-password.cmd') {
   Copy-Item (Join-Path $PSScriptRoot $file) $service
 }
 

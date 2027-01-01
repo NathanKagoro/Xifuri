@@ -1,5 +1,5 @@
 {
-  "name": "@xifuri/office",
+  "name": "@damana/office",
   "version": "1.0.0",
   "private": true,
   "description": "Runs the app on one computer of an office, without internet.",

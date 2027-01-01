@@ -49,7 +49,7 @@ export function AccountTransactionsFilterTabs() {
       <ContentTabs.Tab
         id="all"
         title={tx('All Transactions')}
-        description={tx('In Bigcapital')}
+        description={tx('In Damana Accounting')}
       />
     </AccountContentTabs>
   );

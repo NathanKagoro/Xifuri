@@ -35,7 +35,7 @@ export const getServerEnv = (config) => {
     DB_CLIENT: 'mysql',
     DB_HOST: '127.0.0.1',
     DB_PORT: String(config.databasePort),
-    DB_USER: 'xifuri',
+    DB_USER: 'damana',
     DB_PASSWORD: config.databasePassword,
     DB_CHARSET: 'utf8',
     SYSTEM_DB_NAME: SYSTEM_DATABASE,
@@ -128,11 +128,11 @@ export const startWaitingPage = (port) => {
     });
     res.end(`<!doctype html><html lang="en"><meta charset="utf-8">
 <meta name="viewport" content="width=device-width"><meta http-equiv="refresh" content="3">
-<title>Xifuri</title><style>body{font:18px system-ui;display:grid;place-content:center;
+<title>Damana Accounting</title><style>body{font:18px system-ui;display:grid;place-content:center;
 min-height:90vh;text-align:center;padding:16px}p{max-width:36em;color:#555}</style>
 ${
   error
-    ? `<h1>Xifuri could not start</h1><p lang="sw">Xifuri imeshindwa kuwaka</p>
+    ? `<h1>Damana Accounting could not start</h1><p lang="sw">Damana Accounting imeshindwa kuwaka</p>
 <p>${escapeHtml(error)}</p><p>${escapeHtml(inData('logs'))}</p>`
     : '<h1>Starting…</h1><p lang="sw">Inawaka…</p>'
 }</html>`);

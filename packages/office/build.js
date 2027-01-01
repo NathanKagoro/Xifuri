@@ -71,7 +71,7 @@ for (const name of readdirSync(target, { recursive: true })) {
 writeFileSync(
   join(target, 'version.json'),
   JSON.stringify({
-    version: process.env.XIFURI_VERSION ?? '1.0.0',
+    version: process.env.OFFICE_VERSION ?? '1.0.0',
     source: `https://github.com/NathanKagoro/Xifuri/tree/${git('rev-parse', 'HEAD')}`,
     built: new Date().toISOString(),
   }),

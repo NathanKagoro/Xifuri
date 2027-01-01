@@ -1,0 +1,17 @@
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  color: #282362;
+  font-weight: 600;
+  white-space: nowrap;
+
+  :global(.bp6-dark) &,
+  &:global(.app-logo--light) {
+    color: #fff;
+  }
+}
+
+.sand {
+  fill: #c9baa3;
+}
