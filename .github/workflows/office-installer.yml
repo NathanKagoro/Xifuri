@@ -6,6 +6,9 @@ on:
     branches: [tanzania]
     paths:
       - 'packages/office/**'
+      - 'packages/server/src/modules/OfficeInstall/**'
+      - 'packages/server/src/modules/Mail/**'
+      - 'packages/server/src/main.ts'
       - '.github/workflows/office-installer.yml'
 
 permissions:
