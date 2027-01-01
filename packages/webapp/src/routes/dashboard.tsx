@@ -767,6 +767,50 @@ const buildDashboardRoutes = () => [
     pageTitle: intl.get('expenses'),
     hotkey: 'shift+x',
   },
+  // Payroll
+  {
+    path: `/payroll/employees`,
+    component: lazy(() =>
+      import('@/containers/Payroll/EmployeesPage').then((m) => ({
+        default: m.EmployeesPage,
+      })),
+    ),
+    breadcrumb: intl.get('payroll.employees'),
+    pageTitle: intl.get('payroll.employees'),
+    backLink: true,
+  },
+  {
+    path: `/payroll/rates`,
+    component: lazy(() =>
+      import('@/containers/Payroll/PayrollRatesPage').then((m) => ({
+        default: m.PayrollRatesPage,
+      })),
+    ),
+    breadcrumb: intl.get('payroll.rates'),
+    pageTitle: intl.get('payroll.rates'),
+    backLink: true,
+  },
+  {
+    path: `/payroll/:id`,
+    component: lazy(() =>
+      import('@/containers/Payroll/PayrollRunPage').then((m) => ({
+        default: m.PayrollRunPage,
+      })),
+    ),
+    breadcrumb: intl.get('payroll.title'),
+    pageTitle: intl.get('payroll.title'),
+    backLink: true,
+  },
+  {
+    path: `/payroll`,
+    component: lazy(() =>
+      import('@/containers/Payroll/PayrollRunsPage').then((m) => ({
+        default: m.PayrollRunsPage,
+      })),
+    ),
+    breadcrumb: intl.get('payroll.title'),
+    pageTitle: intl.get('payroll.title'),
+  },
   // Customers
   {
     path: `/customers/import`,

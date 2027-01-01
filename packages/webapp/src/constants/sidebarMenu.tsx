@@ -19,6 +19,7 @@ import {
   ManualJournalAction,
   RecurringJournalAction,
   ExpenseAction,
+  PayrollAction,
   CashflowAction,
   PreferencesAbility,
   TaxRateAction,
@@ -616,6 +617,49 @@ export const SidebarMenu: SidebarMenuItem[] = [
             permission: {
               subject: AbilitySubject.Expense,
               ability: ExpenseAction.Create,
+            },
+          },
+        ],
+      },
+    ],
+  },
+  // ---------------
+  // # Payroll
+  // ---------------
+  {
+    text: <T id={'payroll.title'} />,
+    type: ISidebarMenuItemType.Overlay,
+    overlayId: ISidebarMenuOverlayIds.Payroll,
+    children: [
+      {
+        text: <T id={'payroll.title'} />,
+        type: ISidebarMenuItemType.Group,
+        children: [
+          {
+            text: <T id={'payroll.title'} />,
+            href: '/payroll',
+            type: ISidebarMenuItemType.Link,
+            permission: {
+              subject: AbilitySubject.Payroll,
+              ability: PayrollAction.View,
+            },
+          },
+          {
+            text: <T id={'payroll.employees'} />,
+            href: '/payroll/employees',
+            type: ISidebarMenuItemType.Link,
+            permission: {
+              subject: AbilitySubject.Payroll,
+              ability: PayrollAction.View,
+            },
+          },
+          {
+            text: <T id={'payroll.rates'} />,
+            href: '/payroll/rates',
+            type: ISidebarMenuItemType.Link,
+            permission: {
+              subject: AbilitySubject.Payroll,
+              ability: PayrollAction.View,
             },
           },
         ],

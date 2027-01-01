@@ -89,6 +89,7 @@ export enum ISidebarMenuOverlayIds {
   Contacts = 'Contacts',
   Cashflow = 'Cashflow',
   Expenses = 'Expenses',
+  Payroll = 'Payroll',
 }
 
 export enum ISidebarSubscriptionAbility {

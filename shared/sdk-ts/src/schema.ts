@@ -5781,6 +5781,234 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/payroll/employees": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lists the employees. */
+        get: operations["PayrollController_getEmployees"];
+        put?: never;
+        /** Adds an employee. */
+        post: operations["PayrollController_createEmployee"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/employees/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Edits an employee, for the next payrolls. */
+        put: operations["PayrollController_editEmployee"];
+        post?: never;
+        /** Deletes an employee who was never paid. */
+        delete: operations["PayrollController_deleteEmployee"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/rates": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lists the tax and contribution rates. */
+        get: operations["PayrollController_getRates"];
+        /** Saves the rates from a month on. */
+        put: operations["PayrollController_saveRates"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/rates/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Deletes rates that the office added. */
+        delete: operations["PayrollController_deleteRates"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Lists the monthly payrolls. */
+        get: operations["PayrollController_getRuns"];
+        put?: never;
+        /** Starts the payroll of a month. */
+        post: operations["PayrollController_createRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/runs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieves a payroll with its payslips. */
+        get: operations["PayrollController_getRun"];
+        /** Sets whether the SDL is paid. */
+        put: operations["PayrollController_editRun"];
+        post?: never;
+        /** Deletes a draft payroll. */
+        delete: operations["PayrollController_deleteRun"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/runs/{id}/approve": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Writes the payroll in the books. */
+        post: operations["PayrollController_approveRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/runs/{id}/reopen": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Takes the payroll out of the books again. */
+        post: operations["PayrollController_reopenRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/runs/{id}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Marks one of the amounts as paid. */
+        post: operations["PayrollController_addPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/runs/{id}/payments/{paymentId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** Removes a payment. */
+        delete: operations["PayrollController_deletePayment"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/runs/{id}/payslips.pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Prints all the payslips of a payroll. */
+        get: operations["PayrollController_printPayslips"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/runs/{id}/payslips/{payslipId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Changes a payslip of a draft payroll. */
+        put: operations["PayrollController_editPayslip"];
+        post?: never;
+        /** Leaves an employee out of a draft payroll. */
+        delete: operations["PayrollController_deletePayslip"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payroll/runs/{id}/payslips/{payslipId}/pdf": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Prints a payslip. */
+        get: operations["PayrollController_printPayslip"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/office": {
         parameters: {
             query?: never;
@@ -21163,6 +21391,101 @@ export interface components {
             /** @description Tax this company withheld and owes to the TRA */
             fromSuppliers: components["schemas"]["WithholdingTaxReportGroupDto"];
         };
+        AllowanceDto: {
+            /** @example House allowance */
+            name: string;
+            /** @example 200000 */
+            amount: number;
+            /** @description Leaves the allowance out of the PAYE */
+            isTaxFree?: boolean;
+        };
+        DeductionDto: {
+            /** @example Salary advance */
+            name: string;
+            /** @example 50000 */
+            amount: number;
+            /** @description The account that it pays back, such as staff advances */
+            accountId?: number;
+        };
+        EmployeeDto: {
+            /** @example 1500000 */
+            basicSalary: number;
+            allowances: components["schemas"]["AllowanceDto"][];
+            deductions: components["schemas"]["DeductionDto"][];
+            /** @example Asha Juma */
+            fullName: string;
+            employeeNo?: string;
+            jobTitle?: string;
+            /** @description TIN */
+            taxNumber?: string;
+            nssfNumber?: string;
+            email?: string;
+            phone?: string;
+            /** @description Bank or mobile money network */
+            bankName?: string;
+            bankAccount?: string;
+            /** @example 2026-01-01 */
+            startDate: string;
+            endDate?: string;
+            /** @enum {string} */
+            taxType: "resident" | "second_job" | "non_resident";
+            paysNssf: boolean;
+            hasStudentLoan: boolean;
+        };
+        PayeBandDto: {
+            /** @example 270000 */
+            above: number;
+            /** @example 8 */
+            rate: number;
+        };
+        RatesDto: {
+            paye: components["schemas"]["PayeBandDto"][];
+            /** @description In percent */
+            secondJob: number;
+            /** @description In percent */
+            nonResident: number;
+            /** @description In percent */
+            nssfEmployee: number;
+            /** @description In percent */
+            nssfEmployer: number;
+            /** @description In percent */
+            sdl: number;
+            /** @description In percent */
+            wcf: number;
+            /** @description In percent */
+            studentLoan: number;
+            /** @example 10 */
+            sdlMinimumEmployees: number;
+        };
+        PayrollRatesDto: {
+            /** @example 2027-07 */
+            effectiveFrom: string;
+            rates: components["schemas"]["RatesDto"];
+        };
+        CreatePayrollRunDto: {
+            /** @example 2027-01 */
+            month: string;
+        };
+        EditPayrollRunDto: {
+            /** @enum {string} */
+            sdlMode: "auto" | "yes" | "no";
+        };
+        PayrollPaymentDto: {
+            /** @enum {string} */
+            kind: "salaries" | "paye" | "sdl" | "nssf" | "wcf" | "student_loan" | "other";
+            /** @example 2027-01-31 */
+            paymentDate: string;
+            paymentAccountId: number;
+            paymentMethod?: string;
+            /** @description Payment ID or control number */
+            referenceNo?: string;
+        };
+        PayAmountsDto: {
+            /** @example 1500000 */
+            basicSalary: number;
+            allowances: components["schemas"]["AllowanceDto"][];
+            deductions: components["schemas"]["DeductionDto"][];
+        };
         OfficeMailDto: {
             /** @example smtp.gmail.com */
             host: string;
@@ -24326,7 +24649,7 @@ export interface operations {
                 Authorization: string;
                 /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
                 "organization-id": string;
-                /** @description Reuse this key when retrying the same operation within 24 hours. */
+                /** @description Reuse this key when retrying the same operation within 336 hours. */
                 "Idempotency-Key"?: string;
             };
             path?: never;
@@ -25476,7 +25799,7 @@ export interface operations {
                 Authorization: string;
                 /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
                 "organization-id": string;
-                /** @description Reuse this key when retrying the same operation within 24 hours. */
+                /** @description Reuse this key when retrying the same operation within 336 hours. */
                 "Idempotency-Key"?: string;
             };
             path?: never;
@@ -26947,7 +27270,7 @@ export interface operations {
                 Authorization: string;
                 /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
                 "organization-id": string;
-                /** @description Reuse this key when retrying the same operation within 24 hours. */
+                /** @description Reuse this key when retrying the same operation within 336 hours. */
                 "Idempotency-Key"?: string;
             };
             path?: never;
@@ -28189,7 +28512,7 @@ export interface operations {
                 Authorization: string;
                 /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
                 "organization-id": string;
-                /** @description Reuse this key when retrying the same operation within 24 hours. */
+                /** @description Reuse this key when retrying the same operation within 336 hours. */
                 "Idempotency-Key"?: string;
             };
             path?: never;
@@ -31511,7 +31834,7 @@ export interface operations {
                 Authorization: string;
                 /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
                 "organization-id": string;
-                /** @description Reuse this key when retrying the same operation within 24 hours. */
+                /** @description Reuse this key when retrying the same operation within 336 hours. */
                 "Idempotency-Key"?: string;
             };
             path: {
@@ -31681,7 +32004,7 @@ export interface operations {
                 Authorization: string;
                 /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
                 "organization-id": string;
-                /** @description Reuse this key when retrying the same operation within 24 hours. */
+                /** @description Reuse this key when retrying the same operation within 336 hours. */
                 "Idempotency-Key"?: string;
             };
             path: {
@@ -32018,7 +32341,7 @@ export interface operations {
                 Authorization: string;
                 /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
                 "organization-id": string;
-                /** @description Reuse this key when retrying the same operation within 24 hours. */
+                /** @description Reuse this key when retrying the same operation within 336 hours. */
                 "Idempotency-Key"?: string;
             };
             path: {
@@ -32133,7 +32456,7 @@ export interface operations {
                 Authorization: string;
                 /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
                 "organization-id": string;
-                /** @description Reuse this key when retrying the same operation within 24 hours. */
+                /** @description Reuse this key when retrying the same operation within 336 hours. */
                 "Idempotency-Key"?: string;
             };
             path?: never;
@@ -32465,7 +32788,7 @@ export interface operations {
                 Authorization: string;
                 /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
                 "organization-id": string;
-                /** @description Reuse this key when retrying the same operation within 24 hours. */
+                /** @description Reuse this key when retrying the same operation within 336 hours. */
                 "Idempotency-Key"?: string;
             };
             path: {
@@ -40226,6 +40549,506 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["WithholdingTaxReportDto"];
                 };
+            };
+        };
+    };
+    PayrollController_getEmployees: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_createEmployee: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmployeeDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_editEmployee: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EmployeeDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_deleteEmployee: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_getRates: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_saveRates: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayrollRatesDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_deleteRates: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_getRuns: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_createRun: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreatePayrollRunDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_getRun: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_editRun: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditPayrollRunDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_deleteRun: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_approveRun: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_reopenRun: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_addPayment: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayrollPaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_deletePayment: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+                paymentId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_printPayslips: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_editPayslip: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+                payslipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["PayAmountsDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_deletePayslip: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+                payslipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    PayrollController_printPayslip: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+                payslipId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
             };
         };
     };

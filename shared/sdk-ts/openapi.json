@@ -2040,7 +2040,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "Reuse this key when retrying the same operation within 24 hours.",
+            "description": "Reuse this key when retrying the same operation within 336 hours.",
             "required": false,
             "schema": {
               "type": "string",
@@ -3983,7 +3983,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "Reuse this key when retrying the same operation within 24 hours.",
+            "description": "Reuse this key when retrying the same operation within 336 hours.",
             "required": false,
             "schema": {
               "type": "string",
@@ -6444,7 +6444,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "Reuse this key when retrying the same operation within 24 hours.",
+            "description": "Reuse this key when retrying the same operation within 336 hours.",
             "required": false,
             "schema": {
               "type": "string",
@@ -8591,7 +8591,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "Reuse this key when retrying the same operation within 24 hours.",
+            "description": "Reuse this key when retrying the same operation within 336 hours.",
             "required": false,
             "schema": {
               "type": "string",
@@ -14806,7 +14806,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "Reuse this key when retrying the same operation within 24 hours.",
+            "description": "Reuse this key when retrying the same operation within 336 hours.",
             "required": false,
             "schema": {
               "type": "string",
@@ -15080,7 +15080,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "Reuse this key when retrying the same operation within 24 hours.",
+            "description": "Reuse this key when retrying the same operation within 336 hours.",
             "required": false,
             "schema": {
               "type": "string",
@@ -15696,7 +15696,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "Reuse this key when retrying the same operation within 24 hours.",
+            "description": "Reuse this key when retrying the same operation within 336 hours.",
             "required": false,
             "schema": {
               "type": "string",
@@ -15851,7 +15851,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "Reuse this key when retrying the same operation within 24 hours.",
+            "description": "Reuse this key when retrying the same operation within 336 hours.",
             "required": false,
             "schema": {
               "type": "string",
@@ -16505,7 +16505,7 @@
           {
             "name": "Idempotency-Key",
             "in": "header",
-            "description": "Reuse this key when retrying the same operation within 24 hours.",
+            "description": "Reuse this key when retrying the same operation within 336 hours.",
             "required": false,
             "schema": {
               "type": "string",
@@ -28136,6 +28136,906 @@
         },
         "tags": [
           "Reports"
+        ]
+      }
+    },
+    "/api/payroll/employees": {
+      "get": {
+        "operationId": "PayrollController_getEmployees",
+        "summary": "Lists the employees.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      },
+      "post": {
+        "operationId": "PayrollController_createEmployee",
+        "summary": "Adds an employee.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployeeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/employees/{id}": {
+      "put": {
+        "operationId": "PayrollController_editEmployee",
+        "summary": "Edits an employee, for the next payrolls.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EmployeeDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      },
+      "delete": {
+        "operationId": "PayrollController_deleteEmployee",
+        "summary": "Deletes an employee who was never paid.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/rates": {
+      "get": {
+        "operationId": "PayrollController_getRates",
+        "summary": "Lists the tax and contribution rates.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      },
+      "put": {
+        "operationId": "PayrollController_saveRates",
+        "summary": "Saves the rates from a month on.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayrollRatesDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/rates/{id}": {
+      "delete": {
+        "operationId": "PayrollController_deleteRates",
+        "summary": "Deletes rates that the office added.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/runs": {
+      "get": {
+        "operationId": "PayrollController_getRuns",
+        "summary": "Lists the monthly payrolls.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      },
+      "post": {
+        "operationId": "PayrollController_createRun",
+        "summary": "Starts the payroll of a month.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/CreatePayrollRunDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/runs/{id}": {
+      "get": {
+        "operationId": "PayrollController_getRun",
+        "summary": "Retrieves a payroll with its payslips.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      },
+      "put": {
+        "operationId": "PayrollController_editRun",
+        "summary": "Sets whether the SDL is paid.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditPayrollRunDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      },
+      "delete": {
+        "operationId": "PayrollController_deleteRun",
+        "summary": "Deletes a draft payroll.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/runs/{id}/approve": {
+      "post": {
+        "operationId": "PayrollController_approveRun",
+        "summary": "Writes the payroll in the books.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/runs/{id}/reopen": {
+      "post": {
+        "operationId": "PayrollController_reopenRun",
+        "summary": "Takes the payroll out of the books again.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/runs/{id}/payments": {
+      "post": {
+        "operationId": "PayrollController_addPayment",
+        "summary": "Marks one of the amounts as paid.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayrollPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/runs/{id}/payments/{paymentId}": {
+      "delete": {
+        "operationId": "PayrollController_deletePayment",
+        "summary": "Removes a payment.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "paymentId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/runs/{id}/payslips.pdf": {
+      "get": {
+        "operationId": "PayrollController_printPayslips",
+        "summary": "Prints all the payslips of a payroll.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/runs/{id}/payslips/{payslipId}": {
+      "put": {
+        "operationId": "PayrollController_editPayslip",
+        "summary": "Changes a payslip of a draft payroll.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "payslipId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PayAmountsDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      },
+      "delete": {
+        "operationId": "PayrollController_deletePayslip",
+        "summary": "Leaves an employee out of a draft payroll.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "payslipId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
+        ]
+      }
+    },
+    "/api/payroll/runs/{id}/payslips/{payslipId}/pdf": {
+      "get": {
+        "operationId": "PayrollController_printPayslip",
+        "summary": "Prints a payslip.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "payslipId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Payroll"
         ]
       }
     },
@@ -58154,6 +59054,307 @@
           "currencyCode",
           "fromCustomers",
           "fromSuppliers"
+        ]
+      },
+      "AllowanceDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "House allowance"
+          },
+          "amount": {
+            "type": "number",
+            "example": 200000
+          },
+          "isTaxFree": {
+            "type": "boolean",
+            "description": "Leaves the allowance out of the PAYE"
+          }
+        },
+        "required": [
+          "name",
+          "amount"
+        ]
+      },
+      "DeductionDto": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "example": "Salary advance"
+          },
+          "amount": {
+            "type": "number",
+            "example": 50000
+          },
+          "accountId": {
+            "type": "number",
+            "description": "The account that it pays back, such as staff advances"
+          }
+        },
+        "required": [
+          "name",
+          "amount"
+        ]
+      },
+      "EmployeeDto": {
+        "type": "object",
+        "properties": {
+          "basicSalary": {
+            "type": "number",
+            "example": 1500000
+          },
+          "allowances": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AllowanceDto"
+            }
+          },
+          "deductions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeductionDto"
+            }
+          },
+          "fullName": {
+            "type": "string",
+            "example": "Asha Juma"
+          },
+          "employeeNo": {
+            "type": "string"
+          },
+          "jobTitle": {
+            "type": "string"
+          },
+          "taxNumber": {
+            "type": "string",
+            "description": "TIN"
+          },
+          "nssfNumber": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string"
+          },
+          "phone": {
+            "type": "string"
+          },
+          "bankName": {
+            "type": "string",
+            "description": "Bank or mobile money network"
+          },
+          "bankAccount": {
+            "type": "string"
+          },
+          "startDate": {
+            "type": "string",
+            "example": "2026-01-01"
+          },
+          "endDate": {
+            "type": "string"
+          },
+          "taxType": {
+            "type": "string",
+            "enum": [
+              "resident",
+              "second_job",
+              "non_resident"
+            ]
+          },
+          "paysNssf": {
+            "type": "boolean"
+          },
+          "hasStudentLoan": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "basicSalary",
+          "allowances",
+          "deductions",
+          "fullName",
+          "startDate",
+          "taxType",
+          "paysNssf",
+          "hasStudentLoan"
+        ]
+      },
+      "PayeBandDto": {
+        "type": "object",
+        "properties": {
+          "above": {
+            "type": "number",
+            "example": 270000
+          },
+          "rate": {
+            "type": "number",
+            "example": 8
+          }
+        },
+        "required": [
+          "above",
+          "rate"
+        ]
+      },
+      "RatesDto": {
+        "type": "object",
+        "properties": {
+          "paye": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/PayeBandDto"
+            }
+          },
+          "secondJob": {
+            "type": "number",
+            "description": "In percent"
+          },
+          "nonResident": {
+            "type": "number",
+            "description": "In percent"
+          },
+          "nssfEmployee": {
+            "type": "number",
+            "description": "In percent"
+          },
+          "nssfEmployer": {
+            "type": "number",
+            "description": "In percent"
+          },
+          "sdl": {
+            "type": "number",
+            "description": "In percent"
+          },
+          "wcf": {
+            "type": "number",
+            "description": "In percent"
+          },
+          "studentLoan": {
+            "type": "number",
+            "description": "In percent"
+          },
+          "sdlMinimumEmployees": {
+            "type": "number",
+            "example": 10
+          }
+        },
+        "required": [
+          "paye",
+          "secondJob",
+          "nonResident",
+          "nssfEmployee",
+          "nssfEmployer",
+          "sdl",
+          "wcf",
+          "studentLoan",
+          "sdlMinimumEmployees"
+        ]
+      },
+      "PayrollRatesDto": {
+        "type": "object",
+        "properties": {
+          "effectiveFrom": {
+            "type": "string",
+            "example": "2027-07"
+          },
+          "rates": {
+            "$ref": "#/components/schemas/RatesDto"
+          }
+        },
+        "required": [
+          "effectiveFrom",
+          "rates"
+        ]
+      },
+      "CreatePayrollRunDto": {
+        "type": "object",
+        "properties": {
+          "month": {
+            "type": "string",
+            "example": "2027-01"
+          }
+        },
+        "required": [
+          "month"
+        ]
+      },
+      "EditPayrollRunDto": {
+        "type": "object",
+        "properties": {
+          "sdlMode": {
+            "type": "string",
+            "enum": [
+              "auto",
+              "yes",
+              "no"
+            ]
+          }
+        },
+        "required": [
+          "sdlMode"
+        ]
+      },
+      "PayrollPaymentDto": {
+        "type": "object",
+        "properties": {
+          "kind": {
+            "type": "string",
+            "enum": [
+              "salaries",
+              "paye",
+              "sdl",
+              "nssf",
+              "wcf",
+              "student_loan",
+              "other"
+            ]
+          },
+          "paymentDate": {
+            "type": "string",
+            "example": "2027-01-31"
+          },
+          "paymentAccountId": {
+            "type": "number"
+          },
+          "paymentMethod": {
+            "type": "string"
+          },
+          "referenceNo": {
+            "type": "string",
+            "description": "Payment ID or control number"
+          }
+        },
+        "required": [
+          "kind",
+          "paymentDate",
+          "paymentAccountId"
+        ]
+      },
+      "PayAmountsDto": {
+        "type": "object",
+        "properties": {
+          "basicSalary": {
+            "type": "number",
+            "example": 1500000
+          },
+          "allowances": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/AllowanceDto"
+            }
+          },
+          "deductions": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/DeductionDto"
+            }
+          }
+        },
+        "required": [
+          "basicSalary",
+          "allowances",
+          "deductions"
         ]
       },
       "OfficeMailDto": {

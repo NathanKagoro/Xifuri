@@ -16,6 +16,7 @@ import type {
 } from '@/hooks/query/withholding-tax';
 import { DashboardPageContent, Money } from '@/components';
 import { useWithholdingTaxReport } from '@/hooks/query/withholding-tax';
+import { downloadCsv } from '@/utils/csv';
 
 const COLUMNS: Array<{
   key: keyof WithholdingTaxRow;
@@ -31,32 +32,6 @@ const COLUMNS: Array<{
   { key: 'taxAmount', label: 'withholding.report.tax', isAmount: true },
   { key: 'vatAmount', label: 'withholding.report.vat', isAmount: true },
 ];
-
-/** Writes a CSV cell that a spreadsheet never runs as a formula. */
-const toCsvCell = (value: string | number | null): string => {
-  const text = String(value ?? '');
-  const safe =
-    typeof value === 'string' && /^[=+\-@\t\r]/.test(text) ? `'${text}` : text;
-
-  return `"${safe.replace(/"/g, '""')}"`;
-};
-
-const downloadCsv = (name: string, rows: WithholdingTaxRow[]) => {
-  const lines = [
-    COLUMNS.map(({ label }) => toCsvCell(intl.get(label))),
-    ...rows.map((row) => COLUMNS.map(({ key }) => toCsvCell(row[key]))),
-  ];
-  const url = URL.createObjectURL(
-    new Blob(['\ufeff', lines.map((line) => line.join(',')).join('\r\n')], {
-      type: 'text/csv;charset=utf-8',
-    }),
-  );
-  const link = document.createElement('a');
-  link.href = url;
-  link.download = name;
-  link.click();
-  URL.revokeObjectURL(url);
-};
 
 /** Lists the tax that was withheld from and by this company. */
 export function WithholdingTaxReport() {
@@ -84,6 +59,10 @@ export function WithholdingTaxReport() {
             onClick={() =>
               downloadCsv(
                 `withholding-${name}-${fromDate}-${toDate}.csv`,
+                COLUMNS.map(({ key, label }) => ({
+                  label: intl.get(label),
+                  value: (row: WithholdingTaxRow) => row[key],
+                })),
                 group.rows,
               )
             }

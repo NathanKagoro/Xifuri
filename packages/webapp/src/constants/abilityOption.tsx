@@ -14,6 +14,7 @@ export const AbilitySubject = {
   Account: 'Account',
   ManualJournal: 'ManualJournal',
   Expense: 'Expense',
+  Payroll: 'Payroll',
   Cashflow: 'Cashflow',
   Report: 'Report',
   Preferences: 'Preferences',
@@ -147,6 +148,11 @@ export const ManualJournalAction = {
   Edit: 'Edit',
   Delete: 'Delete',
   TransactionLocking: 'TransactionLocking',
+} as const;
+
+export const PayrollAction = {
+  View: 'View',
+  Edit: 'Edit',
 } as const;
 
 export const ExpenseAction = {

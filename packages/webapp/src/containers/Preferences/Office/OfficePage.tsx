@@ -6,12 +6,12 @@ import styles from './Office.module.scss';
 import { OfficeMailForm } from './OfficeMailForm';
 import { AppToaster, Card, Stack } from '@/components';
 import {
-  useDownloadBackup,
   useOffice,
   useStartBackup,
   type OfficeOverview,
 } from '@/hooks/query/office';
 import { useChangePreferencesPageTitle } from '@/hooks/state';
+import { useApiDownload } from '@/hooks/useApiDownload';
 import { copyText } from '@/utils/copy-text';
 
 /** The computer of the office that runs the app. */
@@ -120,7 +120,7 @@ function Invites({ invites }: Pick<OfficeOverview, 'invites'>) {
 
 function Backups({ office }: { office: OfficeOverview }) {
   const { mutate: startBackup, isPending } = useStartBackup();
-  const { mutate: download, isPending: isDownloading } = useDownloadBackup();
+  const { mutate: download, isPending: isDownloading } = useApiDownload();
 
   return (
     <Section title="office.backups" help="office.backups_help">
@@ -139,7 +139,7 @@ function Backups({ office }: { office: OfficeOverview }) {
             icon="download"
             text={intl.get('office.download')}
             disabled={isDownloading}
-            onClick={() => download(name)}
+            onClick={() => download({ path: `office/backups/${name}`, name })}
           />
         </div>
       ))}

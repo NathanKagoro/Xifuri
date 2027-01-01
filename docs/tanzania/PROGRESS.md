@@ -12,12 +12,13 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 | 5. Swahili | Done and tested. Wording still needs a check by an accountant who works in Swahili |
 | 6a. Office computer (whole app on one Windows computer) | Done. Tested on Windows by the Office installer workflow |
 | 6b. Online with an offline mode | Done and tested. Needs https. Only new invoices can be made without internet |
-| 7. Payroll | Not started |
+| 7. Payroll | Done and tested. Needs a check by an accountant |
 | 8. Counter sales | Not started |
 
 ## Next step
 
-Start stage 7: payroll. Fetch the PAYE bands again first.
+1. Hosting files for the online version. `docker-compose.prod.yml` still downloads the images of Bigcapital.
+2. Counter sales (stage 8), only if clients ask for it.
 
 Stage 3b follow-up, only if a client wants online payments: put each provider's sandbox keys under Preferences, Payment Methods,
 register the callback address shown there, and make one real test payment per network. ClickPesa has no separate
@@ -34,6 +35,9 @@ test address, so its test mode uses the same one as live.
 
 - The reference typed on a supplier payment was never saved.
 - Warehouse transfers of any item with a known cost were refused.
+- VAT was charged before a discount on the whole document. Documents made before the fix keep their VAT until they are edited.
+- A printed invoice with taxed and untaxed lines showed VAT on all of them.
+- A discounted credit note could be applied for more than its total.
 - An invite that could not be emailed stopped the whole server.
 - A number typed by hand stopped every automatic invoice that reached it, including recurring ones. Used numbers are now skipped.
 
@@ -50,8 +54,22 @@ test address, so its test mode uses the same one as live.
 - Payments marked "review" have to be recorded by hand: another amount arrived, or the invoice was already paid.
 - Gateway fees are not recorded yet. The full amount goes to Mobile Money Clearing.
 
-- VAT is calculated before a discount given on the whole document. Use line discounts until this is changed.
-- A credit note with a whole-document discount can be applied for more than its total (original behaviour).
+
+## Name
+
+The app is called Damana Accounting. The logo is from `damana-consult-website`, drawn in `components/AppLogo`. Names that
+nobody sees (packages, storage keys, tokens) keep the old one. The repository is still called Xifuri.
+
+## Payroll
+
+- Server: `packages/server/src/modules/Payroll`. Screens: `packages/webapp/src/containers/Payroll`.
+- Rates of July 2026 are in `payrollRates.ts`. An office can add newer ones under Payroll rates, without an update.
+- PAYE is on the pay after the NSSF of the employee. A non-resident pays one rate on the whole pay.
+- HESLB is on the basic salary only. SDL starts by itself from ten employees, and can be set by hand.
+- Each month has one payroll. Someone who started halfway is not reduced by itself, their pay is edited in the draft.
+- Approving writes it in the books on the last day of the month. Each amount is then marked as paid by itself.
+- Roles do not see payroll until an admin allows it, since it shows what everyone earns.
+- Not included: benefits in kind, leave, PSSSF, the rates of Zanzibar, and sending payslips by email.
 
 ## Offline
 
