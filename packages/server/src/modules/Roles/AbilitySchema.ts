@@ -6,6 +6,7 @@ import { ManualJournalAction } from '../ManualJournals/types/ManualJournals.type
 import { AccountAction } from '@/interfaces/Account';
 import { VendorCreditAction } from '../VendorCredit/types/VendorCredit.types';
 import { IPaymentMadeAction } from '../BillPayments/types/BillPayments.types';
+import { PayrollAction } from '../Payroll/Payroll.types';
 import { ExpenseAction } from '../Expenses/Expenses.types';
 import {
   CustomerAction,
@@ -310,6 +311,15 @@ export const AbilitySchema: ISubjectAbilitiesSchema[] = [
         label: 'ability.delete',
         default: true,
       },
+    ],
+  },
+  {
+    // Off by default, since it shows what everyone earns.
+    subject: AbilitySubject.Payroll,
+    subjectLabel: 'ability.payroll',
+    abilities: [
+      { key: PayrollAction.View, label: 'ability.view', default: false },
+      { key: PayrollAction.Edit, label: 'ability.edit', default: false },
     ],
   },
   {

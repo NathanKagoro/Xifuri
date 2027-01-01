@@ -108,6 +108,120 @@ export const WithheldVatPayableAccount = {
   predefined: true,
 };
 
+export const SalariesExpenseAccount = {
+  name: 'Salaries and Wages',
+  slug: 'salaries-and-wages',
+  accountType: 'expense',
+  parentAccountId: null,
+  code: '50020',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const PayrollContributionsAccount = {
+  name: 'Employer NSSF, SDL and WCF',
+  slug: 'payroll-contributions',
+  accountType: 'expense',
+  parentAccountId: null,
+  code: '50021',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const SalariesPayableAccount = {
+  name: 'Salaries Payable',
+  slug: 'salaries-payable',
+  accountType: 'other-current-liability',
+  parentAccountId: null,
+  code: '20030',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const PayePayableAccount = {
+  name: 'PAYE Payable',
+  slug: 'paye-payable',
+  accountType: 'other-current-liability',
+  parentAccountId: null,
+  code: '20031',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const SdlPayableAccount = {
+  name: 'SDL Payable',
+  slug: 'sdl-payable',
+  accountType: 'other-current-liability',
+  parentAccountId: null,
+  code: '20032',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const NssfPayableAccount = {
+  name: 'NSSF Payable',
+  slug: 'nssf-payable',
+  accountType: 'other-current-liability',
+  parentAccountId: null,
+  code: '20033',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const WcfPayableAccount = {
+  name: 'WCF Payable',
+  slug: 'wcf-payable',
+  accountType: 'other-current-liability',
+  parentAccountId: null,
+  code: '20034',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const StudentLoanPayableAccount = {
+  name: 'HESLB Loans Payable',
+  slug: 'heslb-payable',
+  accountType: 'other-current-liability',
+  parentAccountId: null,
+  code: '20035',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const PayrollDeductionsPayableAccount = {
+  name: 'Payroll Deductions Payable',
+  slug: 'payroll-deductions-payable',
+  accountType: 'other-current-liability',
+  parentAccountId: null,
+  code: '20036',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+/** The accounts of the payroll. The payable ones are by who is paid. */
+export const PayrollAccounts = {
+  salaries: SalariesExpenseAccount,
+  contributions: PayrollContributionsAccount,
+  payable: {
+    salaries: SalariesPayableAccount,
+    paye: PayePayableAccount,
+    sdl: SdlPayableAccount,
+    nssf: NssfPayableAccount,
+    wcf: WcfPayableAccount,
+    student_loan: StudentLoanPayableAccount,
+    other: PayrollDeductionsPayableAccount,
+  },
+};
+
 export const DiscountExpenseAccount = {
   name: 'Discount',
   slug: 'discount',

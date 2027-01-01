@@ -18,7 +18,6 @@
   "payments_made": "Payments made",
   "preferences": "Preferences",
   "mutate_system_preferences": "Mutate the system preferences.",
-
   "items": "Items",
   "view": "View",
   "create": "Create",
@@ -27,7 +26,6 @@
   "reconcile": "Reconcile bank accounts",
   "undo_reconciliation": "Undo bank reconciliations",
   "transactions_locking": "Ability to transactions locking.",
-
   "balance_sheet_report": "Balance sheet.",
   "trial_balance_sheet_report": "Trial balance sheet.",
   "profit_loss_sheet": "Profit/loss sheet",
@@ -50,5 +48,6 @@
   "batch_details": "Batch details",
   "cashflow_account_transactions": "Cashflow account transactions",
   "sales_tax_liability_summary_report": "Sales tax liability summary",
-  "budget_vs_actual_report": "Budget vs actual report"
+  "budget_vs_actual_report": "Budget vs actual report",
+  "payroll": "Payroll"
 }

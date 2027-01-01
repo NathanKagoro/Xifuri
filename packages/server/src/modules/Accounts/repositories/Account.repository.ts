@@ -16,6 +16,7 @@ import {
   WithheldVatPayableAccount,
   WithheldVatReceivableAccount,
   WithholdingTaxPayableAccount,
+  PayrollAccounts,
   WithholdingTaxReceivableAccount,
   TaxPayableAccount,
   UnearnedRevenueAccount,
@@ -298,6 +299,29 @@ export class AccountRepository extends TenantRepository {
     return {
       tax: await this.findOrCreatePredefined(WithholdingTaxPayableAccount, trx),
       vat: await this.findOrCreatePredefined(WithheldVatPayableAccount, trx),
+    };
+  }
+
+  /**
+   * Finds or creates the accounts of the payroll.
+   * @param {Knex.Transaction} trx
+   */
+  public async findOrCreatePayrollAccounts(trx?: Knex.Transaction) {
+    const payable: Record<string, Account> = {};
+
+    for (const [kind, account] of Object.entries(PayrollAccounts.payable)) {
+      payable[kind] = await this.findOrCreatePredefined(account, trx);
+    }
+    return {
+      salaries: await this.findOrCreatePredefined(
+        PayrollAccounts.salaries,
+        trx,
+      ),
+      contributions: await this.findOrCreatePredefined(
+        PayrollAccounts.contributions,
+        trx,
+      ),
+      payable,
     };
   }
 

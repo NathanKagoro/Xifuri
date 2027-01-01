@@ -75,6 +75,7 @@ export enum AbilitySubject {
   Bill = 'Bill',
   PaymentMade = 'PaymentMade',
   Expense = 'Expense',
+  Payroll = 'Payroll',
   Customer = 'Customer',
   Vendor = 'Vendor',
   Cashflow = 'Cashflow',

@@ -84,6 +84,7 @@ import { InventoryCostModule } from '../InventoryCost/InventoryCost.module';
 import { WarehousesTransfersModule } from '../WarehousesTransfers/WarehouseTransfers.module';
 import { DashboardModule } from '../Dashboard/Dashboard.module';
 import { OfficeInstallModule } from '../OfficeInstall/OfficeInstall.module';
+import { PayrollModule } from '../Payroll/Payroll.module';
 import { WithholdingTaxModule } from '../WithholdingTax/WithholdingTax.module';
 import { TanzaniaPaymentsModule } from '../TanzaniaPayments/TanzaniaPayments.module';
 import { PaymentLinksModule } from '../PaymentLinks/PaymentLinks.module';
@@ -267,6 +268,7 @@ import { IdempotencyRetentionModule } from '../Idempotency/IdempotencyRetention.
     PaymentLinksModule,
     TanzaniaPaymentsModule,
     WithholdingTaxModule,
+    PayrollModule,
     OfficeInstallModule,
     RolesModule,
     SubscriptionModule,

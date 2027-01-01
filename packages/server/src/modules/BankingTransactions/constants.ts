@@ -144,5 +144,7 @@ export const TransactionTypes = {
   RefundVendorCredit: 'transaction_type.refund_vendor_credit',
   LandedCost: 'transaction_type.landed_cost',
   WarehouseTransfer: 'transaction_type.warehouse_transfer',
+  PayrollRun: 'transaction_type.payroll',
+  PayrollPayment: 'transaction_type.payroll_payment',
   CashflowTransaction: CashflowTransactionTypes,
 };
