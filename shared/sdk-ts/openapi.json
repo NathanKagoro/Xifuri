@@ -27349,6 +27349,736 @@
         ]
       }
     },
+    "/api/tanzania-payments/gateways": {
+      "get": {
+        "operationId": "TanzaniaPaymentsController_getGateways",
+        "summary": "Retrieves the payment gateways settings.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentGatewayResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      }
+    },
+    "/api/tanzania-payments/gateways/{gateway}": {
+      "put": {
+        "operationId": "TanzaniaPaymentsController_saveGateway",
+        "summary": "Saves the settings of a payment gateway.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gateway",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "enum": [
+                "AzamPay",
+                "ClickPesa",
+                "Selcom",
+                "Pesapal"
+              ],
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SavePaymentGatewayDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      }
+    },
+    "/api/tanzania-payments/options": {
+      "get": {
+        "operationId": "TanzaniaPaymentsController_getPaymentOptions",
+        "summary": "Retrieves the enabled ways to pay.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentOptionResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      }
+    },
+    "/api/tanzania-payments/invoices/{invoiceId}/payments": {
+      "get": {
+        "operationId": "TanzaniaPaymentsController_getInvoicePayments",
+        "summary": "Retrieves the gateway payments of an invoice.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invoiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/GatewayPaymentResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      },
+      "post": {
+        "operationId": "TanzaniaPaymentsController_startInvoicePayment",
+        "summary": "Starts a gateway payment of an invoice.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "invoiceId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartGatewayPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayPaymentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      }
+    },
+    "/api/tanzania-payments/payments/{reference}/check": {
+      "post": {
+        "operationId": "TanzaniaPaymentsController_checkPayment",
+        "summary": "Checks the status of a gateway payment.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reference",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayPaymentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      }
+    },
+    "/api/payment-links/{linkId}/mobile-payments/options": {
+      "get": {
+        "operationId": "TanzaniaPaymentLinksController_getOptions",
+        "summary": "Retrieves the ways to pay a shared invoice.",
+        "parameters": [
+          {
+            "name": "linkId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/PaymentOptionResponseDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      }
+    },
+    "/api/payment-links/{linkId}/mobile-payments": {
+      "post": {
+        "operationId": "TanzaniaPaymentLinksController_startPayment",
+        "summary": "Starts a payment of a shared invoice.",
+        "parameters": [
+          {
+            "name": "linkId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/StartGatewayPaymentDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayPaymentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      }
+    },
+    "/api/payment-links/{linkId}/mobile-payments/{reference}/check": {
+      "post": {
+        "operationId": "TanzaniaPaymentLinksController_checkPayment",
+        "summary": "Checks a payment of a shared invoice.",
+        "parameters": [
+          {
+            "name": "linkId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "reference",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/GatewayPaymentResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      }
+    },
+    "/api/webhooks/tz-payments/{organizationId}/{gateway}/{token}": {
+      "get": {
+        "operationId": "TanzaniaPaymentsWebhooksController_handleCallback_get",
+        "summary": "Receives the payment gateways notifications.",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gateway",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      },
+      "post": {
+        "operationId": "TanzaniaPaymentsWebhooksController_handleCallback_post",
+        "summary": "Receives the payment gateways notifications.",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gateway",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      },
+      "put": {
+        "operationId": "TanzaniaPaymentsWebhooksController_handleCallback_put",
+        "summary": "Receives the payment gateways notifications.",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gateway",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      },
+      "delete": {
+        "operationId": "TanzaniaPaymentsWebhooksController_handleCallback_delete",
+        "summary": "Receives the payment gateways notifications.",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gateway",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      },
+      "patch": {
+        "operationId": "TanzaniaPaymentsWebhooksController_handleCallback_patch",
+        "summary": "Receives the payment gateways notifications.",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gateway",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      },
+      "options": {
+        "operationId": "TanzaniaPaymentsWebhooksController_handleCallback_options",
+        "summary": "Receives the payment gateways notifications.",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gateway",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      },
+      "head": {
+        "operationId": "TanzaniaPaymentsWebhooksController_handleCallback_head",
+        "summary": "Receives the payment gateways notifications.",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gateway",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      },
+      "search": {
+        "operationId": "TanzaniaPaymentsWebhooksController_handleCallback_search",
+        "summary": "Receives the payment gateways notifications.",
+        "parameters": [
+          {
+            "name": "organizationId",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "gateway",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Tanzania Payments"
+        ]
+      }
+    },
     "/api/organization/build": {
       "post": {
         "operationId": "OrganizationController_build",
@@ -56617,6 +57347,222 @@
           "roleName",
           "roleDescription",
           "permissions"
+        ]
+      },
+      "PaymentGatewayResponseDto": {
+        "type": "object",
+        "properties": {
+          "gateway": {
+            "type": "string",
+            "enum": [
+              "AzamPay",
+              "ClickPesa",
+              "Selcom",
+              "Pesapal"
+            ]
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "M-Pesa",
+                "Mixx by Yas",
+                "Airtel Money",
+                "HaloPesa",
+                "AzamPesa"
+              ]
+            }
+          },
+          "hostedPage": {
+            "type": "boolean",
+            "description": "Whether the customer pays on a gateway page"
+          },
+          "enabled": {
+            "type": "boolean"
+          },
+          "sandbox": {
+            "type": "boolean"
+          },
+          "credentialFields": {
+            "description": "Names of the required keys",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "savedFields": {
+            "description": "Names of the saved keys",
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          },
+          "depositAccountId": {
+            "type": "number",
+            "nullable": true
+          },
+          "callbackUrl": {
+            "type": "string",
+            "nullable": true,
+            "description": "Address to register in the gateway account"
+          }
+        },
+        "required": [
+          "gateway",
+          "networks",
+          "hostedPage",
+          "enabled",
+          "sandbox",
+          "credentialFields",
+          "savedFields",
+          "depositAccountId",
+          "callbackUrl"
+        ]
+      },
+      "SavePaymentGatewayDto": {
+        "type": "object",
+        "properties": {
+          "enabled": {
+            "type": "boolean",
+            "description": "Whether customers can pay with the gateway"
+          },
+          "sandbox": {
+            "type": "boolean",
+            "description": "Whether the test environment is used"
+          },
+          "credentials": {
+            "type": "object",
+            "description": "Gateway keys. Fields that are left out keep their value.",
+            "additionalProperties": {
+              "type": "string"
+            }
+          },
+          "depositAccountId": {
+            "type": "number",
+            "description": "Account that receives the payments",
+            "example": 1000
+          }
+        },
+        "required": [
+          "enabled",
+          "sandbox"
+        ]
+      },
+      "PaymentOptionResponseDto": {
+        "type": "object",
+        "properties": {
+          "gateway": {
+            "type": "string",
+            "enum": [
+              "AzamPay",
+              "ClickPesa",
+              "Selcom",
+              "Pesapal"
+            ]
+          },
+          "networks": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": [
+                "M-Pesa",
+                "Mixx by Yas",
+                "Airtel Money",
+                "HaloPesa",
+                "AzamPesa"
+              ]
+            }
+          },
+          "hostedPage": {
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "gateway",
+          "networks",
+          "hostedPage"
+        ]
+      },
+      "GatewayPaymentResponseDto": {
+        "type": "object",
+        "properties": {
+          "reference": {
+            "type": "string"
+          },
+          "gateway": {
+            "type": "string",
+            "enum": [
+              "AzamPay",
+              "ClickPesa",
+              "Selcom",
+              "Pesapal"
+            ]
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "succeeded",
+              "failed",
+              "review"
+            ]
+          },
+          "amount": {
+            "type": "number"
+          },
+          "message": {
+            "type": "string",
+            "nullable": true
+          },
+          "redirectUrl": {
+            "type": "string",
+            "nullable": true
+          }
+        },
+        "required": [
+          "reference",
+          "gateway",
+          "status",
+          "amount"
+        ]
+      },
+      "StartGatewayPaymentDto": {
+        "type": "object",
+        "properties": {
+          "gateway": {
+            "type": "string",
+            "enum": [
+              "AzamPay",
+              "ClickPesa",
+              "Selcom",
+              "Pesapal"
+            ]
+          },
+          "network": {
+            "type": "string",
+            "enum": [
+              "M-Pesa",
+              "Mixx by Yas",
+              "Airtel Money",
+              "HaloPesa",
+              "AzamPesa"
+            ]
+          },
+          "phone": {
+            "type": "string",
+            "description": "Customer phone",
+            "example": "0712345678"
+          },
+          "amount": {
+            "type": "number",
+            "description": "Whole amount to pay, the amount due when empty",
+            "example": 50000
+          }
+        },
+        "required": [
+          "gateway",
+          "phone"
         ]
       },
       "OrgBaseCurrencyMutateLockDto": {

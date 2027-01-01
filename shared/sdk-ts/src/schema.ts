@@ -5604,6 +5604,166 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/tanzania-payments/gateways": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieves the payment gateways settings. */
+        get: operations["TanzaniaPaymentsController_getGateways"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tanzania-payments/gateways/{gateway}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Saves the settings of a payment gateway. */
+        put: operations["TanzaniaPaymentsController_saveGateway"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tanzania-payments/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieves the enabled ways to pay. */
+        get: operations["TanzaniaPaymentsController_getPaymentOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tanzania-payments/invoices/{invoiceId}/payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieves the gateway payments of an invoice. */
+        get: operations["TanzaniaPaymentsController_getInvoicePayments"];
+        put?: never;
+        /** Starts a gateway payment of an invoice. */
+        post: operations["TanzaniaPaymentsController_startInvoicePayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/tanzania-payments/payments/{reference}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Checks the status of a gateway payment. */
+        post: operations["TanzaniaPaymentsController_checkPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payment-links/{linkId}/mobile-payments/options": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieves the ways to pay a shared invoice. */
+        get: operations["TanzaniaPaymentLinksController_getOptions"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payment-links/{linkId}/mobile-payments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Starts a payment of a shared invoice. */
+        post: operations["TanzaniaPaymentLinksController_startPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/payment-links/{linkId}/mobile-payments/{reference}/check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Checks a payment of a shared invoice. */
+        post: operations["TanzaniaPaymentLinksController_checkPayment"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/webhooks/tz-payments/{organizationId}/{gateway}/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Receives the payment gateways notifications. */
+        get: operations["TanzaniaPaymentsWebhooksController_handleCallback_get"];
+        /** Receives the payment gateways notifications. */
+        put: operations["TanzaniaPaymentsWebhooksController_handleCallback_put"];
+        /** Receives the payment gateways notifications. */
+        post: operations["TanzaniaPaymentsWebhooksController_handleCallback_post"];
+        /** Receives the payment gateways notifications. */
+        delete: operations["TanzaniaPaymentsWebhooksController_handleCallback_delete"];
+        /** Receives the payment gateways notifications. */
+        options: operations["TanzaniaPaymentsWebhooksController_handleCallback_options"];
+        /** Receives the payment gateways notifications. */
+        head: operations["TanzaniaPaymentsWebhooksController_handleCallback_head"];
+        /** Receives the payment gateways notifications. */
+        patch: operations["TanzaniaPaymentsWebhooksController_handleCallback_patch"];
+        trace?: never;
+    };
     "/api/organization/build": {
         parameters: {
             query?: never;
@@ -20577,6 +20737,69 @@ export interface components {
             roleDescription: string;
             /** @description The permissions of the role */
             permissions: components["schemas"]["EditRolePermissionDto"][];
+        };
+        PaymentGatewayResponseDto: {
+            /** @enum {string} */
+            gateway: "AzamPay" | "ClickPesa" | "Selcom" | "Pesapal";
+            networks: ("M-Pesa" | "Mixx by Yas" | "Airtel Money" | "HaloPesa" | "AzamPesa")[];
+            /** @description Whether the customer pays on a gateway page */
+            hostedPage: boolean;
+            enabled: boolean;
+            sandbox: boolean;
+            /** @description Names of the required keys */
+            credentialFields: string[];
+            /** @description Names of the saved keys */
+            savedFields: string[];
+            depositAccountId: number | null;
+            /** @description Address to register in the gateway account */
+            callbackUrl: string | null;
+        };
+        SavePaymentGatewayDto: {
+            /** @description Whether customers can pay with the gateway */
+            enabled: boolean;
+            /** @description Whether the test environment is used */
+            sandbox: boolean;
+            /** @description Gateway keys. Fields that are left out keep their value. */
+            credentials?: {
+                [key: string]: string;
+            };
+            /**
+             * @description Account that receives the payments
+             * @example 1000
+             */
+            depositAccountId?: number;
+        };
+        PaymentOptionResponseDto: {
+            /** @enum {string} */
+            gateway: "AzamPay" | "ClickPesa" | "Selcom" | "Pesapal";
+            networks: ("M-Pesa" | "Mixx by Yas" | "Airtel Money" | "HaloPesa" | "AzamPesa")[];
+            hostedPage: boolean;
+        };
+        GatewayPaymentResponseDto: {
+            reference: string;
+            /** @enum {string} */
+            gateway: "AzamPay" | "ClickPesa" | "Selcom" | "Pesapal";
+            /** @enum {string} */
+            status: "pending" | "succeeded" | "failed" | "review";
+            amount: number;
+            message?: string | null;
+            redirectUrl?: string | null;
+        };
+        StartGatewayPaymentDto: {
+            /** @enum {string} */
+            gateway: "AzamPay" | "ClickPesa" | "Selcom" | "Pesapal";
+            /** @enum {string} */
+            network?: "M-Pesa" | "Mixx by Yas" | "Airtel Money" | "HaloPesa" | "AzamPesa";
+            /**
+             * @description Customer phone
+             * @example 0712345678
+             */
+            phone: string;
+            /**
+             * @description Whole amount to pay, the amount due when empty
+             * @example 50000
+             */
+            amount?: number;
         };
         OrgBaseCurrencyMutateLockDto: {
             /**
@@ -39220,6 +39443,379 @@ export interface operations {
         requestBody?: never;
         responses: {
             /** @description Role permissions schema */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TanzaniaPaymentsController_getGateways: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentGatewayResponseDto"][];
+                };
+            };
+        };
+    };
+    TanzaniaPaymentsController_saveGateway: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                gateway: "AzamPay" | "ClickPesa" | "Selcom" | "Pesapal";
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SavePaymentGatewayDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TanzaniaPaymentsController_getPaymentOptions: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentOptionResponseDto"][];
+                };
+            };
+        };
+    };
+    TanzaniaPaymentsController_getInvoicePayments: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                invoiceId: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatewayPaymentResponseDto"][];
+                };
+            };
+        };
+    };
+    TanzaniaPaymentsController_startInvoicePayment: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                invoiceId: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartGatewayPaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatewayPaymentResponseDto"];
+                };
+            };
+        };
+    };
+    TanzaniaPaymentsController_checkPayment: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatewayPaymentResponseDto"];
+                };
+            };
+        };
+    };
+    TanzaniaPaymentLinksController_getOptions: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["PaymentOptionResponseDto"][];
+                };
+            };
+        };
+    };
+    TanzaniaPaymentLinksController_startPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                linkId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["StartGatewayPaymentDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatewayPaymentResponseDto"];
+                };
+            };
+        };
+    };
+    TanzaniaPaymentLinksController_checkPayment: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                linkId: string;
+                reference: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["GatewayPaymentResponseDto"];
+                };
+            };
+        };
+    };
+    TanzaniaPaymentsWebhooksController_handleCallback_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                gateway: string;
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TanzaniaPaymentsWebhooksController_handleCallback_put: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                gateway: string;
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TanzaniaPaymentsWebhooksController_handleCallback_post: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                gateway: string;
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TanzaniaPaymentsWebhooksController_handleCallback_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                gateway: string;
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TanzaniaPaymentsWebhooksController_handleCallback_options: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                gateway: string;
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TanzaniaPaymentsWebhooksController_handleCallback_head: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                gateway: string;
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    TanzaniaPaymentsWebhooksController_handleCallback_patch: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                organizationId: string;
+                gateway: string;
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
             200: {
                 headers: {
                     [name: string]: unknown;

@@ -1,0 +1,22 @@
+.networks {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(130px, 1fr));
+  gap: 8px;
+}
+
+.network {
+  min-height: 44px;
+  justify-content: center;
+}
+
+.status {
+  padding: 16px 0;
+  text-align: center;
+  line-height: 1.5;
+}
+
+.callback {
+  word-break: break-all;
+  font-family: monospace;
+  font-size: 12px;
+}

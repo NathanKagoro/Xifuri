@@ -1,11 +1,13 @@
 import { Text, Classes, Button, Intent } from '@blueprintjs/core';
 import { css } from '@emotion/css';
 import clsx from 'classnames';
+import React from 'react';
 import styles from './PaymentPortal.module.scss';
 import { usePaymentPortalBoot } from './PaymentPortalBoot';
 import { AppToaster, Box, Group, Stack } from '@/components';
 import { NS } from '@/constants/classes';
 import { DRAWERS } from '@/constants/drawers';
+import { MobilePaymentForm } from '@/containers/MobilePayments/MobilePaymentForm';
 import {
   useCreateStripeCheckoutSession,
   useGeneratePaymentLinkInvoicePdf,
@@ -16,6 +18,9 @@ import { downloadFile } from '@/hooks/useDownloadFile';
 export function PaymentPortal() {
   const { openDrawer } = useDrawerActions();
   const { sharableLinkMeta, linkId } = usePaymentPortalBoot();
+
+  // Keeps the payment result on screen once the invoice is paid.
+  const [wasReceivable] = React.useState(!!sharableLinkMeta?.isReceivable);
   const {
     mutateAsync: createStripeCheckoutSession,
     isPending: isStripeCheckoutLoading,
@@ -196,11 +201,14 @@ export function PaymentPortal() {
             )}
         </Stack>
 
-        <Text className={clsx(Classes.TEXT_MUTED, styles.buyNote)}>
-          By confirming your payment, you allow Bigcapital Technology, Inc. to
-          charge you for this payment and save your payment information in
-          accordance with their terms.
-        </Text>
+        {wasReceivable && (
+          <Box className={styles.mobilePayment}>
+            <MobilePaymentForm
+              source={{ linkId }}
+              dueAmount={Number(sharableLinkMeta?.dueAmount)}
+            />
+          </Box>
+        )}
       </Stack>
 
       <Stack spacing={18} className={styles.footer}>
@@ -209,12 +217,6 @@ export function PaymentPortal() {
             __html: sharableLinkMeta?.organization?.addressTextFormatted || '',
           }}
         ></Box>
-
-        <Stack spacing={0} className={styles.footerText}>
-          © 2024 Bigcapital Technology, Inc.
-          <br />
-          All rights reserved.
-        </Stack>
       </Stack>
     </Box>
   );

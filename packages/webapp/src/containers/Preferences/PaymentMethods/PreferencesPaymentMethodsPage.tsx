@@ -1,5 +1,6 @@
 import { Classes, Text } from '@blueprintjs/core';
 import React, { useEffect } from 'react';
+import intl from 'react-intl-universal';
 import styled from 'styled-components';
 import { StripePreSetupDialog } from './dialogs/StripePreSetupDialog/StripePreSetupDialog';
 import { StripeIntegrationEditDrawer } from './drawers/StripeIntegrationEditDrawer';
@@ -8,6 +9,7 @@ import { StripePaymentMethod } from './StripePaymentMethod';
 import { Box, Stack } from '@/components';
 import { DialogsName } from '@/constants/dialogs';
 import { DRAWERS } from '@/constants/drawers';
+import { PaymentGatewaysSettings } from '@/containers/MobilePayments/PaymentGatewaysSettings';
 import { useChangePreferencesPageTitle } from '@/hooks/state';
 
 /**
@@ -24,11 +26,11 @@ export function PreferencesPaymentMethodsPage() {
     <PaymentMethodsRoot>
       <PaymentMethodsBoot>
         <Text className={Classes.TEXT_MUTED} style={{ marginBottom: 20 }}>
-          Accept payments from all the major debit and credit card networks
-          through the supported payment methods.
+          {intl.get('tz_payments.settings_intro')}
         </Text>
 
         <Stack>
+          <PaymentGatewaysSettings />
           <StripePaymentMethod />
         </Stack>
 

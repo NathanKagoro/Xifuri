@@ -2,6 +2,8 @@ import {
   Button,
   NavbarGroup,
   Classes,
+  Dialog,
+  DialogBody,
   NavbarDivider,
   Intent,
   Tooltip,
@@ -9,6 +11,7 @@ import {
 } from '@blueprintjs/core';
 import * as FF from 'fp-ts/function';
 import React from 'react';
+import intl from 'react-intl-universal';
 import { useHistory } from 'react-router-dom';
 import { useInvoiceDetailDrawerContext } from './InvoiceDetailDrawerProvider';
 import { BadDebtMenuItem } from './utils';
@@ -38,6 +41,7 @@ import {
   withDrawerActions,
   WithDrawerActionsProps,
 } from '@/containers/Drawer/withDrawerActions';
+import { MobilePaymentForm } from '@/containers/MobilePayments/MobilePaymentForm';
 import { ArrowBottomLeft } from '@/icons/ArrowBottomLeft';
 
 interface InvoiceDetailActionsBarInnerProps
@@ -60,6 +64,7 @@ function InvoiceDetailActionsBarInner({
   closeDrawer,
 }: InvoiceDetailActionsBarInnerProps) {
   const history = useHistory();
+  const [isPaymentOpen, setIsPaymentOpen] = React.useState(false);
 
   // Invoice detail drawer context.
   const { invoiceId, invoice } = useInvoiceDetailDrawerContext();
@@ -148,6 +153,14 @@ function InvoiceDetailActionsBarInner({
               text={<T id={'add_payment'} />}
               onClick={handleQuickPaymentInvoice}
             />
+            {invoice.currencyCode === 'TZS' && (
+              <Button
+                className={Classes.MINIMAL}
+                icon={'mobile-phone'}
+                text={intl.get('tz_payments.request_payment')}
+                onClick={() => setIsPaymentOpen(true)}
+              />
+            )}
             <NavbarDivider />
           </If>
         </Can>
@@ -199,6 +212,24 @@ function InvoiceDetailActionsBarInner({
           />
         </Can>
       </NavbarGroup>
+      <Dialog
+        isOpen={isPaymentOpen}
+        title={intl.get('tz_payments.request_payment')}
+        onClose={() => setIsPaymentOpen(false)}
+      >
+        <DialogBody>
+          <MobilePaymentForm
+            source={{ invoiceId: invoice.id }}
+            dueAmount={invoice.dueAmount}
+            defaultPhone={
+              invoice.customer?.personalPhone ||
+              invoice.customer?.workPhone ||
+              ''
+            }
+            emptyState={intl.get('tz_payments.not_set_up')}
+          />
+        </DialogBody>
+      </Dialog>
     </DrawerActionsBar>
   );
 }
