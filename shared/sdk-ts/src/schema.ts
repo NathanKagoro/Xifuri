@@ -5781,6 +5781,229 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/office": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieves the state of the office computer. */
+        get: operations["OfficeInstallController_getOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/office/backups": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Makes a backup. */
+        post: operations["OfficeInstallController_startBackup"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/office/backups/{name}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Downloads a backup. */
+        get: operations["OfficeInstallController_openBackup"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/office/mail": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Saves the email account of the office. */
+        put: operations["OfficeInstallController_saveMail"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieve user details of the given user id. */
+        get: operations["UsersController_getUser"];
+        /** Edit details of the given user. */
+        put: operations["UsersController_editUser"];
+        post?: never;
+        /** Soft deleting the given user. */
+        delete: operations["UsersController_deleteUser"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Retrieve the list of users. */
+        get: operations["UsersController_listUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/{id}/activate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Activate the given user. */
+        put: operations["UsersController_activateUser"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/users/{id}/inactivate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** Inactivate the given user. */
+        put: operations["UsersController_inactivateUser"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invite": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** Send an invitation to a new user. */
+        patch: operations["UsersInviteController_sendInvite"];
+        trace?: never;
+    };
+    "/api/invite/users/{id}/resend": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Resend an invitation to an existing user. */
+        post: operations["UsersInviteController_resendInvite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invite/bulk": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Send invitations to multiple users. */
+        post: operations["UsersInviteController_sendBulkInvites"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invite/accept/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** Accept a user invitation. */
+        post: operations["UsersInvitePublicController_acceptInvite"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/invite/check/{token}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** Check if an invitation token is valid. */
+        get: operations["UsersInvitePublicController_checkInvite"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/organization/build": {
         parameters: {
             query?: never;
@@ -6149,161 +6372,6 @@ export interface paths {
             cookie?: never;
         };
         get: operations["MiscellaneousController_getDateFormats"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users/{id}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Retrieve user details of the given user id. */
-        get: operations["UsersController_getUser"];
-        /** Edit details of the given user. */
-        put: operations["UsersController_editUser"];
-        post?: never;
-        /** Soft deleting the given user. */
-        delete: operations["UsersController_deleteUser"];
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Retrieve the list of users. */
-        get: operations["UsersController_listUsers"];
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users/{id}/activate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Activate the given user. */
-        put: operations["UsersController_activateUser"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/users/{id}/inactivate": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        /** Inactivate the given user. */
-        put: operations["UsersController_inactivateUser"];
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/invite": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        post?: never;
-        delete?: never;
-        options?: never;
-        head?: never;
-        /** Send an invitation to a new user. */
-        patch: operations["UsersInviteController_sendInvite"];
-        trace?: never;
-    };
-    "/api/invite/users/{id}/resend": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Resend an invitation to an existing user. */
-        post: operations["UsersInviteController_resendInvite"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/invite/bulk": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Send invitations to multiple users. */
-        post: operations["UsersInviteController_sendBulkInvites"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/invite/accept/{token}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        get?: never;
-        put?: never;
-        /** Accept a user invitation. */
-        post: operations["UsersInvitePublicController_acceptInvite"];
-        delete?: never;
-        options?: never;
-        head?: never;
-        patch?: never;
-        trace?: never;
-    };
-    "/api/invite/check/{token}": {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        /** Check if an invitation token is valid. */
-        get: operations["UsersInvitePublicController_checkInvite"];
         put?: never;
         post?: never;
         delete?: never;
@@ -20758,6 +20826,11 @@ export interface components {
              * @example true
              */
             isBigcapitalCloud: boolean;
+            /**
+             * @description Whether the app is installed on a computer of the office
+             * @example false
+             */
+            isOfficeInstall: boolean;
         };
         DashboardBalanceSummaryResponseDto: {
             /** @description Total outstanding balance in base currency */
@@ -21089,6 +21162,162 @@ export interface components {
             fromCustomers: components["schemas"]["WithholdingTaxReportGroupDto"];
             /** @description Tax this company withheld and owes to the TRA */
             fromSuppliers: components["schemas"]["WithholdingTaxReportGroupDto"];
+        };
+        OfficeMailDto: {
+            /** @example smtp.gmail.com */
+            host: string;
+            /** @example 465 */
+            port: number;
+            /** @description Whether the connection starts with TLS */
+            secure: boolean;
+            /** @example accounts@example.co.tz */
+            username?: string;
+            /** @description Leave out to keep the saved one */
+            password?: string;
+            /** @example accounts@example.co.tz */
+            fromAddress: string;
+            /** @example Karibu Consulting */
+            fromName: string;
+        };
+        UserDto: {
+            /**
+             * @description The user ID
+             * @example 1
+             */
+            id: number;
+            /**
+             * @description The first name
+             * @example John
+             */
+            firstName: string;
+            /**
+             * @description The last name
+             * @example Doe
+             */
+            lastName: string;
+            /**
+             * @description The email address
+             * @example john@example.com
+             */
+            email: string;
+            /**
+             * @description Whether the user is active
+             * @example true
+             */
+            active: boolean;
+            /**
+             * @description The system user ID
+             * @example 10
+             */
+            systemUserId: number;
+            /**
+             * @description The role name
+             * @example Administrator
+             */
+            roleName: string;
+            /**
+             * @description The role description
+             * @example Full access to all features
+             */
+            roleDescription: string;
+            /**
+             * @description The role slug
+             * @example administrator
+             */
+            roleSlug: string;
+        };
+        EditUserDto: {
+            /**
+             * @description First name of the user
+             * @example John
+             */
+            firstName: string;
+            /**
+             * @description Last name of the user
+             * @example Doe
+             */
+            lastName: string;
+            /**
+             * @description Email address of the user
+             * @example john.doe@example.com
+             */
+            email: string;
+            /**
+             * @description Role ID assigned to the user
+             * @example 2
+             */
+            roleId: number;
+        };
+        SendInviteUserDto: {
+            /**
+             * @description Email address of the user to invite
+             * @example john.doe@example.com
+             */
+            email: string;
+            /**
+             * @description Role ID to assign to the invited user
+             * @example 2
+             */
+            roleId: number;
+        };
+        BulkInviteItemDto: {
+            /**
+             * @description Email address of the user to invite
+             * @example john.doe@example.com
+             */
+            email: string;
+            /**
+             * @description Role ID to assign to the invited user
+             * @example 2
+             */
+            roleId: number;
+        };
+        BulkSendInviteUserDto: {
+            /** @description List of users to invite */
+            invites: components["schemas"]["BulkInviteItemDto"][];
+        };
+        InvitedUserDto: {
+            /**
+             * @description Email address of the user to invite
+             * @example john.doe@example.com
+             */
+            email: string;
+            /**
+             * @description Role ID to assign to the invited user
+             * @example 2
+             */
+            roleId: number;
+            id: number;
+            active: boolean;
+            /** Format: date-time */
+            invitedAt: string;
+        };
+        FailedInviteDto: {
+            email: string;
+            error: string;
+        };
+        BulkInviteResponseDto: {
+            invitedUsers: components["schemas"]["InvitedUserDto"][];
+            failedInvites: components["schemas"]["FailedInviteDto"][];
+            /** @example Bulk invitations processed. */
+            message: string;
+        };
+        InviteUserDto: {
+            /**
+             * @description First name of the user to invite
+             * @example John
+             */
+            firstName: string;
+            /**
+             * @description Last name of the user to invite
+             * @example Doe
+             */
+            lastName: string;
+            /**
+             * @description Password for the invited user
+             * @example StrongPassword123!
+             */
+            password: string;
         };
         OrgBaseCurrencyMutateLockDto: {
             /**
@@ -21749,146 +21978,6 @@ export interface components {
             label: string;
             /** @example MM/DD/YYYY */
             key: string;
-        };
-        UserDto: {
-            /**
-             * @description The user ID
-             * @example 1
-             */
-            id: number;
-            /**
-             * @description The first name
-             * @example John
-             */
-            firstName: string;
-            /**
-             * @description The last name
-             * @example Doe
-             */
-            lastName: string;
-            /**
-             * @description The email address
-             * @example john@example.com
-             */
-            email: string;
-            /**
-             * @description Whether the user is active
-             * @example true
-             */
-            active: boolean;
-            /**
-             * @description The system user ID
-             * @example 10
-             */
-            systemUserId: number;
-            /**
-             * @description The role name
-             * @example Administrator
-             */
-            roleName: string;
-            /**
-             * @description The role description
-             * @example Full access to all features
-             */
-            roleDescription: string;
-            /**
-             * @description The role slug
-             * @example administrator
-             */
-            roleSlug: string;
-        };
-        EditUserDto: {
-            /**
-             * @description First name of the user
-             * @example John
-             */
-            firstName: string;
-            /**
-             * @description Last name of the user
-             * @example Doe
-             */
-            lastName: string;
-            /**
-             * @description Email address of the user
-             * @example john.doe@example.com
-             */
-            email: string;
-            /**
-             * @description Role ID assigned to the user
-             * @example 2
-             */
-            roleId: number;
-        };
-        SendInviteUserDto: {
-            /**
-             * @description Email address of the user to invite
-             * @example john.doe@example.com
-             */
-            email: string;
-            /**
-             * @description Role ID to assign to the invited user
-             * @example 2
-             */
-            roleId: number;
-        };
-        BulkInviteItemDto: {
-            /**
-             * @description Email address of the user to invite
-             * @example john.doe@example.com
-             */
-            email: string;
-            /**
-             * @description Role ID to assign to the invited user
-             * @example 2
-             */
-            roleId: number;
-        };
-        BulkSendInviteUserDto: {
-            /** @description List of users to invite */
-            invites: components["schemas"]["BulkInviteItemDto"][];
-        };
-        InvitedUserDto: {
-            /**
-             * @description Email address of the user to invite
-             * @example john.doe@example.com
-             */
-            email: string;
-            /**
-             * @description Role ID to assign to the invited user
-             * @example 2
-             */
-            roleId: number;
-            id: number;
-            active: boolean;
-            /** Format: date-time */
-            invitedAt: string;
-        };
-        FailedInviteDto: {
-            email: string;
-            error: string;
-        };
-        BulkInviteResponseDto: {
-            invitedUsers: components["schemas"]["InvitedUserDto"][];
-            failedInvites: components["schemas"]["FailedInviteDto"][];
-            /** @example Bulk invitations processed. */
-            message: string;
-        };
-        InviteUserDto: {
-            /**
-             * @description First name of the user to invite
-             * @example John
-             */
-            firstName: string;
-            /**
-             * @description Last name of the user to invite
-             * @example Doe
-             */
-            lastName: string;
-            /**
-             * @description Password for the invited user
-             * @example StrongPassword123!
-             */
-            password: string;
         };
         ContactAutoCompleteItemDto: {
             /**
@@ -40140,6 +40229,372 @@ export interface operations {
             };
         };
     };
+    OfficeInstallController_getOverview: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OfficeInstallController_startBackup: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OfficeInstallController_openBackup: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                name: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    OfficeInstallController_saveMail: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OfficeMailDto"];
+            };
+        };
+        responses: {
+            202: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    UsersController_getUser: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description User details retrieved successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserDto"];
+                };
+            };
+        };
+    };
+    UsersController_editUser: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["EditUserDto"];
+            };
+        };
+        responses: {
+            /** @description The user has been edited successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    UsersController_deleteUser: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The user has been deleted successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    UsersController_listUsers: {
+        parameters: {
+            query: {
+                page_size: number;
+                page: number;
+            };
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description List of users retrieved successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["UserDto"][];
+                };
+            };
+        };
+    };
+    UsersController_activateUser: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The user has been activated successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    UsersController_inactivateUser: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
+                Authorization: string;
+                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
+                "organization-id": string;
+            };
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description The user has been inactivated successfully. */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": unknown;
+                };
+            };
+        };
+    };
+    UsersInviteController_sendInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SendInviteUserDto"];
+            };
+        };
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    UsersInviteController_resendInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: number;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    UsersInviteController_sendBulkInvites: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["BulkSendInviteUserDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["BulkInviteResponseDto"];
+                };
+            };
+        };
+    };
+    UsersInvitePublicController_acceptInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteUserDto"];
+            };
+        };
+        responses: {
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
+    UsersInvitePublicController_checkInvite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                token: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+        };
+    };
     OrganizationController_build: {
         parameters: {
             query?: never;
@@ -40831,278 +41286,6 @@ export interface operations {
                 content: {
                     "application/json": components["schemas"]["DateFormatResponseDto"][];
                 };
-            };
-        };
-    };
-    UsersController_getUser: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description User details retrieved successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserDto"];
-                };
-            };
-        };
-    };
-    UsersController_editUser: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["EditUserDto"];
-            };
-        };
-        responses: {
-            /** @description The user has been edited successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    UsersController_deleteUser: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The user has been deleted successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    UsersController_listUsers: {
-        parameters: {
-            query: {
-                page_size: number;
-                page: number;
-            };
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path?: never;
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description List of users retrieved successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["UserDto"][];
-                };
-            };
-        };
-    };
-    UsersController_activateUser: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The user has been activated successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    UsersController_inactivateUser: {
-        parameters: {
-            query?: never;
-            header: {
-                /** @description Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token. */
-                Authorization: string;
-                /** @description Required if Authorization is a JWT token. The organization ID to operate within. */
-                "organization-id": string;
-            };
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            /** @description The user has been inactivated successfully. */
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": unknown;
-                };
-            };
-        };
-    };
-    UsersInviteController_sendInvite: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["SendInviteUserDto"];
-            };
-        };
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    UsersInviteController_resendInvite: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                id: number;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    UsersInviteController_sendBulkInvites: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path?: never;
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["BulkSendInviteUserDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content: {
-                    "application/json": components["schemas"]["BulkInviteResponseDto"];
-                };
-            };
-        };
-    };
-    UsersInvitePublicController_acceptInvite: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                token: string;
-            };
-            cookie?: never;
-        };
-        requestBody: {
-            content: {
-                "application/json": components["schemas"]["InviteUserDto"];
-            };
-        };
-        responses: {
-            201: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
-            };
-        };
-    };
-    UsersInvitePublicController_checkInvite: {
-        parameters: {
-            query?: never;
-            header?: never;
-            path: {
-                token: string;
-            };
-            cookie?: never;
-        };
-        requestBody?: never;
-        responses: {
-            200: {
-                headers: {
-                    [name: string]: unknown;
-                };
-                content?: never;
             };
         };
     };

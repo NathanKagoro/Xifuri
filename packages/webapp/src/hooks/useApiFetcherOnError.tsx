@@ -62,6 +62,12 @@ export function useApiFetcherOnError() {
             ),
           });
         }
+        if (errors.find((e) => e.type === 'OFFICE_MAIL_NOT_SET_UP')) {
+          AppToaster.show({
+            intent: Intent.WARNING,
+            message: intl.get('office.mail_missing'),
+          });
+        }
         const lockedError = errors.find(
           (e) => e.type === 'TRANSACTIONS_DATE_LOCKED',
         );

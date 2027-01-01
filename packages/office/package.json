@@ -1,0 +1,15 @@
+{
+  "name": "@xifuri/office",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Runs the app on one computer of an office, without internet.",
+  "license": "AGPL-3.0-only",
+  "type": "module",
+  "scripts": {
+    "start": "node src/cli.js start",
+    "test": "node --test --test-concurrency=1 test/"
+  },
+  "engines": {
+    "node": ">=22"
+  }
+}

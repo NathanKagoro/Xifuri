@@ -28139,6 +28139,632 @@
         ]
       }
     },
+    "/api/office": {
+      "get": {
+        "operationId": "OfficeInstallController_getOverview",
+        "summary": "Retrieves the state of the office computer.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Office"
+        ]
+      }
+    },
+    "/api/office/backups": {
+      "post": {
+        "operationId": "OfficeInstallController_startBackup",
+        "summary": "Makes a backup.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Office"
+        ]
+      }
+    },
+    "/api/office/backups/{name}": {
+      "get": {
+        "operationId": "OfficeInstallController_openBackup",
+        "summary": "Downloads a backup.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "name",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Office"
+        ]
+      }
+    },
+    "/api/office/mail": {
+      "put": {
+        "operationId": "OfficeInstallController_saveMail",
+        "summary": "Saves the email account of the office.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/OfficeMailDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "202": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Office"
+        ]
+      }
+    },
+    "/api/users/{id}": {
+      "put": {
+        "operationId": "UsersController_editUser",
+        "summary": "Edit details of the given user.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/EditUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": "The user has been edited successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "message": "The user has been edited successfully."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      },
+      "delete": {
+        "operationId": "UsersController_deleteUser",
+        "summary": "Soft deleting the given user.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user has been deleted successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "message": "The user has been deleted successfully."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      },
+      "get": {
+        "operationId": "UsersController_getUser",
+        "summary": "Retrieve user details of the given user id.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "User details retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/UserDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/users": {
+      "get": {
+        "operationId": "UsersController_listUsers",
+        "summary": "Retrieve the list of users.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "page_size",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          },
+          {
+            "name": "page",
+            "required": true,
+            "in": "query",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "List of users retrieved successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/UserDto"
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/users/{id}/activate": {
+      "put": {
+        "operationId": "UsersController_activateUser",
+        "summary": "Activate the given user.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user has been activated successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "message": "The user has been activated successfully."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/users/{id}/inactivate": {
+      "put": {
+        "operationId": "UsersController_inactivateUser",
+        "summary": "Inactivate the given user.",
+        "parameters": [
+          {
+            "name": "Authorization",
+            "in": "header",
+            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
+            "required": true,
+            "schema": {
+              "type": "string",
+              "example": "Bearer bc_1234567890abcdef"
+            }
+          },
+          {
+            "name": "organization-id",
+            "in": "header",
+            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
+            "required": true,
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "The user has been inactivated successfully.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "example": {
+                    "id": 1,
+                    "message": "The user has been inactivated successfully."
+                  }
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/invite": {
+      "patch": {
+        "operationId": "UsersInviteController_sendInvite",
+        "summary": "Send an invitation to a new user.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/SendInviteUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/invite/users/{id}/resend": {
+      "post": {
+        "operationId": "UsersInviteController_resendInvite",
+        "summary": "Resend an invitation to an existing user.",
+        "parameters": [
+          {
+            "name": "id",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "number"
+            }
+          }
+        ],
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/invite/bulk": {
+      "post": {
+        "operationId": "UsersInviteController_sendBulkInvites",
+        "summary": "Send invitations to multiple users.",
+        "parameters": [],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/BulkSendInviteUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BulkInviteResponseDto"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/invite/accept/{token}": {
+      "post": {
+        "operationId": "UsersInvitePublicController_acceptInvite",
+        "summary": "Accept a user invitation.",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/InviteUserDto"
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
+    "/api/invite/check/{token}": {
+      "get": {
+        "operationId": "UsersInvitePublicController_checkInvite",
+        "summary": "Check if an invitation token is valid.",
+        "parameters": [
+          {
+            "name": "token",
+            "required": true,
+            "in": "path",
+            "schema": {
+              "type": "string"
+            }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": ""
+          }
+        },
+        "tags": [
+          "Users"
+        ]
+      }
+    },
     "/api/organization/build": {
       "post": {
         "operationId": "OrganizationController_build",
@@ -29198,474 +29824,6 @@
         },
         "tags": [
           "misc"
-        ]
-      }
-    },
-    "/api/users/{id}": {
-      "put": {
-        "operationId": "UsersController_editUser",
-        "summary": "Edit details of the given user.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/EditUserDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": "The user has been edited successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "example": {
-                    "id": 1,
-                    "message": "The user has been edited successfully."
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      },
-      "delete": {
-        "operationId": "UsersController_deleteUser",
-        "summary": "Soft deleting the given user.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The user has been deleted successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "example": {
-                    "id": 1,
-                    "message": "The user has been deleted successfully."
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      },
-      "get": {
-        "operationId": "UsersController_getUser",
-        "summary": "Retrieve user details of the given user id.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "User details retrieved successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/UserDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      }
-    },
-    "/api/users": {
-      "get": {
-        "operationId": "UsersController_listUsers",
-        "summary": "Retrieve the list of users.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "page_size",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "number"
-            }
-          },
-          {
-            "name": "page",
-            "required": true,
-            "in": "query",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "List of users retrieved successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "array",
-                  "items": {
-                    "$ref": "#/components/schemas/UserDto"
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      }
-    },
-    "/api/users/{id}/activate": {
-      "put": {
-        "operationId": "UsersController_activateUser",
-        "summary": "Activate the given user.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The user has been activated successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "example": {
-                    "id": 1,
-                    "message": "The user has been activated successfully."
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      }
-    },
-    "/api/users/{id}/inactivate": {
-      "put": {
-        "operationId": "UsersController_inactivateUser",
-        "summary": "Inactivate the given user.",
-        "parameters": [
-          {
-            "name": "Authorization",
-            "in": "header",
-            "description": "Value must be 'Bearer <token>' where <token> is an API key prefixed with 'bc_' or a JWT token.",
-            "required": true,
-            "schema": {
-              "type": "string",
-              "example": "Bearer bc_1234567890abcdef"
-            }
-          },
-          {
-            "name": "organization-id",
-            "in": "header",
-            "description": "Required if Authorization is a JWT token. The organization ID to operate within.",
-            "required": true,
-            "schema": {
-              "type": "string"
-            }
-          },
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": "The user has been inactivated successfully.",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "example": {
-                    "id": 1,
-                    "message": "The user has been inactivated successfully."
-                  }
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      }
-    },
-    "/api/invite": {
-      "patch": {
-        "operationId": "UsersInviteController_sendInvite",
-        "summary": "Send an invitation to a new user.",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/SendInviteUserDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      }
-    },
-    "/api/invite/users/{id}/resend": {
-      "post": {
-        "operationId": "UsersInviteController_resendInvite",
-        "summary": "Resend an invitation to an existing user.",
-        "parameters": [
-          {
-            "name": "id",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "number"
-            }
-          }
-        ],
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      }
-    },
-    "/api/invite/bulk": {
-      "post": {
-        "operationId": "UsersInviteController_sendBulkInvites",
-        "summary": "Send invitations to multiple users.",
-        "parameters": [],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/BulkSendInviteUserDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": "",
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/BulkInviteResponseDto"
-                }
-              }
-            }
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      }
-    },
-    "/api/invite/accept/{token}": {
-      "post": {
-        "operationId": "UsersInvitePublicController_acceptInvite",
-        "summary": "Accept a user invitation.",
-        "parameters": [
-          {
-            "name": "token",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/InviteUserDto"
-              }
-            }
-          }
-        },
-        "responses": {
-          "201": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Users"
-        ]
-      }
-    },
-    "/api/invite/check/{token}": {
-      "get": {
-        "operationId": "UsersInvitePublicController_checkInvite",
-        "summary": "Check if an invitation token is valid.",
-        "parameters": [
-          {
-            "name": "token",
-            "required": true,
-            "in": "path",
-            "schema": {
-              "type": "string"
-            }
-          }
-        ],
-        "responses": {
-          "200": {
-            "description": ""
-          }
-        },
-        "tags": [
-          "Users"
         ]
       }
     },
@@ -57210,12 +57368,18 @@
             "type": "boolean",
             "description": "Whether the app is running on Bigcapital Cloud",
             "example": true
+          },
+          "isOfficeInstall": {
+            "type": "boolean",
+            "description": "Whether the app is installed on a computer of the office",
+            "example": false
           }
         },
         "required": [
           "abilities",
           "features",
-          "isBigcapitalCloud"
+          "isBigcapitalCloud",
+          "isOfficeInstall"
         ]
       },
       "DashboardBalanceSummaryResponseDto": {
@@ -57990,6 +58154,289 @@
           "currencyCode",
           "fromCustomers",
           "fromSuppliers"
+        ]
+      },
+      "OfficeMailDto": {
+        "type": "object",
+        "properties": {
+          "host": {
+            "type": "string",
+            "example": "smtp.gmail.com"
+          },
+          "port": {
+            "type": "number",
+            "example": 465
+          },
+          "secure": {
+            "type": "boolean",
+            "description": "Whether the connection starts with TLS"
+          },
+          "username": {
+            "type": "string",
+            "example": "accounts@example.co.tz"
+          },
+          "password": {
+            "type": "string",
+            "description": "Leave out to keep the saved one"
+          },
+          "fromAddress": {
+            "type": "string",
+            "example": "accounts@example.co.tz"
+          },
+          "fromName": {
+            "type": "string",
+            "example": "Karibu Consulting"
+          }
+        },
+        "required": [
+          "host",
+          "port",
+          "secure",
+          "fromAddress",
+          "fromName"
+        ]
+      },
+      "UserDto": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "number",
+            "description": "The user ID",
+            "example": 1
+          },
+          "firstName": {
+            "type": "string",
+            "description": "The first name",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "The last name",
+            "example": "Doe"
+          },
+          "email": {
+            "type": "string",
+            "description": "The email address",
+            "example": "john@example.com"
+          },
+          "active": {
+            "type": "boolean",
+            "description": "Whether the user is active",
+            "example": true
+          },
+          "systemUserId": {
+            "type": "number",
+            "description": "The system user ID",
+            "example": 10
+          },
+          "roleName": {
+            "type": "string",
+            "description": "The role name",
+            "example": "Administrator"
+          },
+          "roleDescription": {
+            "type": "string",
+            "description": "The role description",
+            "example": "Full access to all features"
+          },
+          "roleSlug": {
+            "type": "string",
+            "description": "The role slug",
+            "example": "administrator"
+          }
+        },
+        "required": [
+          "id",
+          "firstName",
+          "lastName",
+          "email",
+          "active",
+          "systemUserId",
+          "roleName",
+          "roleDescription",
+          "roleSlug"
+        ]
+      },
+      "EditUserDto": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "First name of the user",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Last name of the user",
+            "example": "Doe"
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address of the user",
+            "example": "john.doe@example.com"
+          },
+          "roleId": {
+            "type": "number",
+            "description": "Role ID assigned to the user",
+            "example": 2
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName",
+          "email",
+          "roleId"
+        ]
+      },
+      "SendInviteUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address of the user to invite",
+            "example": "john.doe@example.com"
+          },
+          "roleId": {
+            "type": "number",
+            "description": "Role ID to assign to the invited user",
+            "example": 2
+          }
+        },
+        "required": [
+          "email",
+          "roleId"
+        ]
+      },
+      "BulkInviteItemDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address of the user to invite",
+            "example": "john.doe@example.com"
+          },
+          "roleId": {
+            "type": "number",
+            "description": "Role ID to assign to the invited user",
+            "example": 2
+          }
+        },
+        "required": [
+          "email",
+          "roleId"
+        ]
+      },
+      "BulkSendInviteUserDto": {
+        "type": "object",
+        "properties": {
+          "invites": {
+            "description": "List of users to invite",
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/BulkInviteItemDto"
+            }
+          }
+        },
+        "required": [
+          "invites"
+        ]
+      },
+      "InvitedUserDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address of the user to invite",
+            "example": "john.doe@example.com"
+          },
+          "roleId": {
+            "type": "number",
+            "description": "Role ID to assign to the invited user",
+            "example": 2
+          },
+          "id": {
+            "type": "number"
+          },
+          "active": {
+            "type": "boolean"
+          },
+          "invitedAt": {
+            "format": "date-time",
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "roleId",
+          "id",
+          "active",
+          "invitedAt"
+        ]
+      },
+      "FailedInviteDto": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "error": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "email",
+          "error"
+        ]
+      },
+      "BulkInviteResponseDto": {
+        "type": "object",
+        "properties": {
+          "invitedUsers": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/InvitedUserDto"
+            }
+          },
+          "failedInvites": {
+            "type": "array",
+            "items": {
+              "$ref": "#/components/schemas/FailedInviteDto"
+            }
+          },
+          "message": {
+            "type": "string",
+            "example": "Bulk invitations processed."
+          }
+        },
+        "required": [
+          "invitedUsers",
+          "failedInvites",
+          "message"
+        ]
+      },
+      "InviteUserDto": {
+        "type": "object",
+        "properties": {
+          "firstName": {
+            "type": "string",
+            "description": "First name of the user to invite",
+            "example": "John"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Last name of the user to invite",
+            "example": "Doe"
+          },
+          "password": {
+            "type": "string",
+            "description": "Password for the invited user",
+            "example": "StrongPassword123!"
+          }
+        },
+        "required": [
+          "firstName",
+          "lastName",
+          "password"
         ]
       },
       "OrgBaseCurrencyMutateLockDto": {
@@ -59037,249 +59484,6 @@
         "required": [
           "label",
           "key"
-        ]
-      },
-      "UserDto": {
-        "type": "object",
-        "properties": {
-          "id": {
-            "type": "number",
-            "description": "The user ID",
-            "example": 1
-          },
-          "firstName": {
-            "type": "string",
-            "description": "The first name",
-            "example": "John"
-          },
-          "lastName": {
-            "type": "string",
-            "description": "The last name",
-            "example": "Doe"
-          },
-          "email": {
-            "type": "string",
-            "description": "The email address",
-            "example": "john@example.com"
-          },
-          "active": {
-            "type": "boolean",
-            "description": "Whether the user is active",
-            "example": true
-          },
-          "systemUserId": {
-            "type": "number",
-            "description": "The system user ID",
-            "example": 10
-          },
-          "roleName": {
-            "type": "string",
-            "description": "The role name",
-            "example": "Administrator"
-          },
-          "roleDescription": {
-            "type": "string",
-            "description": "The role description",
-            "example": "Full access to all features"
-          },
-          "roleSlug": {
-            "type": "string",
-            "description": "The role slug",
-            "example": "administrator"
-          }
-        },
-        "required": [
-          "id",
-          "firstName",
-          "lastName",
-          "email",
-          "active",
-          "systemUserId",
-          "roleName",
-          "roleDescription",
-          "roleSlug"
-        ]
-      },
-      "EditUserDto": {
-        "type": "object",
-        "properties": {
-          "firstName": {
-            "type": "string",
-            "description": "First name of the user",
-            "example": "John"
-          },
-          "lastName": {
-            "type": "string",
-            "description": "Last name of the user",
-            "example": "Doe"
-          },
-          "email": {
-            "type": "string",
-            "description": "Email address of the user",
-            "example": "john.doe@example.com"
-          },
-          "roleId": {
-            "type": "number",
-            "description": "Role ID assigned to the user",
-            "example": 2
-          }
-        },
-        "required": [
-          "firstName",
-          "lastName",
-          "email",
-          "roleId"
-        ]
-      },
-      "SendInviteUserDto": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string",
-            "description": "Email address of the user to invite",
-            "example": "john.doe@example.com"
-          },
-          "roleId": {
-            "type": "number",
-            "description": "Role ID to assign to the invited user",
-            "example": 2
-          }
-        },
-        "required": [
-          "email",
-          "roleId"
-        ]
-      },
-      "BulkInviteItemDto": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string",
-            "description": "Email address of the user to invite",
-            "example": "john.doe@example.com"
-          },
-          "roleId": {
-            "type": "number",
-            "description": "Role ID to assign to the invited user",
-            "example": 2
-          }
-        },
-        "required": [
-          "email",
-          "roleId"
-        ]
-      },
-      "BulkSendInviteUserDto": {
-        "type": "object",
-        "properties": {
-          "invites": {
-            "description": "List of users to invite",
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/BulkInviteItemDto"
-            }
-          }
-        },
-        "required": [
-          "invites"
-        ]
-      },
-      "InvitedUserDto": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string",
-            "description": "Email address of the user to invite",
-            "example": "john.doe@example.com"
-          },
-          "roleId": {
-            "type": "number",
-            "description": "Role ID to assign to the invited user",
-            "example": 2
-          },
-          "id": {
-            "type": "number"
-          },
-          "active": {
-            "type": "boolean"
-          },
-          "invitedAt": {
-            "format": "date-time",
-            "type": "string"
-          }
-        },
-        "required": [
-          "email",
-          "roleId",
-          "id",
-          "active",
-          "invitedAt"
-        ]
-      },
-      "FailedInviteDto": {
-        "type": "object",
-        "properties": {
-          "email": {
-            "type": "string"
-          },
-          "error": {
-            "type": "string"
-          }
-        },
-        "required": [
-          "email",
-          "error"
-        ]
-      },
-      "BulkInviteResponseDto": {
-        "type": "object",
-        "properties": {
-          "invitedUsers": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/InvitedUserDto"
-            }
-          },
-          "failedInvites": {
-            "type": "array",
-            "items": {
-              "$ref": "#/components/schemas/FailedInviteDto"
-            }
-          },
-          "message": {
-            "type": "string",
-            "example": "Bulk invitations processed."
-          }
-        },
-        "required": [
-          "invitedUsers",
-          "failedInvites",
-          "message"
-        ]
-      },
-      "InviteUserDto": {
-        "type": "object",
-        "properties": {
-          "firstName": {
-            "type": "string",
-            "description": "First name of the user to invite",
-            "example": "John"
-          },
-          "lastName": {
-            "type": "string",
-            "description": "Last name of the user to invite",
-            "example": "Doe"
-          },
-          "password": {
-            "type": "string",
-            "description": "Password for the invited user",
-            "example": "StrongPassword123!"
-          }
-        },
-        "required": [
-          "firstName",
-          "lastName",
-          "password"
         ]
       },
       "ContactAutoCompleteItemDto": {

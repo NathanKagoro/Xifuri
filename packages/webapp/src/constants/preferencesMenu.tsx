@@ -25,6 +25,11 @@ export const PreferencesMenu: PreferencesMenuItem[] = [
     },
   },
   {
+    text: <T id="office.title" />,
+    href: '/preferences/office',
+    officeOnly: true,
+  },
+  {
     text: tx('Billing'),
     href: '/preferences/billing',
     cloudOnly: true,

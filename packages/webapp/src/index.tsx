@@ -1,5 +1,6 @@
 // @ts-nocheck
 import 'regenerator-runtime/runtime';
+import 'flexboxgrid/dist/flexboxgrid.min.css';
 import './wdyr';
 import { OverlaysProvider } from '@blueprintjs/core';
 import React from 'react';

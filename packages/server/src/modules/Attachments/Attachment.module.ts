@@ -39,7 +39,7 @@ const models = [
 
 @Module({
   imports: [S3Module, ...models],
-  exports: [...models, GetAttachmentPresignedUrl],
+  exports: [...models, GetAttachmentPresignedUrl, LocalAttachmentStorage],
   controllers: [AttachmentsController, AttachmentFilesController],
   providers: [
     LocalAttachmentStorage,
@@ -77,27 +77,27 @@ const models = [
         storage: localStorage?.isEnabled
           ? localStorage
           : multerS3({
-          s3,
-          bucket: configService.get('s3.bucket'),
-          contentType: multerS3.AUTO_CONTENT_TYPE,
-          metadata: function (req, file, cb) {
-            cb(null, { fieldName: file.fieldname });
-          },
-          key: function (req, file, cb) {
-            const organizationId = cls.get<string>('organizationId');
-            if (!organizationId) {
-              return cb(
-                new Error('Tenant context required for upload.'),
-                undefined as any,
-              );
-            }
-            cb(null, `${organizationId}/${randomUUID()}`);
-          },
-          /** Omits multer-s3's default "private" ACL so ACL-disabled buckets accept uploads. */
-          acl: function (_req, _file, cb) {
-            cb(null, undefined);
-          },
-        }),
+              s3,
+              bucket: configService.get('s3.bucket'),
+              contentType: multerS3.AUTO_CONTENT_TYPE,
+              metadata: function (req, file, cb) {
+                cb(null, { fieldName: file.fieldname });
+              },
+              key: function (req, file, cb) {
+                const organizationId = cls.get<string>('organizationId');
+                if (!organizationId) {
+                  return cb(
+                    new Error('Tenant context required for upload.'),
+                    undefined as any,
+                  );
+                }
+                cb(null, `${organizationId}/${randomUUID()}`);
+              },
+              /** Omits multer-s3's default "private" ACL so ACL-disabled buckets accept uploads. */
+              acl: function (_req, _file, cb) {
+                cb(null, undefined);
+              },
+            }),
       }),
     },
   ],

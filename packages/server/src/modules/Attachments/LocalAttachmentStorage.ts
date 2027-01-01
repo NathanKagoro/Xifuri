@@ -87,6 +87,16 @@ export class LocalAttachmentStorage implements StorageEngine {
     return `${baseUrl}/api/attachment-files/${content}.${this.sign(content)}`;
   }
 
+  /**
+   * The computers of an office reach this server by different addresses, so
+   * their browsers get the link without the address.
+   */
+  toBrowserLink(link: string): string {
+    return this.configService.get('office.enabled')
+      ? link.replace(/^https?:\/\/[^/]+/, '')
+      : link;
+  }
+
   /** Reads a link made by `createLink`. */
   readLink(token: string): FileLink {
     const [content = '', signature = ''] = token.split('.');

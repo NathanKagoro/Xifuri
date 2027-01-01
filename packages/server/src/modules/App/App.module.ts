@@ -83,6 +83,7 @@ import { FeaturesModule } from '../Features/Features.module';
 import { InventoryCostModule } from '../InventoryCost/InventoryCost.module';
 import { WarehousesTransfersModule } from '../WarehousesTransfers/WarehouseTransfers.module';
 import { DashboardModule } from '../Dashboard/Dashboard.module';
+import { OfficeInstallModule } from '../OfficeInstall/OfficeInstall.module';
 import { WithholdingTaxModule } from '../WithholdingTax/WithholdingTax.module';
 import { TanzaniaPaymentsModule } from '../TanzaniaPayments/TanzaniaPayments.module';
 import { PaymentLinksModule } from '../PaymentLinks/PaymentLinks.module';
@@ -160,6 +161,7 @@ import { IdempotencyRetentionModule } from '../Idempotency/IdempotencyRetention.
         connection: {
           host: configService.get('queue.host'),
           port: configService.get('queue.port'),
+          password: configService.get('queue.password'),
         },
       }),
       inject: [ConfigService],
@@ -199,6 +201,7 @@ import { IdempotencyRetentionModule } from '../Idempotency/IdempotencyRetention.
         config: {
           host: configService.get('redis.host'),
           port: configService.get('redis.port'),
+          password: configService.get('redis.password'),
         },
       }),
       inject: [ConfigService],
@@ -264,6 +267,7 @@ import { IdempotencyRetentionModule } from '../Idempotency/IdempotencyRetention.
     PaymentLinksModule,
     TanzaniaPaymentsModule,
     WithholdingTaxModule,
+    OfficeInstallModule,
     RolesModule,
     SubscriptionModule,
     OrganizationModule,

@@ -172,6 +172,17 @@ export class AuthSignupService {
   public async validateSignupRestrictions(email: string) {
     const signupRestrictions = this.configService.get('signupRestrictions');
 
+    // An office computer belongs to the first person who signs up. The others
+    // are invited.
+    if (
+      this.configService.get('office.enabled') &&
+      (await this.systemUserModel.query().resultSize()) > 0
+    ) {
+      throw new ServiceError(
+        ERRORS.SIGNUP_RESTRICTED,
+        'The sign-up is disabled',
+      );
+    }
     // Can't continue if the signup is not disabled.
     if (!signupRestrictions.disabled) return;
 

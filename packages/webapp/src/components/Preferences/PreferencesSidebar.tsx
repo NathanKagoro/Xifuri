@@ -28,6 +28,9 @@ export default function PreferencesSidebar() {
       if (item.cloudOnly && !dashboardMeta?.isBigcapitalCloud) {
         return false;
       }
+      if (item.officeOnly && !dashboardMeta?.isOfficeInstall) {
+        return false;
+      }
       if (item.feature && !featureCan(item.feature)) {
         return false;
       }

@@ -61,4 +61,10 @@ export class GetDashboardBootMetaResponseDto {
     example: true,
   })
   isBigcapitalCloud: boolean;
+
+  @ApiProperty({
+    description: 'Whether the app is installed on a computer of the office',
+    example: false,
+  })
+  isOfficeInstall: boolean;
 }

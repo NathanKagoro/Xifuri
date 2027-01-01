@@ -195,6 +195,15 @@ export const getPreferenceRoutes = () => [
     exact: true,
   },
   {
+    path: `${BASE_URL}/office`,
+    component: lazy(() =>
+      import('@/containers/Preferences/Office/OfficePage').then((m) => ({
+        default: m.OfficePage,
+      })),
+    ),
+    exact: true,
+  },
+  {
     path: `${BASE_URL}/api-keys`,
     component: lazy(() =>
       import('@/containers/Preferences/ApiKeys/ApiKeys').then((m) => ({

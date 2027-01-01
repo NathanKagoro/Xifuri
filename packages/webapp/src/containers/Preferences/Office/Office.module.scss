@@ -1,0 +1,33 @@
+.page {
+  max-width: 760px;
+  padding: 20px;
+
+  h3 {
+    margin: 0 0 6px;
+    font-size: 16px;
+  }
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+
+  > span {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.address {
+  font-size: 20px;
+  font-weight: 600;
+}
+
+.fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  column-gap: 16px;
+}

@@ -27,6 +27,7 @@ import {
   UnlinkAttachmentDto,
   UploadAttachmentDto,
 } from './dtos/Attachment.dto';
+import { LocalAttachmentStorage } from './LocalAttachmentStorage';
 import { AttachmentsApplication } from './AttachmentsApplication';
 import { AttachmentUploadPipeline } from './S3UploadPipeline';
 import { FileInterceptor } from '@/common/interceptors/file.interceptor';
@@ -49,6 +50,7 @@ export class AttachmentsController {
    */
   constructor(
     private readonly attachmentsApplication: AttachmentsApplication,
+    private readonly localStorage: LocalAttachmentStorage,
     private readonly uploadPipelineService: AttachmentUploadPipeline,
     private readonly configService: ConfigService,
   ) {}
@@ -202,6 +204,6 @@ export class AttachmentsController {
     const presignedUrl =
       await this.attachmentsApplication.getPresignedUrl(documentKey);
 
-    return { presignedUrl };
+    return { presignedUrl: this.localStorage.toBrowserLink(presignedUrl) };
   }
 }

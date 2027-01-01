@@ -26,6 +26,7 @@ import bullBoard from './bull-board';
 import clickhouse from './clickhouse';
 import twoFactor from './two-factor';
 import tanzaniaPayments from './tanzania-payments';
+import office from './office';
 import attachments from './attachments';
 import ai from './ai';
 
@@ -59,5 +60,6 @@ export const config = [
   twoFactor,
   tanzaniaPayments,
   attachments,
+  office,
   ai,
 ];
