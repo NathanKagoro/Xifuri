@@ -35,6 +35,9 @@ To go back to one, or to move to another computer: install Damana Accounting the
 
 An update is the same installer again. It makes a backup first and keeps the books. An uninstall keeps them too.
 
+Installed a build from when the app was called Xifuri? Uninstall that first. Both use port 8080, and the old books do not move
+over by themselves. Make a backup in the old one and restore it in the new one.
+
 ## Limits
 
 - The traffic inside the office is not encrypted. Use a WiFi password, and no open guest network.
