@@ -1,0 +1,1 @@
+<service><id>et</id><name>et</name><description>et</description><executable>C:\et\node.exe</executable><arguments>C:\et\try.js</arguments><logpath>C:\et\logs</logpath></service>

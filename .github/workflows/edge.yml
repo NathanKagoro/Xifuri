@@ -1,0 +1,20 @@
+name: Edge test
+on: push
+jobs:
+  t:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: {node-version: 22}
+      - shell: powershell
+        run: |
+          mkdir C:\et, C:\et\tmp | Out-Null
+          copy try.js, s.xml C:\et; copy (Get-Command node).Source C:\et\node.exe
+          cd C:\et; npm init -y | Out-Null; npm i puppeteer-core@24.43.1 --no-audit | Out-Null
+          Invoke-WebRequest https://github.com/winsw/winsw/releases/download/v2.12.0/WinSW-x64.exe -OutFile s.exe -UseBasicParsing
+          .\s.exe install; sc.exe config et obj= "NT SERVICE\et"; icacls C:\et /grant "NT SERVICE\et:(OI)(CI)F" /T /Q
+          .\s.exe start
+          foreach ($i in 1..100) { Start-Sleep 3; if ((Test-Path out.txt) -and ((gc out.txt) -match '^DONE')) { break } }
+          gc out.txt
