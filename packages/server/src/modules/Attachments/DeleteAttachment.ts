@@ -1,3 +1,4 @@
+import { LocalAttachmentStorage } from './LocalAttachmentStorage';
 import { Inject, Injectable } from '@nestjs/common';
 import { DeleteObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { Knex } from 'knex';
@@ -13,6 +14,7 @@ export class DeleteAttachment {
   constructor(
     private readonly uow: UnitOfWork,
     private readonly configService: ConfigService,
+    private readonly localStorage: LocalAttachmentStorage,
 
     @Inject(S3_CLIENT)
     private readonly s3Client: S3Client,
@@ -40,7 +42,11 @@ export class DeleteAttachment {
       Bucket: this.configService.get('s3.bucket'),
       Key: filekey,
     };
-    await this.s3Client.send(new DeleteObjectCommand(params));
+    if (this.localStorage.isEnabled) {
+      await this.localStorage.delete(filekey);
+    } else {
+      await this.s3Client.send(new DeleteObjectCommand(params));
+    }
 
     await this.uow.withTransaction(async (trx: Knex.Transaction) => {
       // Delete all document links

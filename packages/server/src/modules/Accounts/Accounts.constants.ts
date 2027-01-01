@@ -64,6 +64,50 @@ export const MobileMoneyAccount = {
   predefined: true,
 };
 
+export const WithholdingTaxReceivableAccount = {
+  name: 'Withholding Tax Receivable',
+  slug: 'withholding-tax-receivable',
+  accountType: 'other-current-asset',
+  parentAccountId: null,
+  code: '100040',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const WithheldVatReceivableAccount = {
+  name: 'VAT Withheld by Customers',
+  slug: 'vat-withheld-receivable',
+  accountType: 'other-current-asset',
+  parentAccountId: null,
+  code: '100041',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const WithholdingTaxPayableAccount = {
+  name: 'Withholding Tax Payable',
+  slug: 'withholding-tax-payable',
+  accountType: 'other-current-liability',
+  parentAccountId: null,
+  code: '20020',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
+export const WithheldVatPayableAccount = {
+  name: 'VAT Withheld from Suppliers',
+  slug: 'vat-withheld-payable',
+  accountType: 'other-current-liability',
+  parentAccountId: null,
+  code: '20021',
+  active: true,
+  index: 1,
+  predefined: true,
+};
+
 export const DiscountExpenseAccount = {
   name: 'Discount',
   slug: 'discount',

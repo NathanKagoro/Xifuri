@@ -17,3 +17,5 @@ e2e/.auth/
 
 
 .pnpm-store
+# Attachments kept on this server
+packages/server/storage/attachments/

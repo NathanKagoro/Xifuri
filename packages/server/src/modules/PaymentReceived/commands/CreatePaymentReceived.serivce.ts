@@ -1,3 +1,4 @@
+import { validateWithheldAmount } from '@/modules/WithholdingTax/validateWithheldAmount';
 import { Knex } from 'knex';
 import {
   IPaymentReceivedCreateDTO,
@@ -102,6 +103,7 @@ export class CreatePaymentReceivedService {
       paymentReceiveDTO,
       trx,
     );
+    validateWithheldAmount(paymentReceiveObj);
     // Validate payment receive number uniquiness.
     await this.validators.validatePaymentReceiveNoExistance(
       paymentReceiveObj.paymentReceiveNo,

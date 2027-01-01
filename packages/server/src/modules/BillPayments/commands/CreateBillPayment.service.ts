@@ -1,3 +1,4 @@
+import { validateWithheldAmount } from '@/modules/WithholdingTax/validateWithheldAmount';
 import { Knex } from 'knex';
 import {
   IBillPaymentEventCreatedPayload,
@@ -127,6 +128,7 @@ export class CreateBillPaymentService {
       billPaymentDTO,
       vendor,
     );
+    validateWithheldAmount(billPaymentObj);
     // Validate the payment account existance and type.
     const paymentAccount = await this.validators.getPaymentAccountOrThrowError(
       billPaymentObj.paymentAccountId,

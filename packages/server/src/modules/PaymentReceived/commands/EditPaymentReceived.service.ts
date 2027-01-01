@@ -1,3 +1,7 @@
+import {
+  pickWithheld,
+  validateWithheldAmount,
+} from '@/modules/WithholdingTax/validateWithheldAmount';
 import { Inject, Injectable } from '@nestjs/common';
 import { Knex } from 'knex';
 import { EventEmitter2 } from '@nestjs/event-emitter';
@@ -131,6 +135,11 @@ export class EditPaymentReceivedService {
       paymentReceiveDTO,
       oldPaymentReceive,
     );
+    validateWithheldAmount({
+      ...pickWithheld(oldPaymentReceive),
+      ...pickWithheld(paymentReceiveObj),
+      amount: paymentReceiveObj.amount,
+    });
     // Validate customer whether modified.
     this.validators.validateCustomerNotModified(
       paymentReceiveDTO,

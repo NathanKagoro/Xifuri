@@ -27,6 +27,9 @@ export class BillPayment extends TenantBaseModel {
   reference: string;
   userId: number;
   statement: string;
+  withholdingTaxAmount: number;
+  withholdingVatAmount: number;
+  withholdingCertificateNo?: string;
   exchangeRate: number;
 
   createdAt?: Date;

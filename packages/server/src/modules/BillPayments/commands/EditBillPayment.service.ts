@@ -1,3 +1,7 @@
+import {
+  pickWithheld,
+  validateWithheldAmount,
+} from '@/modules/WithholdingTax/validateWithheldAmount';
 import { Inject, Injectable } from '@nestjs/common';
 import { BillPaymentValidators } from './BillPaymentValidators.service';
 import {
@@ -139,6 +143,11 @@ export class EditBillPayment {
     // Validate vendor not modified.
     this.validators.validateVendorNotModified(billPaymentDTO, oldBillPayment);
 
+    validateWithheldAmount({
+      ...pickWithheld(oldBillPayment),
+      ...pickWithheld(billPaymentObj),
+      amount: billPaymentObj.amount,
+    });
     // Validate the payment account existance and type.
     const paymentAccount = await this.validators.getPaymentAccountOrThrowError(
       billPaymentObj.paymentAccountId,

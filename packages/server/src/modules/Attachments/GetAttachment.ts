@@ -1,3 +1,4 @@
+import { LocalAttachmentStorage } from './LocalAttachmentStorage';
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { Inject, Injectable } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
@@ -9,6 +10,7 @@ import { DocumentModel } from './models/Document.model';
 export class GetAttachment {
   constructor(
     private readonly configService: ConfigService,
+    private readonly localStorage: LocalAttachmentStorage,
 
     @Inject(S3_CLIENT)
     private readonly s3: S3Client,
@@ -22,10 +24,19 @@ export class GetAttachment {
    * @param {string} filekey
    */
   async getAttachment(filekey: string) {
-    await this.documentModel()
+    const document = await this.documentModel()
       .query()
       .findOne('key', filekey)
       .throwIfNotFound();
+
+    if (this.localStorage.isEnabled) {
+      const content = await this.localStorage.read(filekey);
+
+      return {
+        ContentType: document.mimeType,
+        Body: { transformToByteArray: async () => content },
+      };
+    }
 
     const params = {
       Bucket: this.configService.get('s3.bucket'),

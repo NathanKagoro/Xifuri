@@ -28,6 +28,13 @@ export class GetInvoicePaymentsService {
       .withGraphJoined('invoice')
       .orderBy('payment:paymentDate', 'ASC');
 
+    // The proof files of the payments.
+    await this.paymentReceivedEntryModel().fetchGraph(
+      paymentsEntries,
+      'payment.attachments',
+      { skipFetched: true },
+    );
+
     return this.transformer.transform(
       paymentsEntries,
       new InvoicePaymentTransactionTransformer(),

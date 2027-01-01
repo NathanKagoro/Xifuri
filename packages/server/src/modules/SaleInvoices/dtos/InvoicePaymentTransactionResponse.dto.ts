@@ -1,5 +1,13 @@
 import { ApiProperty } from '@nestjs/swagger';
 
+export class InvoicePaymentProofDto {
+  @ApiProperty({ description: 'The key of the file' })
+  key: string;
+
+  @ApiProperty({ description: 'The name of the file', example: 'slip.jpg' })
+  originName: string;
+}
+
 export class InvoicePaymentTransactionDto {
   @ApiProperty({ description: 'The invoice ID', example: 1 })
   invoiceId: number;
@@ -40,6 +48,26 @@ export class InvoicePaymentTransactionDto {
     nullable: true,
   })
   paymentReferenceNo: string | null;
+
+  @ApiProperty({
+    description: 'How the payment was made',
+    example: 'mobile_money',
+    nullable: true,
+    type: String,
+  })
+  paymentMethod: string | null;
+
+  @ApiProperty({ description: 'The income tax withheld', example: 0 })
+  withholdingTaxAmount: number;
+
+  @ApiProperty({ description: 'The VAT withheld', example: 0 })
+  withholdingVatAmount: number;
+
+  @ApiProperty({
+    description: 'The proof files of the payment',
+    type: () => [InvoicePaymentProofDto],
+  })
+  attachments: InvoicePaymentProofDto[];
 
   @ApiProperty({ description: 'The invoice number', example: 'INV-001' })
   invoiceNumber: string;

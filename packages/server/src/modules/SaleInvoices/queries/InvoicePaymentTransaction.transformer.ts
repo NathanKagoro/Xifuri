@@ -48,6 +48,13 @@ export class InvoicePaymentTransactionTransformer extends Transformer {
 
       paymentNumber: entry.payment.paymentReceiveNo,
       paymentReferenceNo: entry.payment.referenceNo,
+      paymentMethod: entry.payment.paymentMethod ?? null,
+      withholdingTaxAmount: entry.payment.withholdingTaxAmount ?? 0,
+      withholdingVatAmount: entry.payment.withholdingVatAmount ?? 0,
+      attachments: (entry.payment.attachments ?? []).map((file) => ({
+        key: file.key,
+        originName: file.originName,
+      })),
 
       invoiceNumber: entry.invoice.invoiceNo,
       invoiceReferenceNo: entry.invoice.referenceNo,

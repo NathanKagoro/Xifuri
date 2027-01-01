@@ -1,3 +1,7 @@
+import {
+  getWithheldTotal,
+  splitWithheldEntries,
+} from '@/modules/WithholdingTax/splitWithheldEntries';
 import { Knex } from 'knex';
 import { PaymentReceivedAccrualGL } from './PaymentReceivedAccrualGL';
 import { PaymentReceivedCashGL } from './PaymentReceivedCashGL';
@@ -184,10 +188,23 @@ export class PaymentReceivedGLEntries {
         paymentReceive,
         trx,
       );
-    return new Ledger([
+    const entries = [
       ...accrualLedger.getEntries(),
       ...cashLedger.getEntries(),
       ...costLedger.getEntries(),
-    ]);
+    ];
+    if (getWithheldTotal(paymentReceive) <= 0) {
+      return new Ledger(entries);
+    }
+    const withheld =
+      await this.accountRepository.findOrCreateWithheldByCustomers(trx);
+
+    return new Ledger(
+      splitWithheldEntries(entries, paymentReceive, {
+        paymentAccountId: paymentReceive.depositAccountId,
+        withholdingTaxAccountId: withheld.tax.id,
+        withholdingVatAccountId: withheld.vat.id,
+      }),
+    );
   };
 }

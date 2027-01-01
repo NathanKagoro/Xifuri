@@ -1,3 +1,4 @@
+import { LocalAttachmentStorage } from './LocalAttachmentStorage';
 import { Inject, Injectable } from '@nestjs/common';
 import { GetObjectCommand, S3Client } from '@aws-sdk/client-s3';
 import { getSignedUrl } from '@aws-sdk/s3-request-presigner';
@@ -10,6 +11,7 @@ import { S3_CLIENT } from '../S3/S3.module';
 export class GetAttachmentPresignedUrl {
   constructor(
     private readonly configService: ConfigService,
+    private readonly localStorage: LocalAttachmentStorage,
 
     @Inject(DocumentModel.name)
     private readonly documentModel: TenantModelProxy<typeof DocumentModel>,
@@ -28,6 +30,14 @@ export class GetAttachmentPresignedUrl {
       .query()
       .findOne({ key })
       .throwIfNotFound();
+
+    if (this.localStorage.isEnabled) {
+      return this.localStorage.createLink(
+        key,
+        foundDocument.originName,
+        foundDocument.mimeType,
+      );
+    }
     const config = this.configService.get('s3');
 
     let ResponseContentDisposition = 'attachment';

@@ -13,6 +13,10 @@ import {
   PurchaseDiscountAccount,
   StripeClearingAccount,
   MobileMoneyAccount,
+  WithheldVatPayableAccount,
+  WithheldVatReceivableAccount,
+  WithholdingTaxPayableAccount,
+  WithholdingTaxReceivableAccount,
   TaxPayableAccount,
   UnearnedRevenueAccount,
 } from '../Accounts.constants';
@@ -268,18 +272,52 @@ export class AccountRepository extends TenantRepository {
    * Finds or creates the account of the received mobile money.
    * @param {Knex.Transaction} trx
    */
-  public async findOrCreateMobileMoney(trx?: Knex.Transaction) {
-    const { baseCurrency } = await this.tenancyContext.getTenantMetadata();
-    const result = await this.model
-      .query(trx)
-      .findOne({ slug: MobileMoneyAccount.slug });
+  public findOrCreateMobileMoney(trx?: Knex.Transaction) {
+    return this.findOrCreatePredefined(MobileMoneyAccount, trx);
+  }
 
-    return (
-      result ??
-      this.model
-        .query(trx)
-        .insertAndFetch({ ...MobileMoneyAccount, currencyCode: baseCurrency })
-    );
+  /**
+   * Finds or creates the accounts of the tax that customers withheld.
+   * @param {Knex.Transaction} trx
+   */
+  public async findOrCreateWithheldByCustomers(trx?: Knex.Transaction) {
+    return {
+      tax: await this.findOrCreatePredefined(
+        WithholdingTaxReceivableAccount,
+        trx,
+      ),
+      vat: await this.findOrCreatePredefined(WithheldVatReceivableAccount, trx),
+    };
+  }
+
+  /**
+   * Finds or creates the accounts of the tax withheld from suppliers.
+   * @param {Knex.Transaction} trx
+   */
+  public async findOrCreateWithheldFromSuppliers(trx?: Knex.Transaction) {
+    return {
+      tax: await this.findOrCreatePredefined(WithholdingTaxPayableAccount, trx),
+      vat: await this.findOrCreatePredefined(WithheldVatPayableAccount, trx),
+    };
+  }
+
+  /**
+   * Finds or creates a predefined account in the base currency.
+   * @param {typeof MobileMoneyAccount} account
+   * @param {Knex.Transaction} trx
+   */
+  private async findOrCreatePredefined(
+    account: typeof MobileMoneyAccount,
+    trx?: Knex.Transaction,
+  ) {
+    const result = await this.model.query(trx).findOne({ slug: account.slug });
+    if (result) return result;
+
+    const { baseCurrency } = await this.tenancyContext.getTenantMetadata();
+
+    return this.model
+      .query(trx)
+      .insertAndFetch({ ...account, currencyCode: baseCurrency });
   }
 
   /**

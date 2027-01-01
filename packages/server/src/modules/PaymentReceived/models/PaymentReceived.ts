@@ -26,6 +26,10 @@ export class PaymentReceived extends TenantBaseModel {
   paymentReceiveNo: string;
   exchangeRate: number;
   statement: string;
+  paymentMethod?: string;
+  withholdingTaxAmount: number;
+  withholdingVatAmount: number;
+  withholdingCertificateNo?: string;
 
   userId: number;
   branchId: number;

@@ -10,6 +10,7 @@ import {
   ValidateNested,
 } from 'class-validator';
 import { AttachmentLinkDto } from '@/modules/Attachments/dtos/Attachment.dto';
+import { WithholdingFieldsDto } from '@/modules/WithholdingTax/dtos/WithholdingFields.dto';
 import { ToNumber } from '@/common/decorators/Validators';
 
 export class BillPaymentEntryDto {
@@ -29,7 +30,7 @@ export class BillPaymentEntryDto {
   paymentAmount: number;
 }
 
-export class CommandBillPaymentDTO {
+export class CommandBillPaymentDTO extends WithholdingFieldsDto {
   @ToNumber()
   @IsNumber()
   @IsNotEmpty()
@@ -82,6 +83,15 @@ export class CommandBillPaymentDTO {
     example: '123456',
   })
   statement?: string;
+
+  @IsString()
+  @IsOptional()
+  @ApiProperty({
+    description: 'The reference of the bill payment, such as a payment ID',
+    example: 'MP260101.1200.A12345',
+    required: false,
+  })
+  reference?: string;
 
   @IsOptional()
   @IsArray()

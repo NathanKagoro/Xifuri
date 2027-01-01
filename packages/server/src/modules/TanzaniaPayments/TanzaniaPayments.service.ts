@@ -404,6 +404,7 @@ export class TanzaniaPaymentsService {
               exchangeRate: invoice.exchangeRate || 1,
               referenceNo: result.transactionId || payment.reference,
               statement: '',
+              paymentMethod: 'mobile_money',
               depositAccountId: await this.getDepositAccountId(payment, trx),
               branchId: invoice.branchId,
               entries: [

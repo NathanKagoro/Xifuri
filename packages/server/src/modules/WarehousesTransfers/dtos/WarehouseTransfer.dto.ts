@@ -4,7 +4,7 @@ import { Type } from 'class-transformer';
 import {
   IsArray,
   IsBoolean,
-  IsDecimal,
+  IsNumber,
   IsInt,
   IsNotEmpty,
   IsOptional,
@@ -48,7 +48,8 @@ export class WarehouseTransferEntryDto {
 
   @ApiProperty({ required: false })
   @IsOptional()
-  @IsDecimal()
+  @ToNumber()
+  @IsNumber()
   cost?: number;
 }
 

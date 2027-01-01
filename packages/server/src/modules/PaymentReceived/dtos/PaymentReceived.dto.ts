@@ -10,6 +10,7 @@ import {
   IsInt,
   ValidateNested,
 } from 'class-validator';
+import { WithholdingFieldsDto } from '@/modules/WithholdingTax/dtos/WithholdingFields.dto';
 import { ToNumber } from '@/common/decorators/Validators';
 import { AttachmentLinkDto } from '@/modules/Attachments/dtos/Attachment.dto';
 
@@ -40,7 +41,7 @@ export class PaymentReceivedEntryDto {
   paymentAmount: number;
 }
 
-export class CommandPaymentReceivedDto {
+export class CommandPaymentReceivedDto extends WithholdingFieldsDto {
   @ToNumber()
   @IsInt()
   @IsNotEmpty()

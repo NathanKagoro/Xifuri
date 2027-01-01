@@ -19,7 +19,7 @@ describe('Attachments (e2e)', () => {
     }
 
     return request(app.getHttpServer())
-      .get(`/attachments/${upload.body.data.id}/presigned-url`)
+      .get(`/attachments/${encodeURIComponent(upload.body.data.key)}/presigned-url`)
       .set('organization-id', orgainzationId)
       .set('Authorization', AuthorizationHeader)
       .expect(200);

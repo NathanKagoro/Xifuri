@@ -1,3 +1,5 @@
+import { AttachmentFilesController } from './AttachmentFiles.controller';
+import { LocalAttachmentStorage } from './LocalAttachmentStorage';
 import { Module } from '@nestjs/common';
 import { randomUUID } from 'node:crypto';
 import * as multerS3 from 'multer-s3';
@@ -38,8 +40,9 @@ const models = [
 @Module({
   imports: [S3Module, ...models],
   exports: [...models, GetAttachmentPresignedUrl],
-  controllers: [AttachmentsController],
+  controllers: [AttachmentsController, AttachmentFilesController],
   providers: [
+    LocalAttachmentStorage,
     DeleteAttachment,
     GetAttachment,
     GetAttachmentPresignedUrl,
@@ -61,13 +64,19 @@ const models = [
     AttachmentUploadPipeline,
     {
       provide: MULTER_MODULE_OPTIONS,
-      inject: [ConfigService, S3_CLIENT, ClsService],
+      inject: [ConfigService, S3_CLIENT, ClsService, LocalAttachmentStorage],
       useFactory: (
         configService: ConfigService,
         s3: S3Client,
         cls: ClsService,
+        localStorage?: LocalAttachmentStorage,
       ) => ({
-        storage: multerS3({
+        ...(localStorage?.isEnabled && {
+          limits: { fileSize: 25 * 1024 * 1024 },
+        }),
+        storage: localStorage?.isEnabled
+          ? localStorage
+          : multerS3({
           s3,
           bucket: configService.get('s3.bucket'),
           contentType: multerS3.AUTO_CONTENT_TYPE,

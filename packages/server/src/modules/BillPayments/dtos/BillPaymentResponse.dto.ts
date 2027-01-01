@@ -1,3 +1,4 @@
+import { WithholdingFieldsDto } from '@/modules/WithholdingTax/dtos/WithholdingFields.dto';
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { AttachmentLinkDto } from '@/modules/Attachments/dtos/Attachment.dto';
@@ -40,7 +41,7 @@ export class BillPaymentEntryResponseDto {
   bill: BillResponseDto;
 }
 
-export class BillPaymentResponseDto {
+export class BillPaymentResponseDto extends WithholdingFieldsDto {
   @ApiProperty({
     description: 'The unique identifier of the bill payment',
     example: 1,

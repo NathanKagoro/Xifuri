@@ -1,3 +1,7 @@
+import {
+  getWithheldTotal,
+  splitWithheldEntries,
+} from '@/modules/WithholdingTax/splitWithheldEntries';
 import { Knex } from 'knex';
 import { BillPaymentAccrualGL } from './BillPaymentAccrualGL';
 import { BillPaymentCashGL } from './BillPaymentCashGL';
@@ -138,9 +142,20 @@ export class BillPaymentGLEntries {
     // Cash basis ledger entries.
     const cashLedger = billPaymentCashGL.getLedger();
 
-    return new Ledger([
-      ...accrualLedger.getEntries(),
-      ...cashLedger.getEntries(),
-    ]);
+    const entries = [...accrualLedger.getEntries(), ...cashLedger.getEntries()];
+
+    if (getWithheldTotal(billPayment) <= 0) {
+      return new Ledger(entries);
+    }
+    const withheld =
+      await this.accountRepository.findOrCreateWithheldFromSuppliers(trx);
+
+    return new Ledger(
+      splitWithheldEntries(entries, billPayment, {
+        paymentAccountId: billPayment.paymentAccountId,
+        withholdingTaxAccountId: withheld.tax.id,
+        withholdingVatAccountId: withheld.vat.id,
+      }),
+    );
   };
 }
