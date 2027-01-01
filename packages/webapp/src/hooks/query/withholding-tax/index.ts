@@ -3,6 +3,7 @@ import { useApiFetcher } from '../../useRequest';
 
 export type WithholdingTaxRow = {
   paymentId: number;
+  type: 'payment' | 'expense';
   date: string;
   contactName: string;
   contactTaxNumber: string | null;

@@ -1,3 +1,4 @@
+import { ExpenseWithholdingFieldsDto } from '@/modules/WithholdingTax/dtos/ExpenseWithholdingFields.dto';
 import { ApiProperty } from '@nestjs/swagger';
 import { Type } from 'class-transformer';
 import { IsArray, IsOptional, IsString, ValidateNested } from 'class-validator';
@@ -68,7 +69,7 @@ export class ExpenseCategoryResponseDto {
   amountFormatted?: string;
 }
 
-export class ExpenseResponseDto {
+export class ExpenseResponseDto extends ExpenseWithholdingFieldsDto {
   @ApiProperty({
     example: 1,
     description: 'The unique identifier of the expense',

@@ -55,6 +55,11 @@ export const defaultExpense: ExpenseFormValues = {
   exchangeRate: 1,
   categories: [...repeatValue(defaultExpenseEntry, MIN_LINES_NUMBER)],
   attachments: [],
+  withholdingTaxAmount: '',
+  withholdingVatAmount: '',
+  withholdingCertificateNo: '',
+  withholdingPayeeName: '',
+  withholdingPayeeTaxNumber: '',
 };
 
 /** Shows the errors returned when an expense cannot be saved. */
@@ -152,6 +157,8 @@ export const transformFormValuesToRequest = (values: ExpenseFormValues) => {
 
   return {
     ...values,
+    withholdingTaxAmount: Number(values.withholdingTaxAmount) || 0,
+    withholdingVatAmount: Number(values.withholdingVatAmount) || 0,
     categories: FF.pipe(categories, orderingLinesIndexes),
     attachments,
   };

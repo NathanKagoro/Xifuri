@@ -39742,6 +39742,31 @@
       "ExpenseResponseDto": {
         "type": "object",
         "properties": {
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "Income tax withheld from the payment",
+            "example": 50000
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "VAT withheld from the payment",
+            "example": 60000
+          },
+          "withholdingCertificateNo": {
+            "type": "string",
+            "description": "Number of the withholding tax certificate",
+            "example": "WHT-0001"
+          },
+          "withholdingPayeeName": {
+            "type": "string",
+            "description": "The name of who was paid",
+            "example": "Kariakoo Properties Ltd"
+          },
+          "withholdingPayeeTaxNumber": {
+            "type": "string",
+            "description": "The TIN of who was paid",
+            "example": "123-456-789"
+          },
           "id": {
             "type": "number",
             "example": 1,
@@ -39934,6 +39959,31 @@
       "CreateExpenseDto": {
         "type": "object",
         "properties": {
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "Income tax withheld from the payment",
+            "example": 50000
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "VAT withheld from the payment",
+            "example": 60000
+          },
+          "withholdingCertificateNo": {
+            "type": "string",
+            "description": "Number of the withholding tax certificate",
+            "example": "WHT-0001"
+          },
+          "withholdingPayeeName": {
+            "type": "string",
+            "description": "The name of who was paid",
+            "example": "Kariakoo Properties Ltd"
+          },
+          "withholdingPayeeTaxNumber": {
+            "type": "string",
+            "description": "The TIN of who was paid",
+            "example": "123-456-789"
+          },
           "referenceNo": {
             "type": "string",
             "description": "The reference number of the expense",
@@ -40027,6 +40077,31 @@
       "EditExpenseDto": {
         "type": "object",
         "properties": {
+          "withholdingTaxAmount": {
+            "type": "number",
+            "description": "Income tax withheld from the payment",
+            "example": 50000
+          },
+          "withholdingVatAmount": {
+            "type": "number",
+            "description": "VAT withheld from the payment",
+            "example": 60000
+          },
+          "withholdingCertificateNo": {
+            "type": "string",
+            "description": "Number of the withholding tax certificate",
+            "example": "WHT-0001"
+          },
+          "withholdingPayeeName": {
+            "type": "string",
+            "description": "The name of who was paid",
+            "example": "Kariakoo Properties Ltd"
+          },
+          "withholdingPayeeTaxNumber": {
+            "type": "string",
+            "description": "The TIN of who was paid",
+            "example": "123-456-789"
+          },
           "referenceNo": {
             "type": "string",
             "description": "The reference number of the expense",
@@ -57805,8 +57880,16 @@
         "properties": {
           "paymentId": {
             "type": "number",
-            "description": "The payment id",
+            "description": "The payment or expense id",
             "example": 1
+          },
+          "type": {
+            "type": "string",
+            "enum": [
+              "payment",
+              "expense"
+            ],
+            "example": "payment"
           },
           "date": {
             "type": "string",
@@ -57846,6 +57929,7 @@
         },
         "required": [
           "paymentId",
+          "type",
           "date",
           "contactName",
           "contactTaxNumber",

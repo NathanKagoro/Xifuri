@@ -32,6 +32,11 @@ export class Expense extends TenantBaseModel {
   allocatedCostAmount!: number;
   invoicedAmount: number;
   branchId!: number;
+  withholdingTaxAmount!: number;
+  withholdingVatAmount!: number;
+  withholdingCertificateNo?: string;
+  withholdingPayeeName?: string;
+  withholdingPayeeTaxNumber?: string;
   createdAt!: Date;
 
   categories!: ExpenseCategory[];

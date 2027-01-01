@@ -106,7 +106,7 @@ export function WithholdingTaxReport() {
             </thead>
             <tbody>
               {group.rows.map((row) => (
-                <tr key={row.paymentId}>
+                <tr key={`${row.type}-${row.paymentId}`}>
                   {COLUMNS.map(({ key, isAmount }) => (
                     <td key={key} className={isAmount ? styles.amount : ''}>
                       {isAmount ? (

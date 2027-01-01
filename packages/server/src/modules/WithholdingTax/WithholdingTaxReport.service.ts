@@ -1,7 +1,8 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { sumBy } from 'lodash';
+import { sortBy, sumBy } from 'lodash';
 import * as moment from 'moment';
 import { BillPayment } from '@/modules/BillPayments/models/BillPayment';
+import { Expense } from '@/modules/Expenses/models/Expense.model';
 import { PaymentReceived } from '@/modules/PaymentReceived/models/PaymentReceived';
 import { TenantModelProxy } from '@/modules/System/models/TenantBaseModel';
 import { TenancyContext } from '@/modules/Tenancy/TenancyContext.service';
@@ -39,6 +40,9 @@ export class WithholdingTaxReportService {
 
     @Inject(BillPayment.name)
     private readonly billPaymentModel: TenantModelProxy<typeof BillPayment>,
+
+    @Inject(Expense.name)
+    private readonly expenseModel: TenantModelProxy<typeof Expense>,
   ) {}
 
   /** Lists the tax withheld in the given dates, in the base currency. */
@@ -50,7 +54,7 @@ export class WithholdingTaxReportService {
       builder
         .whereBetween('paymentDate', [
           moment(query.fromDate).format('YYYY-MM-DD'),
-          moment(query.toDate).format('YYYY-MM-DD'),
+          moment(query.toDate).format('YYYY-MM-DD 23:59:59'),
         ])
         .where((where) =>
           where
@@ -69,6 +73,12 @@ export class WithholdingTaxReportService {
       .modify(withheld)
       .withGraphFetched('vendor');
 
+    // A draft expense is not in the books yet.
+    const expenses = await this.expenseModel()
+      .query()
+      .modify(withheld)
+      .whereNotNull('publishedAt');
+
     return {
       currencyCode: baseCurrency,
       fromCustomers: this.createGroup(
@@ -77,8 +87,24 @@ export class WithholdingTaxReportService {
         ),
       ),
       fromSuppliers: this.createGroup(
-        made.map((payment) =>
-          this.createRow(payment, payment.vendor, payment.paymentNumber),
+        sortBy(
+          [
+            ...made.map((payment) =>
+              this.createRow(payment, payment.vendor, payment.paymentNumber),
+            ),
+            ...expenses.map((expense) => ({
+              ...this.createRow(
+                { ...expense, amount: expense.totalAmount } as ReportPayment,
+                {
+                  displayName: expense.withholdingPayeeName,
+                  taxNumber: expense.withholdingPayeeTaxNumber,
+                },
+                expense.referenceNo,
+              ),
+              type: 'expense' as const,
+            })),
+          ],
+          'date',
         ),
       ),
     };
@@ -93,6 +119,7 @@ export class WithholdingTaxReportService {
 
     return {
       paymentId: payment.id,
+      type: 'payment',
       date: moment(payment.paymentDate).format('YYYY-MM-DD'),
       contactName: contact?.displayName ?? '',
       contactTaxNumber: contact?.taxNumber || null,

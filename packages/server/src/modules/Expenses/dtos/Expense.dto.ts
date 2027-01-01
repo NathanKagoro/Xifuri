@@ -1,3 +1,4 @@
+import { ExpenseWithholdingFieldsDto } from '@/modules/WithholdingTax/dtos/ExpenseWithholdingFields.dto';
 import { ToNumber } from '@/common/decorators/Validators';
 import { parseBoolean } from '@/utils/parse-boolean';
 import { ApiProperty } from '@nestjs/swagger';
@@ -83,7 +84,7 @@ export class ExpenseCategoryDto {
   taxRateId?: number;
 }
 
-export class CommandExpenseDto {
+export class CommandExpenseDto extends ExpenseWithholdingFieldsDto {
   @IsString()
   @MaxLength(255)
   @IsOptional()

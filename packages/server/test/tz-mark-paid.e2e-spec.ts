@@ -263,7 +263,11 @@ describe('Tanzania mark as paid (e2e)', () => {
           withholdingCertificateNo: 'WHT-1',
         }),
       );
-      const accrual = await sumByAccount('PaymentReceive', created.id, 'accrual');
+      const accrual = await sumByAccount(
+        'PaymentReceive',
+        created.id,
+        'accrual',
+      );
       const cash = await sumByAccount('PaymentReceive', created.id, 'cash');
 
       for (const sums of [accrual, cash]) {
@@ -318,6 +322,69 @@ describe('Tanzania mark as paid (e2e)', () => {
       expect(await withheld()).toBe(20000);
       await edit({ withholdingTaxAmount: 0 });
       expect(await withheld()).toBeUndefined();
+    });
+
+    it('splits an expense between the bank and the TRA', async () => {
+      const body = {
+        paymentAccountId: 1000,
+        paymentDate: '2031-04-10',
+        referenceNo: 'RENT-APR',
+        publish: true,
+        branchId: 1,
+        categories: [{ index: 1, expenseAccountId: 1021, amount: 1000000 }],
+        withholdingTaxAmount: 100000,
+        withholdingCertificateNo: 'WHT-RENT',
+        withholdingPayeeName: 'Kariakoo Properties Ltd',
+        withholdingPayeeTaxNumber: '111-222-333',
+      };
+      const { id } = await send('post', '/expenses', body);
+      const sums = await sumByAccount('Expense', id, 'accrual');
+
+      expect(sums['Withholding Tax Payable']).toBe(-100000);
+      expect(Object.values(sums)).toContain(-900000);
+      expect(Object.values(sums)).toContain(1000000);
+
+      // A draft is not in the books, so it is not in the report.
+      await send('post', '/expenses', {
+        ...body,
+        publish: false,
+        withholdingCertificateNo: 'WHT-DRAFT',
+      });
+      const report = await request(app.getHttpServer())
+        .get('/reports/withholding-tax')
+        .set(authHeaders())
+        .query({ fromDate: '2031-04-01', toDate: '2031-04-10' })
+        .expect(200);
+      const certificates = report.body.from_suppliers.rows.map(
+        (row) => row.certificate_no,
+      );
+      expect(certificates).toContain('WHT-RENT');
+      expect(certificates).not.toContain('WHT-DRAFT');
+      expect(
+        report.body.from_suppliers.rows.find(
+          (row) => row.certificate_no === 'WHT-RENT',
+        ),
+      ).toMatchObject({
+        type: 'expense',
+        contact_name: 'Kariakoo Properties Ltd',
+        contact_tax_number: '111-222-333',
+        payment_amount: 1000000,
+        tax_amount: 100000,
+      });
+
+      await send('put', `/expenses/${id}`, {
+        ...body,
+        withholdingTaxAmount: 0,
+      });
+      expect(await sumByAccount('Expense', id, 'accrual')).not.toHaveProperty(
+        'Withholding Tax Payable',
+      );
+      await send(
+        'post',
+        '/expenses',
+        { ...body, withholdingTaxAmount: 1000001 },
+        400,
+      );
     });
 
     it('refuses to withhold more than the payment', async () => {
@@ -381,9 +448,9 @@ describe('Tanzania mark as paid (e2e)', () => {
       expect(
         report.from_suppliers.rows.some((row) => row.tax_amount === 100000),
       ).toBe(true);
-      expect((await read('2031-03-01', '2031-03-31')).from_customers.rows).toEqual(
-        [],
-      );
+      expect(
+        (await read('2031-03-01', '2031-03-31')).from_customers.rows,
+      ).toEqual([]);
     });
   });
 

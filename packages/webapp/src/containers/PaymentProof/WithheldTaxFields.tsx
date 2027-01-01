@@ -27,6 +27,9 @@ interface WithheldTaxFieldsProps {
   /** The part of the payment that is not VAT. */
   netRatio?: number;
   inline?: boolean;
+  /** The amount paid, when the form has no amount field. */
+  amount?: number;
+  children?: React.ReactNode;
 }
 
 /**
@@ -37,12 +40,14 @@ export function WithheldTaxFields({
   withheldBy,
   netRatio,
   inline,
+  amount: givenAmount,
+  children,
 }: WithheldTaxFieldsProps) {
   const { values, setValues, setFieldValue } =
     useFormikContext<WithheldValues>();
   const taxAmount = Number(values.withholdingTaxAmount) || 0;
   const vatAmount = Number(values.withholdingVatAmount) || 0;
-  const amount = Number(values.amount) || 0;
+  const amount = givenAmount ?? (Number(values.amount) || 0);
   const withheld = taxAmount + vatAmount;
   const [isOpen, setIsOpen] = React.useState(withheld > 0);
 
@@ -129,6 +134,7 @@ export function WithheldTaxFields({
           >
             <FInputGroup name={'withholdingCertificateNo'} />
           </FFormGroup>
+          {children}
           {withheld > amount ? (
             <p role={'alert'} className={styles.error}>
               <T id={'withholding.too_much'} />

@@ -1,3 +1,9 @@
+import { Ledger } from '@/modules/Ledger/Ledger';
+import {
+  getWithheldTotal,
+  splitWithheldEntries,
+} from '@/modules/WithholdingTax/splitWithheldEntries';
+import { pickWithheld } from '@/modules/WithholdingTax/validateWithheldAmount';
 import { Knex } from 'knex';
 import { AccountRepository } from '@/modules/Accounts/repositories/Account.repository';
 import { ExpenseGL } from './ExpenseGL';
@@ -38,7 +44,21 @@ export class ExpenseGLEntriesService {
     const taxPayableAccount =
       await this.accountRepository.findOrCreateTaxPayable({}, trx);
 
-    return this.getExpenseLedger(expense, taxPayableAccount.id);
+    const ledger = this.getExpenseLedger(expense, taxPayableAccount.id);
+    const payment = { ...pickWithheld(expense), amount: expense.totalAmount };
+
+    if (getWithheldTotal(payment) <= 0) return ledger;
+
+    const withheld =
+      await this.accountRepository.findOrCreateWithheldFromSuppliers(trx);
+
+    return new Ledger(
+      splitWithheldEntries(ledger.getEntries(), payment, {
+        paymentAccountId: expense.paymentAccountId,
+        withholdingTaxAccountId: withheld.tax.id,
+        withholdingVatAccountId: withheld.vat.id,
+      }),
+    );
   };
 
   /**

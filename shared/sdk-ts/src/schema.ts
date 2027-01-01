@@ -11520,6 +11520,31 @@ export interface components {
         };
         ExpenseResponseDto: {
             /**
+             * @description Income tax withheld from the payment
+             * @example 50000
+             */
+            withholdingTaxAmount?: number;
+            /**
+             * @description VAT withheld from the payment
+             * @example 60000
+             */
+            withholdingVatAmount?: number;
+            /**
+             * @description Number of the withholding tax certificate
+             * @example WHT-0001
+             */
+            withholdingCertificateNo?: string;
+            /**
+             * @description The name of who was paid
+             * @example Kariakoo Properties Ltd
+             */
+            withholdingPayeeName?: string;
+            /**
+             * @description The TIN of who was paid
+             * @example 123-456-789
+             */
+            withholdingPayeeTaxNumber?: string;
+            /**
              * @description The unique identifier of the expense
              * @example 1
              */
@@ -11674,6 +11699,31 @@ export interface components {
         };
         CreateExpenseDto: {
             /**
+             * @description Income tax withheld from the payment
+             * @example 50000
+             */
+            withholdingTaxAmount?: number;
+            /**
+             * @description VAT withheld from the payment
+             * @example 60000
+             */
+            withholdingVatAmount?: number;
+            /**
+             * @description Number of the withholding tax certificate
+             * @example WHT-0001
+             */
+            withholdingCertificateNo?: string;
+            /**
+             * @description The name of who was paid
+             * @example Kariakoo Properties Ltd
+             */
+            withholdingPayeeName?: string;
+            /**
+             * @description The TIN of who was paid
+             * @example 123-456-789
+             */
+            withholdingPayeeTaxNumber?: string;
+            /**
              * @description The reference number of the expense
              * @example INV-123456
              */
@@ -11744,6 +11794,31 @@ export interface components {
             attachments: string[];
         };
         EditExpenseDto: {
+            /**
+             * @description Income tax withheld from the payment
+             * @example 50000
+             */
+            withholdingTaxAmount?: number;
+            /**
+             * @description VAT withheld from the payment
+             * @example 60000
+             */
+            withholdingVatAmount?: number;
+            /**
+             * @description Number of the withholding tax certificate
+             * @example WHT-0001
+             */
+            withholdingCertificateNo?: string;
+            /**
+             * @description The name of who was paid
+             * @example Kariakoo Properties Ltd
+             */
+            withholdingPayeeName?: string;
+            /**
+             * @description The TIN of who was paid
+             * @example 123-456-789
+             */
+            withholdingPayeeTaxNumber?: string;
             /**
              * @description The reference number of the expense
              * @example INV-123456
@@ -20976,10 +21051,15 @@ export interface components {
         };
         WithholdingTaxReportRowDto: {
             /**
-             * @description The payment id
+             * @description The payment or expense id
              * @example 1
              */
             paymentId: number;
+            /**
+             * @example payment
+             * @enum {string}
+             */
+            type: "payment" | "expense";
             /** @example 2027-01-05 */
             date: string;
             /** @example Kilimanjaro Traders Ltd */

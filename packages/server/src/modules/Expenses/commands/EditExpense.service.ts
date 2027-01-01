@@ -1,3 +1,8 @@
+import {
+  pickWithheld,
+  validateWithheldAmount,
+} from '@/modules/WithholdingTax/validateWithheldAmount';
+import { sumBy } from 'lodash';
 import { Injectable, Inject } from '@nestjs/common';
 import { Knex } from 'knex';
 import {
@@ -70,6 +75,13 @@ export class EditExpense {
     await this.validator.validateExpensesAccountsType(expenseAccounts);
     // Validate the given expense categories not equal zero.
     this.validator.validateCategoriesNotEqualZero(expenseDTO);
+
+    // Validates the withheld tax against the expense total.
+    validateWithheldAmount({
+      ...pickWithheld(oldExpense),
+      ...pickWithheld(expenseDTO),
+      amount: sumBy(expenseDTO.categories, (category) => category.amount || 0),
+    });
 
     // Validate expense entries that have allocated landed cost cannot be deleted.
     // this.entriesService.validateLandedCostEntriesNotDeleted(

@@ -12,8 +12,11 @@ export class WithholdingTaxReportQueryDto {
 }
 
 export class WithholdingTaxReportRowDto {
-  @ApiProperty({ description: 'The payment id', example: 1 })
+  @ApiProperty({ description: 'The payment or expense id', example: 1 })
   paymentId: number;
+
+  @ApiProperty({ enum: ['payment', 'expense'], example: 'payment' })
+  type: 'payment' | 'expense';
 
   @ApiProperty({ example: '2027-01-05' })
   date: string;

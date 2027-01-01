@@ -1,3 +1,8 @@
+import {
+  pickWithheld,
+  validateWithheldAmount,
+} from '@/modules/WithholdingTax/validateWithheldAmount';
+import { sumBy } from 'lodash';
 import { Inject, Injectable } from '@nestjs/common';
 import { Knex } from 'knex';
 import {
@@ -69,6 +74,12 @@ export class CreateExpense {
 
     // Validate the given expense categories not equal zero.
     this.validator.validateCategoriesNotEqualZero(expenseDTO);
+
+    // Validates the withheld tax against the expense total.
+    validateWithheldAmount({
+      ...pickWithheld(expenseDTO),
+      amount: sumBy(expenseDTO.categories, (category) => category.amount || 0),
+    });
   };
 
   /**

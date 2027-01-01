@@ -12,6 +12,7 @@ import {
   DetailItem,
   DetailsMenu,
   ExchangeRateDetailItem,
+  Money,
 } from '@/components';
 
 /**
@@ -44,6 +45,23 @@ export function ExpenseDrawerHeader() {
             <DetailItem name={'reference'} label={intl.get('reference_no')}>
               {defaultTo(expense?.referenceNo, '-')}
             </DetailItem>
+
+            {Number(expense?.withholdingTaxAmount) > 0 && (
+              <DetailItem label={intl.get('withholding.tax_amount')}>
+                <Money
+                  amount={expense?.withholdingTaxAmount}
+                  currency={expense?.currencyCode}
+                />
+              </DetailItem>
+            )}
+            {Number(expense?.withholdingVatAmount) > 0 && (
+              <DetailItem label={intl.get('withholding.vat_amount')}>
+                <Money
+                  amount={expense?.withholdingVatAmount}
+                  currency={expense?.currencyCode}
+                />
+              </DetailItem>
+            )}
 
             <ExchangeRateDetailItem
               exchangeRate={expense?.exchangeRate}

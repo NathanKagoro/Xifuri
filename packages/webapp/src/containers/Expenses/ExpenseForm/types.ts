@@ -27,6 +27,11 @@ export type ExpenseFormValues = {
   exchangeRate: number;
   categories: ExpenseEntry[];
   attachments: unknown[];
+  withholdingTaxAmount?: number | string;
+  withholdingVatAmount?: number | string;
+  withholdingCertificateNo?: string;
+  withholdingPayeeName?: string;
+  withholdingPayeeTaxNumber?: string;
 };
 
 export type ExpenseSubmitPayload = {

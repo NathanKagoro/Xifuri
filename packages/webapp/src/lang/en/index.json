@@ -18,6 +18,8 @@
   "withholding.fill_by_rate": "Rate",
   "withholding.tax_amount": "Withholding tax",
   "withholding.vat_amount": "Withheld VAT",
+  "withholding.payee_name": "Paid to",
+  "withholding.payee_tin": "Their TIN",
   "withholding.certificate_no": "Certificate no.",
   "withholding.bank_amount.customer": "Money received:",
   "withholding.bank_amount.company": "Pay the supplier:",
