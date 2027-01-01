@@ -21,16 +21,8 @@ export const getServerEnv = (config) => {
         .filter((name) => process.env[name])
         .map((name) => [name, process.env[name]]),
     ),
-    HOME: inData('tmp'),
-    // Edge needs these, and the account of the service has no folders.
-    ...(isWindows && {
-      LOCALAPPDATA: inData('tmp'),
-      APPDATA: inData('tmp'),
-      USERPROFILE: inData('tmp'),
-      ProgramData: process.env.ProgramData,
-      ProgramFiles: process.env.ProgramFiles,
-      'ProgramFiles(x86)': process.env['ProgramFiles(x86)'],
-    }),
+    // Edge does not start when its folders are elsewhere on Windows.
+    ...(!isWindows && { HOME: inData('tmp') }),
     NODE_ENV: 'production',
     HOST: '0.0.0.0',
     PORT: String(config.port),

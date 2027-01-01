@@ -132,7 +132,7 @@ function Backups({ office }: { office: OfficeOverview }) {
       {office.backups.slice(0, 7).map(({ name, size, createdAt }) => (
         <div key={name} className={styles.row}>
           <span>
-            {moment(createdAt).format('lll')} ({(size / 1048576).toFixed(1)} MB)
+            {moment(createdAt).format('lll')} ({Math.max(size / 1048576, 0.1).toFixed(1)} MB)
           </span>
           <Button
             icon="download"
