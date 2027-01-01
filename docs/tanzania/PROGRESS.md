@@ -10,14 +10,14 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 | 3b. Online payments (optional extra) | Done. Hidden until a provider is set up. Tested against stand-in gateways only |
 | 4. Withholding tax (payments and expenses) | Done and tested |
 | 5. Swahili | Done and tested. Wording still needs a check by an accountant who works in Swahili |
-| 6. Offline desktop app | Not started. Local file storage is ready |
+| 6a. Office computer (whole app on one Windows computer) | Done. Tested on Windows by the Office installer workflow |
+| 6b. Online with an offline mode | Done and tested. Needs https. Only new invoices can be made without internet |
 | 7. Payroll | Not started |
 | 8. Counter sales | Not started |
 
 ## Next step
 
-Start stage 6: offline and desktop. First decide how an office runs it: a copy on one office computer that others
-reach over the office network, or a hosted app that queues work while offline.
+Start stage 7: payroll. Fetch the PAYE bands again first.
 
 Stage 3b follow-up, only if a client wants online payments: put each provider's sandbox keys under Preferences, Payment Methods,
 register the callback address shown there, and make one real test payment per network. ClickPesa has no separate
@@ -34,6 +34,7 @@ test address, so its test mode uses the same one as live.
 
 - The reference typed on a supplier payment was never saved.
 - Warehouse transfers of any item with a known cost were refused.
+- An invite that could not be emailed stopped the whole server.
 - A number typed by hand stopped every automatic invoice that reached it, including recurring ones. Used numbers are now skipped.
 
 ## Known limits
@@ -48,10 +49,25 @@ test address, so its test mode uses the same one as live.
 - AzamPay cannot be asked about a payment afterwards, so it relies on its signed callback. The server must be reachable from the internet.
 - Payments marked "review" have to be recorded by hand: another amount arrived, or the invoice was already paid.
 - Gateway fees are not recorded yet. The full amount goes to Mobile Money Clearing.
-- The generated API types and the `index.html` stylesheet from cdnjs matter for the offline stage: that file must be bundled.
 
 - VAT is calculated before a discount given on the whole document. Use line discounts until this is changed.
 - A credit note with a whole-document discount can be applied for more than its total (original behaviour).
+
+## Offline
+
+Office computer: see [packages/office](../../packages/office/README.md).
+
+Online with an offline mode (`packages/webapp/src/offline`):
+
+- `worker.js` saves the app and the answers that were read. The build fills in the list of files.
+- `outbox.ts` keeps new invoices on the device. `send.ts` sends them when there is internet, each with an idempotency key,
+  so a lost answer never makes a second invoice. The server remembers the keys for 14 days.
+- The number is given when the invoice arrives, so two people without internet never use the same one.
+- An invoice that the server refuses stays in the top bar until someone opens and fixes it.
+- Other changes (payments, customers, edits) need internet.
+- What was read is removed when the user signs out. Invoices that were not sent stay.
+- Browsers only allow this on https. On an office computer it is turned off.
+- Test: `e2e/tz-offline.spec.ts`. It needs the built webapp, see the top of the file.
 
 ## Swahili
 

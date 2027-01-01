@@ -1,0 +1,28 @@
+.list {
+  width: min(360px, 90vw);
+  padding: 14px;
+
+  p {
+    margin: 0 0 10px;
+  }
+}
+
+.invoice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  padding: 8px 0;
+  border-top: 1px solid rgb(128 128 128 / 30%);
+
+  > div:first-child {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+}
+
+.actions {
+  display: flex;
+  flex-shrink: 0;
+  gap: 6px;
+}

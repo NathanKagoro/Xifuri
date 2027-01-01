@@ -28,14 +28,27 @@ import {
   transformErrors,
   transformValueToRequest,
   resetFormState,
+  useInvoiceTotalFormatted,
 } from './utils';
 import type { InvoiceFormValues } from './utils';
+import type { CreatedInvoice } from '@/hooks/query/invoices/queries';
 import { AppToaster, Box } from '@/components';
 import { PageForm } from '@/components/PageForm';
 import { withDashboardActions } from '@/containers/Dashboard/withDashboardActions';
 import { isItemOrDescriptionEntry } from '@/containers/Entries/utils';
 import { useCurrentOrganizationBaseCurrency } from '@/hooks/query';
+import { removeOfflineInvoice, saveOfflineInvoice } from '@/offline/outbox';
 import { orderingLinesIndexes, safeSumBy, transactionNumber } from '@/utils';
+
+/** Keeps the total at hand for an invoice that waits for the internet. */
+function InvoiceTotalRef({
+  total,
+}: {
+  total: React.MutableRefObject<string | undefined>;
+}) {
+  total.current = useInvoiceTotalFormatted();
+  return null;
+}
 
 type InvoiceFormRootProps = Record<string, never>;
 
@@ -46,6 +59,7 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
   const baseCurrency = useCurrentOrganizationBaseCurrency();
 
   const history = useHistory();
+  const total = React.useRef<string>();
 
   // Invoice form context.
   const {
@@ -54,6 +68,7 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
     estimateId,
     newInvoice,
     createInvoiceMutate,
+    offlineId,
     editInvoiceMutate,
     submitPayload,
     saleInvoiceState,
@@ -125,15 +140,25 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
       fromEstimateId: estimateId ? Number(estimateId) : undefined,
     };
     // Handle the request success.
-    const onSuccess = () => {
+    const onSuccess = async (result: CreatedInvoice | void) => {
+      const offlineInvoice = result?.offlineInvoice;
+
+      if (offlineInvoice) {
+        await saveOfflineInvoice({ ...offlineInvoice, total: total.current });
+      }
+      // It is sent now, or waits again with what was fixed.
+      if (offlineId) await removeOfflineInvoice(offlineId);
+
       AppToaster.show({
-        message: intl.get(
-          isNewMode
-            ? 'the_invoice_has_been_created_successfully'
-            : 'the_invoice_has_been_edited_successfully',
-          { number: values.invoiceNo },
-        ),
-        intent: Intent.SUCCESS,
+        message: offlineInvoice
+          ? intl.get('offline.saved')
+          : intl.get(
+              isNewMode
+                ? 'the_invoice_has_been_created_successfully'
+                : 'the_invoice_has_been_edited_successfully',
+              { number: values.invoiceNo },
+            ),
+        intent: offlineInvoice ? Intent.WARNING : Intent.SUCCESS,
       });
       setSubmitting(false);
 
@@ -203,6 +228,7 @@ function InvoiceFormRoot({}: InvoiceFormRootProps) {
 
           {/*---------- Effects ----------*/}
           <InvoiceNoSyncSettingsToForm />
+          <InvoiceTotalRef total={total} />
           <InvoiceExchangeRateSync />
         </PageForm>
       </Form>

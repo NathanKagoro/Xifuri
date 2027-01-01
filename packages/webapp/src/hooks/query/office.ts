@@ -3,8 +3,8 @@ import {
   useAuthOrganizationId,
   useAuthToken,
 } from '@/hooks/state/authentication';
-import { useApiFetcher } from '@/hooks/useRequest';
 import { downloadFile } from '@/hooks/useDownloadFile';
+import { useApiFetcher } from '@/hooks/useRequest';
 
 export interface OfficeMail {
   host: string;

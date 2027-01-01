@@ -3396,5 +3396,20 @@
   "office.mail_missing": "Add the office email account first, under Preferences, Office computer.",
   "office.invites": "Invited users",
   "office.invites_help": "Send each person their link. It works inside the office network.",
-  "office.owner_only": "Only the person who set up this computer can open this page."
+  "office.owner_only": "Only the person who set up this computer can open this page.",
+  "offline.offline": "No internet",
+  "offline.to_send": "To send: {count}",
+  "offline.help": "No internet. You see what was last loaded. New invoices are kept on this device and sent when the internet returns.",
+  "offline.help_online": "These invoices are still on this device. They are sent by themselves.",
+  "offline.help_refused": "Open the invoices that were not accepted, fix them and save them again.",
+  "offline.invoice": "Invoice",
+  "offline.saved": "No internet. The invoice is kept on this device and sent when the internet returns. It gets its number then.",
+  "offline.sent": "Invoices sent from this device: {count}",
+  "offline.refused": "Not accepted: {reason}",
+  "offline.too_old": "Waited too long. Check that it is not in the list of invoices already, then open and save it.",
+  "offline.open": "Open",
+  "offline.delete": "Delete",
+  "offline.delete_confirm": "Delete this invoice from the device? It has not been sent.",
+  "offline.sign_out": "Invoices not sent yet: {count}. They stay on this device and are sent when you sign in here again.",
+  "offline.sign_out_offline": "There is no internet. You can't sign in again until it returns."
 }

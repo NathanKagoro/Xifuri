@@ -1,5 +1,6 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useCallback } from 'react';
+import { clearOfflineData } from '@/offline/connection';
 import { clearAuthSessionCookies } from '@/services/auth-session';
 import {
   setAuthToken,
@@ -30,7 +31,7 @@ export const useAuthActions = () => {
       (_login: unknown) => dispatch(setLogin()),
       [dispatch],
     ),
-    setLogout: useCallback(() => {
+    setLogout: useCallback(async () => {
       // Resets store state.
       // dispatch(setStoreReset());
 
@@ -38,6 +39,7 @@ export const useAuthActions = () => {
       queryClient.removeQueries();
 
       removeAuthenticationCookies();
+      await clearOfflineData().catch(() => {});
 
       window.location.reload();
     }, [queryClient]),

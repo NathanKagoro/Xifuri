@@ -3375,5 +3375,20 @@
   "office.mail_missing": "Weka kwanza akaunti ya barua pepe ya ofisi, kwenye Mapendeleo, Kompyuta ya ofisi.",
   "office.invites": "Watumiaji walioalikwa",
   "office.invites_help": "Mtumie kila mtu kiungo chake. Kinafanya kazi ndani ya mtandao wa ofisi.",
-  "office.owner_only": "Ni aliyeweka programu kwenye kompyuta hii tu anayeweza kufungua ukurasa huu."
+  "office.owner_only": "Ni aliyeweka programu kwenye kompyuta hii tu anayeweza kufungua ukurasa huu.",
+  "offline.offline": "Hakuna intaneti",
+  "offline.to_send": "Za kutuma: {count}",
+  "offline.help": "Hakuna intaneti. Unaona taarifa zilizopakiwa mwisho. Ankara mpya huhifadhiwa kwenye kifaa hiki na kutumwa intaneti ikirudi.",
+  "offline.help_online": "Ankara hizi bado ziko kwenye kifaa hiki. Zitatumwa zenyewe.",
+  "offline.help_refused": "Fungua ankara ambazo hazikukubaliwa, zirekebishe na uzihifadhi tena.",
+  "offline.invoice": "Ankara",
+  "offline.saved": "Hakuna intaneti. Ankara imehifadhiwa kwenye kifaa hiki na itatumwa intaneti ikirudi. Itapata namba yake wakati huo.",
+  "offline.sent": "Ankara zilizotumwa kutoka kifaa hiki: {count}",
+  "offline.refused": "Haikukubaliwa: {reason}",
+  "offline.too_old": "Imesubiri muda mrefu. Hakikisha haipo tayari kwenye orodha ya ankara, kisha ifungue na uihifadhi.",
+  "offline.open": "Fungua",
+  "offline.delete": "Futa",
+  "offline.delete_confirm": "Futa ankara hii kwenye kifaa? Haijatumwa.",
+  "offline.sign_out": "Ankara ambazo hazijatumwa: {count}. Zinabaki kwenye kifaa hiki na zitatumwa ukiingia tena hapa.",
+  "offline.sign_out_offline": "Hakuna intaneti. Hutaweza kuingia tena hadi irudi."
 }

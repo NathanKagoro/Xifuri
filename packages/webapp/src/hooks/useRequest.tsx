@@ -14,18 +14,21 @@ import { getCurrentLocale } from '@/lang/locale';
  * @param options - Optional configuration
  * @param options.enableCamelCaseTransform - If true, automatically transforms response data from snake_case to camelCase
  * @param options.locale - Locale to send in Accept-Language when supplied
+ * @param options.reportErrors - Set to false to handle every error yourself
  * @param options.organizationId - Target a workspace without switching the dashboard.
  */
 export function useApiFetcher(options?: {
   enableCamelCaseTransform?: boolean;
   locale?: string;
   organizationId?: string;
+  reportErrors?: boolean;
 }) {
   const token = useAuthToken();
   const activeOrganizationId = useAuthOrganizationId();
   const organizationId = options?.organizationId ?? activeOrganizationId;
   const currentLocale = options?.locale ?? getCurrentLocale();
-  const onError = useApiFetcherOnError();
+  const reportError = useApiFetcherOnError();
+  const onError = options?.reportErrors === false ? undefined : reportError;
 
   return React.useMemo(() => {
     const headers: Record<string, string> = {

@@ -53,7 +53,14 @@ import type {
   SaleInvoiceHtmlContentResponse,
   SaleInvoiceSmsDetailsResponse,
 } from '@bigcapital/sdk-ts';
+import {
+  useAuthOrganizationId,
+  useAuthUserId,
+} from '@/hooks/state/authentication';
 import { useIdempotentMutationFn } from '@/hooks/useIdempotentMutationFn';
+import { canWorkOffline } from '@/offline/connection';
+import { saveOfflineInvoice, type OfflineInvoice } from '@/offline/outbox';
+import { NoAnswerError, sendInvoice } from '@/offline/send';
 
 function commonInvalidateQueries(
   queryClient: ReturnType<typeof useQueryClient>,
@@ -78,19 +85,51 @@ function commonInvalidateQueries(
   });
 }
 
+/** The invoice waits on this device when there was no internet. */
+export interface CreatedInvoice {
+  offlineInvoice?: OfflineInvoice;
+}
+
 export function useCreateInvoice(
-  props?: UseMutationOptions<void, Error, CreateSaleInvoiceBody>,
+  props?: UseMutationOptions<CreatedInvoice, Error, CreateSaleInvoiceBody>,
 ) {
   const queryClient = useQueryClient();
   const fetcher = useApiFetcher();
+  const userId = useAuthUserId();
+  const organizationId = useAuthOrganizationId();
+
   const mutationFn = useIdempotentMutationFn(
-    (values: CreateSaleInvoiceBody, idempotencyKey) =>
-      createSaleInvoice(fetcher, values, idempotencyKey),
+    async (
+      values: CreateSaleInvoiceBody,
+      idempotencyKey,
+    ): Promise<CreatedInvoice> => {
+      if (!canWorkOffline() || !userId || !organizationId) {
+        await createSaleInvoice(fetcher, values, idempotencyKey);
+        return {};
+      }
+      try {
+        await sendInvoice(fetcher, values, idempotencyKey);
+        return {};
+      } catch (error) {
+        if (!(error instanceof NoAnswerError)) throw error;
+
+        const offlineInvoice: OfflineInvoice = {
+          id: idempotencyKey,
+          userId: String(userId),
+          organizationId,
+          values,
+          createdAt: Date.now(),
+        };
+        await saveOfflineInvoice(offlineInvoice);
+        return { offlineInvoice };
+      }
+    },
   );
   return useMutation({
     ...props,
     mutationFn,
-    onSuccess: (_data, values) => {
+    onSuccess: ({ offlineInvoice }, values) => {
+      if (offlineInvoice) return;
       const customerId = values.customerId as unknown as number;
       queryClient.invalidateQueries({
         queryKey: customersKeys.detail(customerId),

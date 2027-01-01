@@ -40,6 +40,7 @@ import { withUniversalSearchActions } from '@/containers/UniversalSearch/withUni
 import { useNotificationsUnreadCount } from '@/hooks/query/notifications';
 import { useDrawerActions } from '@/hooks/state/dashboard';
 import { tx } from '@/lang/locale';
+import { OfflineStatus } from '@/offline/OfflineStatus';
 
 type DashboardTopbarProps = Pick<
   WithDashboardProps,
@@ -131,6 +132,7 @@ function DashboardTopbar({
       <div className="dashboard__topbar-right">
         <Navbar className="dashboard__topbar-navbar">
           <NavbarGroup>
+            <OfflineStatus />
             <DashboardQuickSearchButton onClick={() => openGlobalSearch()} />
             <QuickNewDropdown />
             <LanguageSwitch />

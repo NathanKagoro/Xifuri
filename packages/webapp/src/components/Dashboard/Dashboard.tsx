@@ -13,6 +13,7 @@ import PreferencesPage from '@/components/Preferences/PreferencesPage';
 import { AlertsContainer } from '@/containers/AlertsContainer';
 import { Sidebar } from '@/containers/Dashboard/Sidebar/Sidebar';
 import { DashboardUniversalSearch } from '@/containers/UniversalSearch/DashboardUniversalSearch';
+import { OfflineMode } from '@/offline/OfflineMode';
 
 /**
  * Dashboard preferences.
@@ -59,6 +60,7 @@ export default function Dashboard() {
         <Route path="/" component={DashboardAnyPage} />
       </Switch>
 
+      <OfflineMode />
       <DashboardSockets />
       <DashboardUniversalSearch />
       <GlobalHotkeys />

@@ -52,11 +52,12 @@ Test: invoice settles in full, ledger balances, report totals.
 One-tap English and Swahili switch on all screens and reports. Customer documents stay in English.
 Test: no missing phrases, placeholders intact, switch works in a browser.
 
-## Stage 6: Offline desktop app
+## Stage 6: Without internet
 
-Starts once stages 1 to 5 work. Installable app that keeps working without internet and syncs when back online.
-Main risk: two people changing the same record offline. The server stays the source of truth, documents are queued and numbers are assigned on sync.
-Test: create invoices offline, reconnect, no duplicates or lost records.
+Two ways to run the app, chosen per client.
+
+- 6a. Office computer: everything runs on one Windows computer, and the office network reaches it. Installer, daily backups, restore.
+- 6b. Online with an offline mode: a hosted app that opens without internet and keeps new invoices until it returns.
 
 ## Stage 7: Payroll
 

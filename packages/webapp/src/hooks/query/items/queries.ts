@@ -195,11 +195,26 @@ export function useItem(
   id: number | null | undefined,
   props?: Omit<UseQueryOptions<Item>, 'queryKey' | 'queryFn'>,
 ) {
+  const queryClient = useQueryClient();
   const fetcher = useApiFetcher({ enableCamelCaseTransform: true });
   return useQuery({
     ...props,
     queryKey: itemsKeys.detail(id),
-    queryFn: () => fetchItem(fetcher, id!),
+    queryFn: async () => {
+      try {
+        return await fetchItem(fetcher, id!);
+      } catch (error) {
+        // Without internet, the lists that were loaded have the item too.
+        const saved =
+          error instanceof TypeError &&
+          queryClient
+            .getQueriesData<ItemsListResponse>({ queryKey: itemsKeys.all() })
+            .flatMap(([, list]) => (Array.isArray(list?.data) ? list.data : []))
+            .find((item) => item.id === id);
+        if (saved) return saved as Item;
+        throw error;
+      }
+    },
     enabled: id != null && (props?.enabled ?? true),
   });
 }

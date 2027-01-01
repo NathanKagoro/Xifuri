@@ -1,3 +1,4 @@
+import { clearOfflineData } from '@/offline/connection';
 import { store } from '@/store/create-store';
 import { getCookie, removeCookie } from '@/utils';
 
@@ -44,5 +45,7 @@ export function handleUnauthorized(): void {
   isHandlingUnauthorized = true;
 
   clearAuthSessionCookies();
-  window.location.assign('/auth/login');
+  void clearOfflineData()
+    .catch(() => {})
+    .then(() => window.location.assign('/auth/login'));
 }

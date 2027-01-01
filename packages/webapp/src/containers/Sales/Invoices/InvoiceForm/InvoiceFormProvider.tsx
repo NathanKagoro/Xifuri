@@ -1,7 +1,9 @@
+import { useQuery } from '@tanstack/react-query';
 import { isEmpty, pick } from 'lodash';
 import React, { createContext, useState } from 'react';
 import { useLocation } from 'react-router-dom';
 import { transformToEditForm, ITEMS_FILTER_ROLES_QUERY } from './utils';
+import type { CreatedInvoice } from '@/hooks/query/invoices/queries';
 import type {
   SaleInvoice,
   CreateSaleInvoiceBody,
@@ -33,6 +35,7 @@ import { useGetPaymentServices } from '@/hooks/query/payment-services';
 import { useGetPdfTemplates } from '@/hooks/query/pdf-templates';
 import { useTaxRates } from '@/hooks/query/tax-rates';
 import { useFeatureCan } from '@/hooks/state';
+import { getOfflineInvoice } from '@/offline/outbox';
 
 type InvoiceFormSubmitPayload = {
   redirect?: boolean;
@@ -71,7 +74,10 @@ type InvoiceFormContextValue = {
   isBootLoading: boolean;
   isNewMode: boolean;
 
-  createInvoiceMutate: (values: CreateSaleInvoiceBody) => Promise<void>;
+  createInvoiceMutate: (
+    values: CreateSaleInvoiceBody,
+  ) => Promise<CreatedInvoice>;
+  offlineId: string | undefined;
   editInvoiceMutate: (args: [number, EditSaleInvoiceBody]) => Promise<void>;
   setSubmitPayload: React.Dispatch<
     React.SetStateAction<InvoiceFormSubmitPayload | undefined>
@@ -130,11 +136,25 @@ function InvoiceFormProvider({
   const { data: paymentServices, isLoading: isPaymentServicesLoading } =
     useGetPaymentServices();
 
-  const newInvoice = !isEmpty(estimate)
-    ? transformToEditForm({
-        ...pick(estimate, ['customerId', 'currencyCode', 'entries']),
-      })
-    : ([] as []);
+  // An invoice made without internet, that the server did not accept.
+  const offlineId = (state as { offlineId?: string })?.offlineId;
+  const { data: offlineInvoice, isLoading: isOfflineInvoiceLoading } = useQuery(
+    {
+      queryKey: ['OFFLINE_INVOICE', offlineId],
+      queryFn: async () =>
+        (await getOfflineInvoice(offlineId as string)) ?? null,
+      enabled: !!offlineId,
+      gcTime: 0,
+    },
+  );
+
+  const newInvoice = offlineInvoice
+    ? transformToEditForm(offlineInvoice.values as unknown as SaleInvoice)
+    : !isEmpty(estimate)
+      ? transformToEditForm({
+          ...pick(estimate, ['customerId', 'currencyCode', 'entries']),
+        })
+      : ([] as []);
 
   // Handle fetching the items table based on the given query.
   const { data: itemsData, isLoading: isItemsLoading } = useItems({
@@ -189,6 +209,7 @@ function InvoiceFormProvider({
     isItemsLoading ||
     isCustomersLoading ||
     isEstimateLoading ||
+    isOfflineInvoiceLoading ||
     isSettingsLoading ||
     isInvoiceStateLoading;
 
@@ -219,9 +240,8 @@ function InvoiceFormProvider({
     isTaxRatesLoading,
     isBrandingTemplatesLoading,
 
-    createInvoiceMutate: createInvoiceMutate as (
-      values: CreateSaleInvoiceBody,
-    ) => Promise<void>,
+    createInvoiceMutate,
+    offlineId,
     editInvoiceMutate: editInvoiceMutate as (
       args: [number, EditSaleInvoiceBody],
     ) => Promise<void>,

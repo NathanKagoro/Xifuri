@@ -1,7 +1,11 @@
 // Query client config.
 export const queryConfig = {
   defaultOptions: {
+    // Asks even without internet, since the offline worker can answer.
+    mutations: { networkMode: 'always' as const },
     queries: {
+      networkMode: 'always' as const,
+      refetchOnReconnect: true,
       refetchOnWindowFocus: true,
       staleTime: 30000,
     },
