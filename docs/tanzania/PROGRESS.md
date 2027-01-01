@@ -9,8 +9,8 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 | 3. Online payments | Done. Tested against stand-in gateways only, needs real sandbox keys |
 | 4. Withholding tax | Not started |
 | 5. Swahili | Not started |
-| 6. Payroll, SMS, large amounts | Not started |
-| 7. Offline desktop app | Not started |
+| 6. Offline desktop app | Not started |
+| 7. Payroll, SMS, large amounts | Not started |
 | 8. Counter sales | Not started |
 
 ## Next step

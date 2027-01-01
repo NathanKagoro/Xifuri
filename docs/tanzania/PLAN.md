@@ -43,16 +43,16 @@ Test: invoice settles in full, ledger balances, report totals.
 One-tap English and Swahili switch, all screens, server messages, accounts and PDFs.
 Test: no missing phrases, placeholders intact, switch works in a browser.
 
-## Stage 6: Payroll, SMS and large amounts
+## Stage 6: Offline desktop app
+
+Starts once stages 1 to 5 work. Installable app that keeps working without internet and syncs when back online.
+Main risk: two people changing the same record offline. The server stays the source of truth, documents are queued and numbers are assigned on sync.
+Test: create invoices offline, reconnect, no duplicates or lost records.
+
+## Stage 7: Payroll, SMS and large amounts
 
 PAYE, NSSF, SDL, WCF, payslips and journal. A local SMS provider. Amounts above TSh 10 billion.
 Test: PAYE at each band edge, balanced journal, large amounts saved exactly.
-
-## Stage 7: Offline desktop app
-
-Starts once stages 1 to 6 work. Installable app that keeps working without internet and syncs when back online.
-Main risk: two people changing the same record offline. The server stays the source of truth, documents are queued and numbers are assigned on sync.
-Test: create invoices offline, reconnect, no duplicates or lost records.
 
 ## Stage 8: Counter sales
 
