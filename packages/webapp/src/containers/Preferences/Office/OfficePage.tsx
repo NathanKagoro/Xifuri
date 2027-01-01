@@ -39,6 +39,11 @@ export function OfficePage() {
         {office.invites.length > 0 && <Invites invites={office.invites} />}
         <Backups office={office} />
         <Section title="office.mail" help="office.mail_help">
+          {office.waitingEmails > 0 && (
+            <Callout intent={Intent.WARNING}>
+              {intl.get('office.mail_waiting', { count: office.waitingEmails })}
+            </Callout>
+          )}
           <OfficeMailForm mail={office.mail} />
         </Section>
       </Stack>

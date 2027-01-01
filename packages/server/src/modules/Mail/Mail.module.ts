@@ -1,10 +1,13 @@
+import { BullModule } from '@nestjs/bullmq';
 import { Module } from '@nestjs/common';
 import { ConfigService } from '@nestjs/config';
 import { createTransport } from 'nodemailer';
-import { MAIL_TRANSPORTER_PROVIDER } from './Mail.constants';
+import { MAIL_OUTBOX_QUEUE, MAIL_TRANSPORTER_PROVIDER } from './Mail.constants';
+import { MailOutbox, MailOutboxProcessor } from './MailOutbox.service';
 import { MailTransporter } from './MailTransporter.service';
 
 @Module({
+  imports: [BullModule.registerQueue({ name: MAIL_OUTBOX_QUEUE })],
   providers: [
     {
       provide: MAIL_TRANSPORTER_PROVIDER,
@@ -26,7 +29,9 @@ import { MailTransporter } from './MailTransporter.service';
       },
     },
     MailTransporter,
+    MailOutbox,
+    MailOutboxProcessor,
   ],
-  exports: [MAIL_TRANSPORTER_PROVIDER, MailTransporter],
+  exports: [MAIL_TRANSPORTER_PROVIDER, MailTransporter, MailOutbox],
 })
 export class MailModule {}

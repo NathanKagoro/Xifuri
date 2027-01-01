@@ -3371,6 +3371,7 @@
   "office.mail_password_saved": "Limehifadhiwa. Andika kulibadilisha.",
   "office.mail_saved": "Imehifadhiwa. Programu inajiwasha upya, inachukua hadi dakika moja.",
   "office.mail_invalid": "Angalia taarifa za akaunti ya barua pepe.",
+  "office.mail_waiting": "Barua pepe zinazosubiri intaneti: {count}. Zitatumwa intaneti ikirudi.",
   "office.mail_missing": "Weka kwanza akaunti ya barua pepe ya ofisi, kwenye Mapendeleo, Kompyuta ya ofisi.",
   "office.invites": "Watumiaji walioalikwa",
   "office.invites_help": "Mtumie kila mtu kiungo chake. Kinafanya kazi ndani ya mtandao wa ofisi.",

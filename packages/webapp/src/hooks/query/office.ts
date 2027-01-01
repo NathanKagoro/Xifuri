@@ -22,6 +22,7 @@ export interface OfficeOverview {
   backupError: string | null;
   isBackingUp: boolean;
   mail: (OfficeMail & { hasPassword: boolean }) | null;
+  waitingEmails: number;
   invites: { email: string; link: string }[];
 }
 

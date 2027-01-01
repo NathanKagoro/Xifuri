@@ -10,7 +10,7 @@ import {
   stopRedis,
 } from './database.js';
 import { inData } from './paths.js';
-import { log } from './processes.js';
+import { isPortOpen, log, waitUntil } from './processes.js';
 import {
   isUpdated,
   startServer,
@@ -40,6 +40,14 @@ export const supervise = async () => {
   await writeFile(inData('running'), String(process.pid));
 
   const startApp = async () => {
+    // The server of a launcher that crashed needs a moment to end.
+    await waitUntil(
+      async () => !(await isPortOpen(config.port)),
+      null,
+      40000,
+    ).catch(() => {
+      throw new Error(`Another program uses port ${config.port}.`);
+    });
     const page = startWaitingPage(config.port);
     await page.isOpen;
 

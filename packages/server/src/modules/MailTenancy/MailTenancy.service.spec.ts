@@ -1,6 +1,7 @@
 import { ConfigService } from '@nestjs/config';
 import * as nodemailer from 'nodemailer';
 import { Mail } from '../Mail/Mail';
+import { MailOutbox } from '../Mail/MailOutbox.service';
 import { MailTransporter } from '../Mail/MailTransporter.service';
 import { mergeAndValidateMailOptions } from '../MailNotification/utils';
 import type { MailSendersService } from '../MailSenders/MailSenders.service';
@@ -49,7 +50,11 @@ function setup(
     context as unknown as TenancyContext,
     new ConfigService({ mail: { from, resendApiKey } }),
     senders as unknown as MailSendersService,
-    new MailTransporter(smtp as unknown as nodemailer.Transporter),
+    new MailTransporter(
+      smtp as unknown as nodemailer.Transporter,
+      new ConfigService({}),
+      {} as MailOutbox,
+    ),
   );
   return { service, senders, smtp, resend };
 }

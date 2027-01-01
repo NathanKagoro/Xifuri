@@ -3392,6 +3392,7 @@
   "office.mail_password_saved": "Saved. Type to replace it.",
   "office.mail_saved": "Saved. The app restarts, which takes up to a minute.",
   "office.mail_invalid": "Check the email account details.",
+  "office.mail_waiting": "Emails waiting for the internet: {count}. They are sent when it returns.",
   "office.mail_missing": "Add the office email account first, under Preferences, Office computer.",
   "office.invites": "Invited users",
   "office.invites_help": "Send each person their link. It works inside the office network.",

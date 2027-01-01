@@ -4,6 +4,7 @@ import {
   NestModule,
   RequestMethod,
 } from '@nestjs/common';
+import { MailModule } from '@/modules/Mail/Mail.module';
 import { TenancyModule } from '@/modules/Tenancy/Tenancy.module';
 import { UsersModule } from '@/modules/UsersModule/Users.module';
 import { OfficeFilesService } from './OfficeFiles.service';
@@ -12,7 +13,7 @@ import { OfficeInstallService } from './OfficeInstall.service';
 import { OfficeMailMiddleware } from './OfficeMail.middleware';
 
 @Module({
-  imports: [TenancyModule, UsersModule],
+  imports: [MailModule, TenancyModule, UsersModule],
   controllers: [OfficeInstallController],
   providers: [OfficeFilesService, OfficeInstallService],
 })

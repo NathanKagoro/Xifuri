@@ -229,6 +229,32 @@ test('says that the email account is missing', async () => {
   assert.equal(data.errors[0].type, 'OFFICE_MAIL_NOT_SET_UP');
 });
 
+test('invites someone without an email account', async () => {
+  const roles = await succeed('GET', 'roles');
+  const role = (roles.roles ?? roles.data ?? roles)[0];
+  await succeed('PATCH', 'invite', {
+    email: 'juma@example.co.tz',
+    roleId: role.id,
+  });
+  const { invites } = await succeed('GET', 'office');
+  assert.equal(invites[0].email, 'juma@example.co.tz');
+
+  const token = invites[0].link.split('/').at(-2);
+  await succeed('POST', `invite/accept/${token}`, {
+    firstName: 'Juma',
+    lastName: 'Ali',
+    password: 'juma-password',
+  });
+  const session = await succeed('POST', 'auth/signin', {
+    email: 'juma@example.co.tz',
+    password: 'juma-password',
+  });
+  const { status } = await call('GET', 'office', undefined, {
+    Authorization: `Bearer ${session.access_token}`,
+  });
+  assert.equal(status, 403);
+});
+
 let fileKey;
 
 test('brings everything back from a backup', async () => {
@@ -324,6 +350,19 @@ test('saves the email account and restarts with it', async () => {
   assert.equal(mail.host, '127.0.0.1');
   assert.equal(mail.has_password, true);
   assert.equal(mail.password, undefined);
+});
+
+test('keeps an email until there is internet', async () => {
+  await succeed('POST', `sale-invoices/${invoiceId}/mail`, {
+    from: ['ofisi@example.co.tz'],
+    to: ['mteja@example.co.tz'],
+    subject: 'Ankara',
+    message: 'Habari',
+    attachInvoice: true,
+  });
+  await waitFor(
+    async () => (await succeed('GET', 'office')).waiting_emails === 1,
+  );
 });
 
 test('keeps the database and Redis away from the network', async () => {
