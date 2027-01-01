@@ -15,6 +15,11 @@ Branch: `tanzania`. Plan: [PLAN.md](PLAN.md).
 | 7. Payroll | Done and tested. Needs a check by an accountant |
 | 8. Counter sales | Not started |
 
+## Last full check (1 January 2027)
+
+Server, unit, browser, offline, Linux office and Windows installer tests pass. In a full run `generates a due invoice/journal in
+the background` can fail: a worker of an earlier test file takes the job after that file ended. Alone they pass.
+
 ## Next step
 
 1. Hosting files for the online version. `docker-compose.prod.yml` still downloads the images of Bigcapital.
