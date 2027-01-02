@@ -444,4 +444,29 @@ describe('Sale Invoices (e2e)', () => {
     ]);
     expect(invoiceIds).toEqual([invoice.body.id]);
   });
+
+  it('saves invoices that ten people make at the same moment', async () => {
+    const responses = await Promise.all(
+      Array.from({ length: 10 }, () =>
+        request(app.getHttpServer())
+          .post('/sale-invoices')
+          .set('organization-id', orgainzationId)
+          .set('Authorization', AuthorizationHeader)
+          .send(requestSaleInvoiceBody({ invoiceNo: undefined })),
+      ),
+    );
+    expect(responses.map(({ status, body }) => [status, body.errors])).toEqual(
+      responses.map(() => [201, undefined]),
+    );
+    const numbers = await Promise.all(
+      responses.map(async ({ body }) => {
+        const invoice = await request(app.getHttpServer())
+          .get(`/sale-invoices/${body.id}`)
+          .set('organization-id', orgainzationId)
+          .set('Authorization', AuthorizationHeader);
+        return invoice.body.invoiceNo;
+      }),
+    );
+    expect(new Set(numbers).size).toBe(10);
+  });
 });

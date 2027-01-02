@@ -4,6 +4,8 @@ on:
   workflow_dispatch:
   push:
     branches: [tanzania]
+    # A tag such as v1.0.0 also puts the tested installer on the download page.
+    tags: ['v*']
     paths:
       - 'packages/office/**'
       - 'packages/server/src/**'
@@ -94,3 +96,21 @@ jobs:
           name: Damana-Accounting-Setup
           path: out/*.exe
           compression-level: 0
+
+  release:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          name: Damana-Accounting-Setup
+      # The landing page links to this name, so it stays the same in every version.
+      - run: mv Damana-Accounting-Setup-*.exe Damana-Accounting-Setup.exe
+      - run: sha256sum Damana-Accounting-Setup.exe | tee Damana-Accounting-Setup.sha256
+      - run: gh release create "$GITHUB_REF_NAME" Damana-Accounting-Setup.exe Damana-Accounting-Setup.sha256 --title "Damana Accounting ${GITHUB_REF_NAME#v}" --notes-file packages/office/RELEASE.md --latest
+        env:
+          GH_TOKEN: ${{ github.token }}

@@ -42,7 +42,9 @@ export const tenancyDatabaseConnectionFactory =
       seeds: {
         directory: configService.get('tenantDatabase.seedsDir'),
       },
-      pool: { min: 0, max: 7 },
+      // A save holds one connection and needs another for a moment. With too few,
+      // people who save at the same time wait for each other until it fails.
+      pool: { min: 0, max: 30 },
       ...knexSnakeCaseMappers({ upperCase: true }),
     });
     lruCache.set(database, knexInstance);

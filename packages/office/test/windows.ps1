@@ -18,6 +18,12 @@ function Assert-Books {
   if ($names -notcontains 'Mteja Mmoja') { throw "The books are gone: $names" }
 }
 
+'Memory in use'
+$used = Get-Process | Where-Object Path -Like 'C:\Program Files\Damana Accounting\*'
+$used | ForEach-Object { "$($_.ProcessName) $([int]($_.WorkingSet64 / 1MB)) MB" }
+"Together $([int](($used | Measure-Object WorkingSet64 -Sum).Sum / 1MB)) MB, highest $([int](($used | Measure-Object PeakWorkingSet64 -Sum).Sum / 1MB)) MB"
+"On disk $([int]((Get-ChildItem 'C:\Program Files\Damana Accounting' -Recurse -File | Measure-Object Length -Sum).Sum / 1MB)) MB, installer $([int]((Get-ChildItem out\*.exe).Length / 1MB)) MB"
+
 'The database crashes'
 Stop-Process -Name mariadbd -Force
 Start-Sleep 5
