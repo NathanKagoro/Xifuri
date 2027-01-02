@@ -19,7 +19,8 @@ import { tx } from '@/lang/locale';
 const initialValues = {
   logoKey: '',
   logoUri: '',
-  primaryColor: '',
+  // Filled in, since a logo cannot be saved without a color.
+  primaryColor: '#282362',
 };
 
 const validationSchema = Yup.object({
@@ -43,6 +44,7 @@ export const PreferencesBrandingForm = ({
   const { organization } = usePreferencesBrandingBoot();
 
   const formInitialValues = {
+    ...initialValues,
     ...transformToForm(
       transformToCamelCase(organization?.metadata),
       initialValues,

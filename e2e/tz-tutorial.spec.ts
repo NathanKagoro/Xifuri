@@ -61,6 +61,10 @@ test('guides a new user through every lesson', async ({ browser }) => {
   await picture('company');
   await next();
   await says('Upload your logo');
+  await button('Submit').click();
+  await expect(
+    page.getByText('Organization branding has been updated.'),
+  ).toBeVisible();
   await next();
   await says('registered for VAT');
   await button('New Tax Rate').click();

@@ -5,7 +5,7 @@ office WiFi or cable. It needs no internet.
 
 ## Install
 
-1. Pick the computer. It needs Windows 10 or 11 (64-bit), 8 GB of memory, and to stay on while others work.
+1. Pick the computer. It needs Windows 10 or 11 (64-bit), 4 GB of memory (8 GB when someone also works on it all day), 2 GB of free space, and to stay on while others work.
 2. Download `Damana-Accounting-Setup` from the newest green run of
    [Office installer](https://github.com/NathanKagoro/Xifuri/actions/workflows/office-installer.yml) and open it.
    Windows says that the publisher is unknown, because the installer is not signed yet. Choose More info, Run anyway.

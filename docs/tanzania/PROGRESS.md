@@ -41,6 +41,9 @@ test address, so its test mode uses the same one as live.
 - The reference typed on a supplier payment was never saved.
 - Warehouse transfers of any item with a known cost were refused.
 - Mark as paid did nothing, without a message, right after making an invoice. It opened before its number had loaded.
+- Ten people who saved at the same moment blocked each other, or got the same number. Saves of a company now take turns,
+  see `bookkeeping-queue.interceptor.ts`.
+- A logo could not be saved without choosing a color first, and nothing said so.
 - Paying salaries raised the stored balance of the bank account instead of lowering it. The reports were right.
 - The VAT report called the tax on purchases and credit notes "Collected Tax".
 - VAT was charged before a discount on the whole document. Documents made before the fix keep their VAT until they are edited.
@@ -78,6 +81,13 @@ nobody sees (packages, storage keys, tokens) keep the old one. The repository is
 - Approving writes it in the books on the last day of the month. Each amount is then marked as paid by itself.
 - Roles do not see payroll until an admin allows it, since it shows what everyone earns.
 - Not included: benefits in kind, leave, PSSSF, the rates of Zanzibar, and sending payslips by email.
+
+## Download page
+
+`site/` is the page at https://nathankagoro.github.io/Xifuri/. Copy it to the `gh-pages` branch to publish it. Its button always
+gives the newest release. To release, push a tag such as `v1.0.1`: GitHub builds and tests the installer, then publishes it.
+
+On Windows the app uses about 675 MB of memory, 725 MB of disk, and the installer is 109 MB.
 
 ## Tutorial mode
 
