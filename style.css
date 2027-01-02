@@ -60,6 +60,7 @@ a { color: inherit; text-underline-offset: 3px; }
 .hero .lead { margin-top: 22px; font-size: clamp(18px, 1.6vw, 21px); color: #dcd9f0; max-width: 46ch; }
 .button { display: inline-block; padding: 15px 26px; border-radius: 4px; background: var(--sand); color: var(--deep); font-weight: 700; font-size: 18px; text-decoration: none; transition: background 0.15s; }
 .button:hover { background: #ded2bf; }
+.button:not([href]) { background: #4a4585; color: #fff; }
 .hero .button { margin-top: 32px; }
 .needs { margin-top: 14px; font-size: 16px; color: #bcb8dc; }
 

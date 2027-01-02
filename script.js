@@ -112,3 +112,17 @@ $('.switch').addEventListener('click', (event) => {
     ? 'Everyone keeps working. Invoices, payroll, reports and printing do not need the internet. Emails wait.'
     : 'Emails leave right away. Everything else stays inside the office.';
 });
+
+/* Until a release has its file, the buttons say so instead of failing. */
+const downloads = [...document.querySelectorAll('a.button')];
+fetch('https://api.github.com/repos/NathanKagoro/Xifuri/releases/latest')
+  .then(async (response) => {
+    if (!response.ok && response.status !== 404) return;
+    const { assets = [] } = response.ok ? await response.json() : {};
+    if (assets.some(({ name }) => name === 'Damana-Accounting-Setup.exe')) return;
+    downloads.forEach((link) => {
+      link.textContent = 'The download opens soon';
+      link.removeAttribute('href');
+    });
+  })
+  .catch(() => {});
