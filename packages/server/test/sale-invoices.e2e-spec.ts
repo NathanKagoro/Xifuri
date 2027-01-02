@@ -464,7 +464,7 @@ describe('Sale Invoices (e2e)', () => {
           .get(`/sale-invoices/${body.id}`)
           .set('organization-id', orgainzationId)
           .set('Authorization', AuthorizationHeader);
-        return invoice.body.invoiceNo;
+        return invoice.body.invoice_no;
       }),
     );
     expect(new Set(numbers).size).toBe(10);
