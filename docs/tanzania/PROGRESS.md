@@ -85,7 +85,8 @@ nobody sees (packages, storage keys, tokens) keep the old one. The repository is
 ## Download page
 
 `site/` is the page at https://nathankagoro.github.io/Xifuri/. Copy it to the `gh-pages` branch to publish it. Its button always
-gives the newest release. To release, push a tag such as `v1.0.1`: GitHub builds and tests the installer, then publishes it.
+gives the newest release. To release, make a release with a new tag such as `v1.0.1` on GitHub, from the
+`tanzania` branch: GitHub builds and tests the installer, then adds it about 20 minutes later.
 
 On Windows the app uses about 675 MB of memory, 725 MB of disk, and the installer is 109 MB.
 

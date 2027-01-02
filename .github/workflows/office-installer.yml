@@ -111,6 +111,10 @@ jobs:
       # The landing page links to this name, so it stays the same in every version.
       - run: mv Damana-Accounting-Setup-*.exe Damana-Accounting-Setup.exe
       - run: sha256sum Damana-Accounting-Setup.exe | tee Damana-Accounting-Setup.sha256
-      - run: gh release create "$GITHUB_REF_NAME" Damana-Accounting-Setup.exe Damana-Accounting-Setup.sha256 --title "Damana Accounting ${GITHUB_REF_NAME#v}" --notes-file packages/office/RELEASE.md --latest
+      # The release is already there when it was made on the website.
+      - run: |
+          gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1 || gh release create "$GITHUB_REF_NAME" --title "Damana Accounting ${GITHUB_REF_NAME#v}" --notes-file packages/office/RELEASE.md --latest
+          gh release upload "$GITHUB_REF_NAME" Damana-Accounting-Setup.exe Damana-Accounting-Setup.sha256 --clobber
+          gh release edit "$GITHUB_REF_NAME" --notes-file packages/office/RELEASE.md
         env:
           GH_TOKEN: ${{ github.token }}
